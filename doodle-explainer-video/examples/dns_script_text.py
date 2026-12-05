@@ -1,0 +1,21 @@
+# say = text sent to the voice (spelled out for acronyms); cap = on-screen caption
+SCENES = [
+ dict(id="s1", say="Every time you open a website, your computer quietly solves a puzzle. It has to turn a name, like example dot com, into a number. This system is called D N S. Let's see how it works.",
+      cap="Every time you open a website, your computer turns a name into a number. That's DNS."),
+ dict(id="s2", say="Computers find each other using I P addresses, which are just numbers. But humans remember names. D N S is the internet's phonebook. You give it a name, and it gives back an address.",
+      cap="Computers use IP addresses (numbers). Humans remember names. DNS is the internet's phonebook."),
+ dict(id="s3", say="Say you type example dot com into your browser. First, your browser checks its own memory, called a cache. If it already knows the answer, it stops right here. If not, it asks the operating system, which has a cache too.",
+      cap="Step 1: Your browser and OS check their own caches. Known answer? Done."),
+ dict(id="s4", say="Still no answer? Then the request goes to a D N S resolver. This is usually run by your internet provider, or a public service like Google or Cloudflare. The resolver does the hard work for you, and it keeps its own cache as well.",
+      cap="Step 2: The request goes to a DNS resolver (your ISP, Google, Cloudflare...). It does the hard work."),
+ dict(id="s5", say="If the resolver doesn't know, it starts at the top and asks a root server: where is example dot com? The root server doesn't know the address, but it knows who handles dot com. So it points the resolver to the dot com servers.",
+      cap="Step 3: Root server: \"I don't know, but ask the .com servers.\""),
+ dict(id="s6", say="Next, the resolver asks a dot com server, also called a top level domain server. It still doesn't have the final address, but it knows which name server is responsible for example dot com, and sends the resolver there.",
+      cap="Step 4: .com (TLD) server: \"Ask the name server for example.com.\""),
+ dict(id="s7", say="Finally, the resolver asks that authoritative name server. This one holds the real records for the domain, and it replies with the answer: the I P address.",
+      cap="Step 5: The authoritative name server holds the real records, and replies with the IP address."),
+ dict(id="s8", say="The resolver hands the address back to your browser, and saves a copy in its cache for a limited time, called the T T L. Now your browser can connect to the web server and load the page.",
+      cap="The resolver returns the IP and caches it (TTL). Your browser connects and loads the page."),
+ dict(id="s9", say="So that's D N S: browser cache, resolver, root server, top level domain server, and the authoritative server. Want to see it yourself? Run the command dig example dot com in your terminal.",
+      cap="Try it yourself:  dig example.com"),
+]
