@@ -1,0 +1,67 @@
+T={
+"Computer Networks":("Computer Networks Explained for Beginners: How Computers Talk to Each Other",[
+ ("Reel_1_What_Is_A_Computer_Network","Cover_1_What_Is_A_Computer_Network","What Is a Computer Network? #shorts","A computer network is just devices connected so they can share data. Here it is in 30 seconds.","what is a computer network, computer networks for beginners, networking basics, lan wan","What is a computer network? Quick answer in 30 seconds.","computernetworks networking techbasics learnnetworking simplestacks itcareer"),
+ ("Reel_2_Hub_vs_Switch_vs_Router","Cover_2_Hub_vs_Switch_vs_Router","Hub vs Switch vs Router in 30 Seconds #shorts","Hub, switch and router: what each one does and why they are not the same. Simple doodle explanation.","hub vs switch vs router, router vs switch, networking devices, networking basics","Hub vs switch vs router, finally explained simply.","hubvsswitch router networking networkingbasics techbasics simplestacks"),
+ ("Reel_3_How_A_File_Travels_Packets","Cover_3_How_A_File_Travels_Packets","How a File Travels Across the Internet #shorts","Files are split into small packets that travel separately and are put back together. See how.","what are packets, how data travels internet, packet switching, networking basics","How does a file travel across the internet? Packets!","packets internet networking howtheinternetworks techbasics simplestacks"),
+]),
+"IP Address":("IP Address Explained for Beginners: IPv4, IPv6, Subnet Mask, NAT and DHCP",[
+ ("Reel1_What_is_an_IP_Address","Cover1_What_is_an_IP_Address","What Is an IP Address? #shorts","An IP address is the address of a device on a network. Explained in 30 seconds.","what is an ip address, ip address explained, networking basics","What is an IP address? 30-second explanation.","ipaddress networking techbasics learnnetworking simplestacks"),
+ ("Reel2_Public_vs_Private_IP_and_NAT","Cover2_Public_vs_Private_IP_and_NAT","Public vs Private IP and NAT Explained #shorts","Why your phone and laptop share one public IP: private addresses and NAT in 30 seconds.","public vs private ip, what is nat, private ip address, networking basics","Public vs private IP and NAT, simply explained.","nat publicip privateip networking techbasics simplestacks"),
+ ("Reel3_IPv4_vs_IPv6","Cover3_IPv4_vs_IPv6","IPv4 vs IPv6 in 30 Seconds #shorts","Why we need IPv6 and how it differs from IPv4. Quick doodle explanation.","ipv4 vs ipv6, what is ipv6, ip address, networking basics","IPv4 vs IPv6 in 30 seconds.","ipv4 ipv6 networking techbasics learnnetworking simplestacks"),
+]),
+"DNS":("How DNS Works: The Journey of a Website Request Explained",[
+ ("Reel_How_DNS_Works_MyVoice","Cover_How_DNS_Works_MyVoice","How DNS Works in 30 Seconds #shorts","DNS is the phonebook of the internet: it turns names like example.com into IP addresses.","how dns works, what is dns, domain name system, networking basics","How DNS works in 30 seconds.","dns howdnsworks networking techbasics domainname simplestacks"),
+]),
+"TCP vs UDP":("TCP vs UDP Explained Simply: Reliable vs Fast (Beginner Friendly)",[
+ ("Reel_TCP_vs_UDP_in_30_Seconds","Cover_TCP_vs_UDP_in_30_Seconds","TCP vs UDP in 30 Seconds #shorts","TCP is careful and reliable, UDP is fast and carefree. When is each one used?","tcp vs udp, tcp udp difference, networking basics, transport layer","TCP vs UDP in 30 seconds.","tcp udp tcpvsudp networking techbasics simplestacks"),
+ ("Reel_TCP_Three_Way_Handshake","Cover_TCP_Three_Way_Handshake","TCP Three-Way Handshake Explained #shorts","SYN, SYN-ACK, ACK: how TCP opens a connection. A favourite networking interview question.","tcp three way handshake, syn ack, tcp handshake, networking interview","TCP three-way handshake in 30 seconds.","tcphandshake syn ack networking interviewprep simplestacks"),
+ ("Reel_Port_Numbers_Explained","Cover_Port_Numbers_Explained","What Is a Port Number? #shorts","A port number tells your computer which app should get the data. Explained in 30 seconds.","what is a port number, ports explained, networking basics","What is a port number? Simple answer.","ports portnumber networking techbasics learnnetworking simplestacks"),
+]),
+"Ports and Sockets":("Ports and Sockets Explained Simply (Beginner Friendly Networking)",[
+ ("Reel_Ports_and_Sockets_in_30_Seconds","Cover_Ports_and_Sockets_in_30_Seconds","Ports and Sockets in 30 Seconds #shorts","IP address plus port equals a socket. The apartment-building analogy makes it easy.","ports and sockets, what is a socket, what is a port, networking basics","Ports and sockets in 30 seconds.","ports sockets networking techbasics learnnetworking simplestacks"),
+ ("Reel_6_Ports_Every_Developer_Should_Know","Cover_6_Ports_Every_Developer_Should_Know","6 Ports Every Developer Should Know #shorts","80, 443, 22, 53, 25 and 3306: the ports you will meet again and again.","common ports, port 80 443 22, well known ports, developer basics","6 ports every developer should know.","ports developer webdev devops networking simplestacks"),
+ ("Reel_How_to_See_Open_Ports","Cover_How_to_See_Open_Ports","How to See Open Ports on Your Computer #shorts","Use ss -tulnp on Linux or netstat -ano on Windows to see which ports are listening.","how to check open ports, ss tulnp, netstat ano, open ports","See which ports are open on your computer.","openports netstat linux cybersecurity networking simplestacks"),
+]),
+}
+import os
+os.makedirs("md",exist_ok=True)
+for topic,(full,reels) in T.items():
+    L=[f"# Shorts and Reels SEO: {topic}\n",f"Full video this links to: **{full}** (Simple Stacks)\n",
+"""## How to post
+- **YouTube Shorts:** upload the Reel .mp4, paste the title and description below, set the cover with the matching *Cover* PNG (if your YouTube app offers a custom Shorts cover; otherwise pick the best frame). Add the link to the full video as a related video in the Shorts details.
+- **Instagram Reels:** upload the same .mp4, tap *Edit cover > Add from gallery*, choose the matching *Cover* PNG (the text sits inside the center 4:5 area so the profile grid crop will not cut it). Paste the caption and hashtags.
+- Best time (India audience): 7 to 9 PM IST. Post one Reel per day, not all at once.
+- Always add the full video link in the first line of the pinned comment once the long video is live.
+"""]
+    for i,(mp4,cov,title,desc,tags,hook,ht) in enumerate(reels,1):
+        hashtags=" ".join("#"+h for h in ht.split())
+        L.append(f"""---
+## Reel {i}: {title.replace(' #shorts','')}
+Files: `{mp4}.mp4`  |  Cover: `{cov}.png`
+
+### YouTube Shorts
+**Title:** {title}
+
+**Description:**
+{desc}
+Watch the full video: {full} [link]
+New tech explainers on Simple Stacks. Subscribe!
+#shorts #simplestacks #{ht.split()[0]} #networking
+
+**Tags:** {tags}, simple stacks, tech basics, doodle explainer
+
+**Pinned comment:** Want the full explanation? Watch "{full}" on the channel [link]. What should I explain next?
+
+### Instagram Reel
+**Caption:**
+{hook} 👇
+{desc}
+Full video on YouTube: Simple Stacks (link in bio).
+Follow Simple Stacks for more tech basics.
+
+**Hashtags:** {hashtags} #reels #learntech #computerscience #softwareengineer #devops
+
+**Cover text:** use the Cover PNG as is.
+""")
+    open(f"md/Shorts_Reels_SEO_{topic.replace(' ','_')}.md","w").write("\n".join(L))
+print(os.listdir("md"))

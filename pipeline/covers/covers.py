@@ -1,0 +1,82 @@
+import sys, importlib
+G=(46,160,100); RED=(217,83,79); DARK=(34,36,50)
+def build(out,l1,l2,l3,icon,tag):
+    import vlib; importlib.reload(vlib)
+    from vlib import txt,ctxt,rbox,line,F,CB,PH,INK,ORANGE,BP,GP,YP,PP,S,W,H,d,im,Image
+    rbox(330,110,750,200,YP,6,40); ctxt(540,124,"SIMPLE STACKS",F(CB,60),INK)
+    ctxt(540,330,l1,F(CB,170),INK); ctxt(540,510,l2,F(CB,170),INK)
+    rbox(90,730,990,950,ORANGE,8,30); ctxt(540,745,l3,F(CB,160),(255,255,255))
+    icon(vlib)
+    rbox(190,1690,890,1790,GP,6,40); ctxt(540,1708,tag,F(PH,52),INK)
+    im.resize((W,H),Image.LANCZOS).save(out)
+def pill(v,x0,y0,x1,y1,s,fill,size=64,font=None,c=None):
+    v.rbox(x0,y0,x1,y1,fill,6,14); v.ctxt((x0+x1)/2,y0+(y1-y0)/2-size*0.55,s,v.F(font or v.PH,size),c or v.INK)
+def arr(v,a,b,c,w=9):
+    import math
+    v.line([a,b],w,c); ang=math.atan2(b[1]-a[1],b[0]-a[0])
+    for s in (0.5,-0.5): v.line([b,(b[0]-34*math.cos(ang+s),b[1]-34*math.sin(ang+s))],w,c)
+def ic_net(v):
+    v.cloud(540,1130,1.7)
+    for x,y in [(200,1450),(540,1500),(880,1450)]: v.line([(540,1190),(x,y-60)],6,v.INK); v.laptop(x,y,1.0)
+def ic_hsr(v):
+    for x,lab,fn in [(190,"HUB",None),(540,"SWITCH",v.switch),(890,"ROUTER",v.router)]:
+        if fn: fn(x,1250,1.2)
+        else:
+            v.rbox(x-110,1210,x+110,1290,v.BP,6); [v.rbox(x-85+i*45,1235,x-60+i*45,1265,(255,255,255),3,3) for i in range(4)]
+        v.ctxt(x,1370,lab,v.F(v.CB,70),v.INK)
+def ic_file(v):
+    v.rbox(70,1130,250,1330,v.YP,7); v.ctxt(160,1190,"FILE",v.F(v.CB,56),v.INK)
+    arr(v,(270,1230),(420,1230),v.INK)
+    for i in range(3): v.rbox(440+i*110,1190,530+i*110,1270,v.GP,6); v.ctxt(485+i*110,1205,str(i+1),v.F(v.CB,50),v.INK)
+    v.laptop(900,1230,1.0)
+    v.ctxt(540,1450,"split into packets",v.F(v.PH,64),v.ORANGE)
+def ic_ip(v):
+    pill(v,160,1130,920,1280,"192.168.1.10",v.BP,92,v.PH); v.ctxt(540,1330,"= the address of a device",v.F(v.PH,56),v.ORANGE)
+    v.laptop(540,1500,1.1)
+def ic_pp(v):
+    pill(v,60,1130,460,1250,"PRIVATE",v.GP,56,v.CB); pill(v,620,1130,1020,1250,"PUBLIC",v.BP,56,v.CB)
+    v.ctxt(260,1280,"192.168.x.x",v.F(v.PH,48),v.INK); v.ctxt(820,1280,"203.0.113.7",v.F(v.PH,48),v.INK)
+    v.router(540,1200,1.0); arr(v,(300,1370),(780,1370),v.ORANGE); v.ctxt(540,1410,"NAT",v.F(v.CB,80),v.ORANGE)
+def ic_v46(v):
+    pill(v,90,1120,990,1250,"192.168.1.1",v.BP,86); v.ctxt(540,1270,"IPv4",v.F(v.CB,70),v.INK)
+    pill(v,90,1400,990,1530,"2001:db8::1",v.GP,86); v.ctxt(540,1550,"IPv6",v.F(v.CB,70),v.G if hasattr(v,'G') else (46,160,100))
+def ic_dns(v):
+    pill(v,200,1090,880,1200,"example.com",(255,255,255),72,v.PH); arr(v,(540,1215),(540,1290),v.ORANGE)
+    v.rbox(330,1300,750,1440,v.YP,7); v.line([(540,1300),(540,1440)],6); [v.line([(360,1330+k*30),(510,1330+k*30)],4) for k in range(3)]; [v.line([(570,1330+k*30),(720,1330+k*30)],4) for k in range(3)]
+    arr(v,(540,1455),(540,1520),v.ORANGE); pill(v,260,1530,820,1620,"203.0.113.7",v.GP,64)
+def ic_tu(v):
+    pill(v,60,1120,520,1360,"TCP",v.GP,110,v.CB,(46,160,100)); pill(v,560,1120,1020,1360,"UDP",(255,225,200),110,v.CB,v.ORANGE)
+    v.ctxt(290,1390,"reliable",v.F(v.PH,64),v.INK); v.ctxt(790,1390,"fast",v.F(v.PH,64),v.INK)
+    arr(v,(150,1500),(930,1500),(46,160,100),10); arr(v,(150,1580),(930,1580),v.ORANGE,10)
+def ic_hs(v):
+    v.laptop(200,1130,0.9); v.rbox(760,1090,940,1180,v.GP,6); v.ctxt(850,1105,"server",v.F(v.PH,40),v.INK)
+    for i,(s,c,d) in enumerate([("SYN",(60,120,200),1),("SYN-ACK",(46,160,100),-1),("ACK",v.ORANGE,1)]):
+        y=1280+i*130; a,b=((260,y),(800,y+40)) if d>0 else ((800,y),(260,y+40)); arr(v,a,b,c,10); v.ctxt(540,y-62,s,v.F(v.CB,72),c)
+def ic_grid(v,nums=(80,443,22,53,25,110)):
+    for i,n in enumerate(nums):
+        r,c=divmod(i,3); x=100+c*300; y=1120+r*190; v.rbox(x,y,x+260,y+150,v.YP if i%2 else (255,255,255),7,12); v.ctxt(x+130,y+30,str(n),v.F(v.PH,90),v.INK)
+def ic_sock(v):
+    pill(v,60,1130,720,1260,"203.0.113.7",v.BP,80); v.ctxt(790,1130,"+",v.F(v.CB,150),v.ORANGE); pill(v,840,1130,1020,1260,":443",v.GP,60)
+    v.rbox(90,1380,990,1520,v.YP,7,16); v.ctxt(540,1405,"= a socket",v.F(v.CB,100),v.ORANGE)
+def ic_term(v):
+    v.rbox(80,1110,1000,1560,(34,36,50),7,24)
+    for i,(s,c) in enumerate([("$ ss -tulnp",(120,230,150)),("tcp LISTEN :22  sshd",(255,255,255)),("tcp LISTEN :80  nginx",(255,255,255)),("udp UNCONN :53",(255,255,255)),("> which port is yours?",(255,190,120))]): v.txt(130,1150+i*82,s,v.F(v.PH,56),c)
+SPEC=[
+("Computer Networks","Reel_1_What_Is_A_Computer_Network","WHAT IS A","COMPUTER","NETWORK?",ic_net,"Networking basics in 30 seconds"),
+("Computer Networks","Reel_2_Hub_vs_Switch_vs_Router","HUB vs","SWITCH vs","ROUTER",ic_hsr,"Networking basics in 30 seconds"),
+("Computer Networks","Reel_3_How_A_File_Travels_Packets","HOW A FILE","TRAVELS","AS PACKETS",ic_file,"Networking basics in 30 seconds"),
+("IP Address","Reel1_What_is_an_IP_Address","WHAT IS AN","IP ADDRESS","EXPLAINED",ic_ip,"Networking basics in 30 seconds"),
+("IP Address","Reel2_Public_vs_Private_IP_and_NAT","PUBLIC vs","PRIVATE IP","AND NAT",ic_pp,"Networking basics in 30 seconds"),
+("IP Address","Reel3_IPv4_vs_IPv6","IPv4","vs","IPv6",ic_v46,"Networking basics in 30 seconds"),
+("DNS","Reel_How_DNS_Works_MyVoice","HOW DNS","WORKS","IN 30 SEC",ic_dns,"Networking basics in 30 seconds"),
+("TCP vs UDP","Reel_TCP_vs_UDP_in_30_Seconds","TCP","vs","UDP",ic_tu,"Networking basics in 30 seconds"),
+("TCP vs UDP","Reel_TCP_Three_Way_Handshake","TCP 3-WAY","HANDSHAKE","EXPLAINED",ic_hs,"Networking basics in 30 seconds"),
+("TCP vs UDP","Reel_Port_Numbers_Explained","WHAT IS A","PORT","NUMBER?",ic_grid,"Networking basics in 30 seconds"),
+("Ports and Sockets","Reel_Ports_and_Sockets_in_30_Seconds","PORTS &","SOCKETS","IN 30 SEC",ic_sock,"Networking basics in 30 seconds"),
+("Ports and Sockets","Reel_6_Ports_Every_Developer_Should_Know","6 PORTS","EVERY DEV","MUST KNOW",lambda v: ic_grid(v,(80,443,22,53,25,3306)),"Networking basics in 30 seconds"),
+("Ports and Sockets","Reel_How_to_See_Open_Ports","SEE YOUR","OPEN","PORTS",ic_term,"Networking basics in 30 seconds"),
+]
+if __name__=="__main__":
+    import os; os.makedirs("out",exist_ok=True)
+    for topic,name,a,b,c,ic,tag in SPEC:
+        build(f"out/{name.replace('Reel','Cover',1)}.png",a,b,c,ic,tag); print(name)
