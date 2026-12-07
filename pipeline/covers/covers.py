@@ -144,6 +144,18 @@ SPEC+=[
 ("DHCP and ARP","Reel_DHCP_DORA_Explained","DHCP","D O R A","EXPLAINED",ic_dora,"Networking basics in 30 seconds"),
 ("DHCP and ARP","Reel_What_Is_ARP","WHAT IS","ARP?","EXPLAINED",ic_arp,"Networking basics in 30 seconds"),
 ]
+
+def ic_nat(v):
+    for i,(t_,c) in enumerate([("192.168.1.10",(205,225,250)),("NAT",(253,229,208)),("203.0.113.5",(205,238,215))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,56,v.PH)
+def ic_fw(v):
+    for i,(t_,c) in enumerate([("ALLOW  443",(205,238,215)),("DENY  everything else",(255,214,214)),("Stateful: replies OK",(255,243,196))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,50,v.PH)
+def ic_natfw(v):
+    for i,(t_,c) in enumerate([("NAT = translates",(205,225,250)),("Firewall = decides",(255,214,214)),("Two different jobs",(255,243,196))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,52,v.PH)
+SPEC+=[
+("NAT and Firewalls","Reel_What_Is_NAT_in_30_Seconds","WHAT IS","NAT?","IN 30 SEC",ic_nat,"Networking basics in 30 seconds"),
+("NAT and Firewalls","Reel_What_Is_a_Firewall","WHAT IS A","FIREWALL?","EXPLAINED",ic_fw,"Networking basics in 30 seconds"),
+("NAT and Firewalls","Reel_NAT_vs_Firewall","NAT VS","FIREWALL","NOT THE SAME",ic_natfw,"Networking basics in 30 seconds"),
+]
 if __name__=="__main__":
     import os; os.makedirs("out",exist_ok=True)
     for topic,name,a,b,c,ic,tag in SPEC:

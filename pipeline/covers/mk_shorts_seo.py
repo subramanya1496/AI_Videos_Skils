@@ -47,6 +47,11 @@ T={
  ("Reel_DHCP_DORA_Explained","Cover_DHCP_DORA_Explained","DHCP DORA Explained #shorts","Discover, Offer, Request, Acknowledge: the four DHCP steps in 30 seconds. A common networking interview question.","dhcp dora, discover offer request acknowledge, dhcp process, networking interview","DHCP DORA in 30 seconds.","dhcp dora networking ccna interview simplestacks"),
  ("Reel_What_Is_ARP","Cover_What_Is_ARP","What Is ARP? #shorts","ARP finds the MAC address that belongs to an IP address on your local network. See how the request and reply work.","what is arp, arp explained, address resolution protocol, mac address, arp -a","What is ARP? Who has this IP address?","arp macaddress networking ccna techbasics simplestacks"),
 ]),
+"NAT and Firewalls":("NAT and Firewalls Explained Simply: How Your Router Shares One IP and Blocks Threats (Beginner Friendly)",[
+ ("Reel_What_Is_NAT_in_30_Seconds","Cover_What_Is_NAT_in_30_Seconds","What Is NAT? in 30 Seconds #shorts","NAT lets many devices share one public IP address by swapping private addresses for public ones. Simple explanation.","what is nat, network address translation, nat explained, private vs public ip","What is NAT? How devices share one public IP.","nat networking ipaddress router techbasics simplestacks"),
+ ("Reel_What_Is_a_Firewall","Cover_What_Is_a_Firewall","What Is a Firewall? #shorts","A firewall is a guard with a rule list: allow or deny by address, port and protocol. Learn default deny and stateful firewalls.","what is a firewall, firewall explained, default deny, stateful firewall","What does a firewall actually do?","firewall cybersecurity networking techbasics simplestacks"),
+ ("Reel_NAT_vs_Firewall","Cover_NAT_vs_Firewall","NAT vs Firewall: Not the Same! #shorts","NAT changes addresses, a firewall decides what is allowed. Your router does both, but they are different jobs.","nat vs firewall, difference between nat and firewall, home router, networking","NAT vs firewall in 30 seconds.","nat firewall networking router ccna simplestacks"),
+]),
 }
 import os
 os.makedirs("md",exist_ok=True)
