@@ -37,6 +37,11 @@ T={
  ("Reel_GET_POST_PUT_DELETE_Explained","Cover_GET_POST_PUT_DELETE_Explained","GET, POST, PUT, DELETE Explained #shorts","The four HTTP methods behind most APIs: read, create, update and delete (CRUD).","http methods, get vs post, put vs patch, crud, rest api","GET, POST, PUT, DELETE in 30 seconds.","httpmethods getvspost crud restapi webdev simplestacks"),
  ("Reel_API_Status_Codes_Explained","Cover_API_Status_Codes_Explained","API Status Codes Explained #shorts","200 means success, 404 means not found, 500 means the server failed. Learn what API status codes mean.","http status codes, 200 404 500, api status codes, rest api","What do API status codes mean?","statuscodes http404 restapi webdev programming simplestacks"),
 ]),
+"Subnetting and CIDR":("Subnetting and CIDR Explained Simply: Subnet Masks, /24 and Counting Hosts (Beginner Friendly)",[
+ ("Reel_What_Does_Slash_24_Mean","Cover_What_Does_Slash_24_Mean","What Does /24 Mean? #shorts","The number after the slash is how many bits are the network. /24 means 256 addresses and 254 usable hosts.","what does /24 mean, cidr notation, subnetting for beginners, slash 24","What does /24 mean in an IP address?","cidr subnetting networking ipaddress techbasics simplestacks"),
+ ("Reel_Subnet_Mask_Explained","Cover_Subnet_Mask_Explained","Subnet Mask Explained in 30 Seconds #shorts","A subnet mask marks which part of an IP address is the network and which is the host. 255.255.255.0 is the same as /24.","what is a subnet mask, 255.255.255.0, subnet mask explained, cidr","Subnet mask in 30 seconds.","subnetmask 255255255 cidr networking subnetting simplestacks"),
+ ("Reel_How_Many_Hosts_in_a_Slash_26","Cover_How_Many_Hosts_in_a_Slash_26","How Many Hosts in a /26? #shorts","32 minus 26 is 6 host bits, 2 to the 6 is 64, minus 2 gives 62 usable hosts. Easy subnet math.","how many hosts in a /26, subnet calculator, subnetting math, usable hosts","How many hosts fit in a /26?","subnetting cidr hosts networking ccna simplestacks"),
+]),
 }
 import os
 os.makedirs("md",exist_ok=True)

@@ -1,0 +1,77 @@
+S=[
+("b01","Subnetting and CIDR, made easy","Have you ever seen an address like one nine two, dot, one six eight, dot, one, dot, zero, slash twenty four? What does that slash twenty four mean? Today, you will understand subnetting and C I D R, step by step, and slowly, for complete beginners."),
+("b02","Part of the Simple Stacks networking series","This is video nine on Simple Stacks. We already know I P addresses, ports, the O S I model, H T T P S, and A P Is. Now we learn how big networks are split into smaller, organised pieces."),
+("b03","What we will cover","Here is our plan. First, a quick refresher on binary. Then why we split networks. Then the subnet mask, and C I D R notation. After that, how to count hosts, with real examples. And we finish with a demo, and a quiz."),
+("b04","Quick refresher: IPv4","An I P version four address is thirty two bits long. We write it as four numbers, called octets, separated by dots. Each octet is eight bits, so each number goes from zero to two hundred fifty five."),
+("b05","Binary place values","Each octet has eight bit positions, with values one hundred twenty eight, sixty four, thirty two, sixteen, eight, four, two, and one. A one means, add this value. A zero means, skip it."),
+("b06","Binary examples","For example, one hundred ninety two is one, one, and then six zeros, because one twenty eight plus sixty four is one ninety two. And ten is zero, zero, zero, zero, one, zero, one, zero, because eight plus two is ten."),
+("b07","Why do we split networks?","Why split a network at all? Imagine a company with one huge flat network. Too much broadcast traffic slows everyone down. It is hard to keep departments separate and secure. And it is hard to manage and to troubleshoot."),
+("b08","A city and its neighbourhoods","Think of a big city. We do not run it as one giant area. We divide it into neighbourhoods, each with its own postal code, and its own local rules. Mail inside a neighbourhood stays local. Subnetting does the same for networks."),
+("b09","Subnetting: split one network into smaller ones","So subnetting means, splitting one big network into several smaller networks, called subnets. Each subnet has its own range of addresses, and devices in one subnet talk to other subnets through a router."),
+("b10","Network part and host part","Every I P address has two parts. The network part says which network you are on. The host part says which device you are, inside that network. In one nine two, one six eight, one, ten, the first three numbers are the network, and ten is the host."),
+("b11","The subnet mask","But how does a computer know where the network part ends? It uses a subnet mask. Two fifty five, two fifty five, two fifty five, zero. Wherever the mask has ones, that part of the address is the network. Where it has zeros, that part is the host."),
+("b12","The mask in binary","In binary, this mask is twenty four ones, followed by eight zeros. Twenty four bits for the network, and eight bits for hosts. Notice that the ones always come first, and the zeros always come last."),
+("b13","Finding the network address","To find the network address, the computer does a bit by bit operation, called A N D. One and one gives one. Anything with a zero gives zero. We apply it between the I P address, and the mask."),
+("b14","AND example result","Here, the I P is one nine two, one six eight, one, ten. The mask is two fifty five, two fifty five, two fifty five, zero. The result is one nine two, one six eight, one, zero. That is the network address, the name of the network."),
+("b15","Same subnet or not?","Why does this matter? When one device wants to talk to another, it compares their network addresses. If they match, they are on the same subnet, and talk directly. If not, the data goes to the router, also called the default gateway."),
+("b16","CIDR notation","Writing the whole mask is long. So we use C I D R notation, which stands for Classless Inter-Domain Routing. We write a slash, and a number. Slash twenty four means, the first twenty four bits are the network."),
+("b17","Common prefixes and masks","Some common ones. Slash eight is two fifty five, zero, zero, zero. Slash sixteen is two fifty five, two fifty five, zero, zero. Slash twenty four is two fifty five, two fifty five, two fifty five, zero. And slash thirty two means one single address."),
+("b18","Host bits","The bits that are not network bits are host bits. To find them, subtract the prefix from thirty two. For slash twenty four, thirty two minus twenty four, is eight host bits."),
+("b19","How many addresses?","With eight host bits, how many addresses do we have? Two, to the power eight, which is two hundred fifty six. A slash twenty six has six host bits, so two to the power six, is sixty four. A slash thirty has two host bits, so four."),
+("b20","Usable hosts: minus two","But not all addresses can be given to devices. The first address is the network address, and the last one is the broadcast address. So usable hosts equal total addresses, minus two. For slash twenty four, that is two hundred fifty four."),
+("b21","Network and broadcast addresses","Look at one nine two, one six eight, one, zero, slash twenty four. The first address, dot zero, is the network address. The last address, dot two fifty five, is the broadcast address. Devices use dot one, to dot two fifty four."),
+("b22","What are they for?","The network address is the name of the subnet itself. The broadcast address means, send this to everyone in the subnet. Both are reserved, so you cannot give them to a laptop, or a server."),
+("b23","Common subnet sizes","Here is a handy table. Slash twenty five has one hundred twenty six usable hosts. Slash twenty six, sixty two. Slash twenty seven, thirty. Slash twenty eight, fourteen. Slash twenty nine, six. And slash thirty, just two, perfect for a link between two routers."),
+("b24","The block size trick","Here is a fast trick. Take the last mask number, and subtract it from two fifty six. For slash twenty six, the mask ends in one ninety two. Two fifty six minus one ninety two, is sixty four. That is the block size."),
+("b25","Subnets start at multiples of the block size","Subnets start at multiples of the block size. With a block size of sixty four, the subnets begin at zero, sixty four, one twenty eight, and one ninety two. Each subnet covers sixty four addresses."),
+("b26","Example: split a /24 into 4 subnets","Let's split one nine two, one six eight, one, zero, slash twenty four, into four equal subnets. Four is two to the power two, so we borrow two bits from the host part. The prefix grows from twenty four, to twenty six."),
+("b27","The four subnets","We get four subnets. One nine two, one six eight, one, zero, slash twenty six. Then dot sixty four. Then dot one twenty eight. And dot one ninety two. Each one has sixty four addresses, and sixty two usable hosts."),
+("b28","Ranges and broadcast addresses","Here are the details. The first subnet uses dot one to dot sixty two, with broadcast at dot sixty three. The second, dot sixty five to dot one twenty six, broadcast dot one twenty seven. And so on, up to dot two fifty five."),
+("b29","Which subnet is this device in?","A device has address one nine two, one six eight, one, seventy, slash twenty six. The block size is sixty four, so subnets start at zero, sixty four, one twenty eight. Seventy lies between sixty four and one twenty seven. So, it is in the dot sixty four subnet."),
+("b30","How to choose the prefix","Now the reverse problem. You know how many devices you need, and want the best prefix. Find the smallest value of two to the power h, minus two, which is at least your number of hosts. Then the prefix is thirty two minus h."),
+("b31","Examples of choosing","Need fifty hosts? Two to the five, minus two, is thirty, too small. Two to the six, minus two, is sixty two, enough. So, slash twenty six. Need one hundred hosts? Slash twenty five. Twenty hosts? Slash twenty seven."),
+("b32","VLSM: different sizes","Real networks do not need equal subnets. With V L S M, variable length subnet masks, each subnet gets the size it needs. Sales needs fifty hosts, so slash twenty six. I T needs twenty, so slash twenty seven. A router link needs two, so slash thirty. Less waste."),
+("b33","Private address ranges","Remember private addresses, from the I P address video? They are ten dot zero dot zero dot zero, slash eight. One seventy two dot sixteen dot zero dot zero, slash twelve. And one ninety two dot one sixty eight dot zero dot zero, slash sixteen."),
+("b34","Special prefixes","Two special prefixes. Slash thirty two means exactly one address, a single host. And slash zero means every address on the internet. You will see zero dot zero dot zero dot zero, slash zero, as the default route."),
+("b35","Before CIDR: classful addressing","Before C I D R, addresses came in fixed classes. Class A was slash eight, with sixteen million addresses. Class B was slash sixteen, with sixty five thousand. And class C was slash twenty four, with two fifty four. If you needed three hundred hosts, you got a class B. Huge waste."),
+("b36","What CIDR changed","C I D R removed fixed classes. Now any prefix length, from zero to thirty two, can be used. Networks get the size they need, addresses are not wasted, and routing tables stay smaller. That helped the internet survive, and grow."),
+("b37","Route aggregation","C I D R also lets routers combine routes. The networks one nine two, one six eight, zero, slash twenty four, and one nine two, one six eight, one, slash twenty four, can be advertised together as one nine two, one six eight, zero, slash twenty three. One route, instead of two."),
+("b38","Longest prefix match","Routers keep a routing table of prefixes. If a destination matches more than one, the router picks the most specific, the longest prefix. Here, ten dot one dot two dot three matches slash eight, and slash sixteen. Slash sixteen wins."),
+("b39","Real world: cloud networks","You will use this in the cloud. For example, a virtual private network might use ten dot zero dot zero dot zero, slash sixteen. Inside it, a public subnet, ten dot zero dot one dot zero slash twenty four, and a private subnet, ten dot zero dot two dot zero slash twenty four."),
+("b40","Demo: see your own subnet","Let's try some tools. On Linux, type i p a. You will see your address with a slash, for example, one nine two, one six eight, one, ten, slash twenty four. And the broadcast address, shown as b r d."),
+("b41","Demo: ipcalc","The tool ipcalc, does the maths for you. Type ipcalc, then one nine two, one six eight, one, zero, slash twenty six. It prints the mask, the network address, the first and last host, the broadcast address, and the number of hosts."),
+("b42","Demo: Python","You can also use Python. Import the module called ipaddress, create a network, and call subnets, with a new prefix of twenty six. It lists all four subnets. Great for checking your homework."),
+("b43","Common mistakes","Watch out for these mistakes. Forgetting to subtract two for the network and broadcast addresses. Creating subnets that overlap. Making a subnet too small, with no room to grow. And thinking that slash twenty four means twenty four hosts."),
+("b44","Quick quiz: pause and answer!","Quick quiz. Pause and answer. One, what does slash twenty six mean? Two, how many usable hosts are in a slash twenty four? Three, what is the network address of one nine two, one six eight, one, seventy, slash twenty six? Four, how many bits are host bits in a slash twenty?"),
+("b45","Quiz answers","Answers. One, the first twenty six bits are the network. Two, two hundred fifty four. Three, one nine two, one six eight, one, sixty four. Four, twelve host bits, because thirty two minus twenty is twelve. How many did you get right?"),
+("b46","Common myths","Three common myths. The subnet mask is not a secret. It is just a pattern. Slash twenty four does not mean twenty four hosts. It means twenty four network bits. And subnetting does not create more addresses. It only splits the ones that you have."),
+("b47","Recap: subnetting and CIDR","Let's recap, slowly. An address has a network part and a host part. The mask, or the slash number, shows where the split is. Hosts equal two to the host bits, minus two. Block size equals two fifty six, minus the mask. And C I D R gives flexible sizes, and smaller routing tables."),
+("b48","Subscribe to Simple Stacks","If this helped, please like the video, and subscribe to Simple Stacks. Next up is D H C P and A R P, how devices get their addresses. Do watch the earlier video on I P addresses, first. Thanks for watching, and see you in the next one!"),
+]
+CTA="Want the full story, in detail? Watch my video, Subnetting and C I D R Explained, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","What does /24 mean?","What does slash twenty four mean, in an I P address?"),
+("r1b","Network bits","The number after the slash, tells how many bits belong to the network."),
+("r1c","Host bits and addresses","Slash twenty four means twenty four network bits, and eight host bits. That gives two hundred fifty six addresses."),
+("r1d","Minus two","Minus two, for the network and broadcast addresses, leaves two hundred fifty four usable hosts."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","What is a subnet mask?","What is a subnet mask?"),
+("r2b","Ones and zeros","It is a pattern of ones and zeros. Ones mark the network part. Zeros mark the host part."),
+("r2c","255.255.255.0 = /24","Two fifty five, two fifty five, two fifty five, zero, is the same as slash twenty four."),
+("r2d","Same network?","A device uses the mask, to decide if another device is on the same network."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Hosts in a /26?","How many hosts fit in a slash twenty six network?"),
+("r3b","Host bits","Thirty two minus twenty six, leaves six host bits."),
+("r3c","2 to the 6","Two to the power six, is sixty four addresses."),
+("r3d","Minus two","Minus two, leaves sixty two usable hosts."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")

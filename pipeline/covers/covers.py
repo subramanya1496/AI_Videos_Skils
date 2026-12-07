@@ -120,6 +120,18 @@ SPEC+=[
 ("REST APIs","Reel_GET_POST_PUT_DELETE_Explained","HTTP METHODS","EXPLAINED","GET POST PUT",ic_methods,"Networking basics in 30 seconds"),
 ("REST APIs","Reel_API_Status_Codes_Explained","API STATUS","CODES","EXPLAINED",ic_codes,"Networking basics in 30 seconds"),
 ]
+
+def ic_s24(v):
+    for i,(t_,c) in enumerate([("24 bits = network",(205,225,250)),("8 bits = hosts",(205,238,215)),("2^8 = 256 addresses",(255,243,196))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,52,v.PH)
+def ic_mask(v):
+    for i,(t_,c) in enumerate([("255.255.255.0",(255,243,196)),("=  /24",(205,238,215)),("1s = network",(205,225,250))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,56,v.PH)
+def ic_s26(v):
+    for i,(t_,c) in enumerate([("32 - 26 = 6 bits",(205,225,250)),("2^6 = 64",(255,243,196)),("64 - 2 = 62 hosts",(205,238,215))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,52,v.PH)
+SPEC+=[
+("Subnetting and CIDR","Reel_What_Does_Slash_24_Mean","WHAT DOES","/24","MEAN?",ic_s24,"Networking basics in 30 seconds"),
+("Subnetting and CIDR","Reel_Subnet_Mask_Explained","SUBNET MASK","EXPLAINED","IN 30 SEC",ic_mask,"Networking basics in 30 seconds"),
+("Subnetting and CIDR","Reel_How_Many_Hosts_in_a_Slash_26","HOSTS IN","A /26?","EXPLAINED",ic_s26,"Networking basics in 30 seconds"),
+]
 if __name__=="__main__":
     import os; os.makedirs("out",exist_ok=True)
     for topic,name,a,b,c,ic,tag in SPEC:
