@@ -42,6 +42,11 @@ T={
  ("Reel_Subnet_Mask_Explained","Cover_Subnet_Mask_Explained","Subnet Mask Explained in 30 Seconds #shorts","A subnet mask marks which part of an IP address is the network and which is the host. 255.255.255.0 is the same as /24.","what is a subnet mask, 255.255.255.0, subnet mask explained, cidr","Subnet mask in 30 seconds.","subnetmask 255255255 cidr networking subnetting simplestacks"),
  ("Reel_How_Many_Hosts_in_a_Slash_26","Cover_How_Many_Hosts_in_a_Slash_26","How Many Hosts in a /26? #shorts","32 minus 26 is 6 host bits, 2 to the 6 is 64, minus 2 gives 62 usable hosts. Easy subnet math.","how many hosts in a /26, subnet calculator, subnetting math, usable hosts","How many hosts fit in a /26?","subnetting cidr hosts networking ccna simplestacks"),
 ]),
+"DHCP and ARP":("DHCP and ARP Explained Simply: How Devices Get IP Addresses and Find Each Other (Beginner Friendly)",[
+ ("Reel_What_Is_DHCP_in_30_Seconds","Cover_What_Is_DHCP_in_30_Seconds","What Is DHCP? in 30 Seconds #shorts","DHCP gives your phone an IP address, mask, gateway and DNS automatically. Explained simply with a hotel analogy.","what is dhcp, dhcp explained, dhcp for beginners, ip address lease","What is DHCP and why do you get an IP address automatically?","dhcp ipaddress networking techbasics simplestacks"),
+ ("Reel_DHCP_DORA_Explained","Cover_DHCP_DORA_Explained","DHCP DORA Explained #shorts","Discover, Offer, Request, Acknowledge: the four DHCP steps in 30 seconds. A common networking interview question.","dhcp dora, discover offer request acknowledge, dhcp process, networking interview","DHCP DORA in 30 seconds.","dhcp dora networking ccna interview simplestacks"),
+ ("Reel_What_Is_ARP","Cover_What_Is_ARP","What Is ARP? #shorts","ARP finds the MAC address that belongs to an IP address on your local network. See how the request and reply work.","what is arp, arp explained, address resolution protocol, mac address, arp -a","What is ARP? Who has this IP address?","arp macaddress networking ccna techbasics simplestacks"),
+]),
 }
 import os
 os.makedirs("md",exist_ok=True)

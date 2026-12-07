@@ -132,6 +132,18 @@ SPEC+=[
 ("Subnetting and CIDR","Reel_Subnet_Mask_Explained","SUBNET MASK","EXPLAINED","IN 30 SEC",ic_mask,"Networking basics in 30 seconds"),
 ("Subnetting and CIDR","Reel_How_Many_Hosts_in_a_Slash_26","HOSTS IN","A /26?","EXPLAINED",ic_s26,"Networking basics in 30 seconds"),
 ]
+
+def ic_dhcp(v):
+    for i,(t_,c) in enumerate([("IP address",(205,238,215)),("Gateway + DNS",(255,243,196)),("Lease: 24 hours",(205,225,250))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,56,v.PH)
+def ic_dora(v):
+    for i,(t_,c) in enumerate([("Discover  Offer",(205,225,250)),("Request",(255,243,196)),("Acknowledge",(205,238,215))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,56,v.PH)
+def ic_arp(v):
+    for i,(t_,c) in enumerate([("Who has this IP?",(255,243,196)),("I am AA:BB:CC",(205,238,215)),("Cached: arp -a",(205,225,250))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,52,v.PH)
+SPEC+=[
+("DHCP and ARP","Reel_What_Is_DHCP_in_30_Seconds","WHAT IS","DHCP?","IN 30 SEC",ic_dhcp,"Networking basics in 30 seconds"),
+("DHCP and ARP","Reel_DHCP_DORA_Explained","DHCP","D O R A","EXPLAINED",ic_dora,"Networking basics in 30 seconds"),
+("DHCP and ARP","Reel_What_Is_ARP","WHAT IS","ARP?","EXPLAINED",ic_arp,"Networking basics in 30 seconds"),
+]
 if __name__=="__main__":
     import os; os.makedirs("out",exist_ok=True)
     for topic,name,a,b,c,ic,tag in SPEC:
