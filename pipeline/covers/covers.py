@@ -96,6 +96,18 @@ SPEC+=[
 ("OSI Model","Reel_What_Happens_When_You_Open_a_Website","DATA GOES","DOWN THE","7 LAYERS",ic_encap,"Networking basics in 30 seconds"),
 ("OSI Model","Reel_Fix_Network_Problems_Layer_by_Layer","FIX NETWORK","PROBLEMS BY","LAYER",ic_trbl,"Networking basics in 30 seconds"),
 ]
+
+def ic_https(v):
+    for i,(t_,c) in enumerate([("HTTP",(255,243,196)),("+ TLS",(205,238,215)),("= HTTPS",(253,229,208))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,64,v.PH)
+def ic_hs(v):
+    for i,(t_,c) in enumerate([("1 Client Hello",(205,225,250)),("2 Server certificate",(205,238,215)),("3 Secret key",(225,215,240)),("4 Encrypted!",(253,229,208))]): pill(v,120,1090+i*130,960,1200+i*130,t_,c,52,v.PH)
+def ic_cert(v):
+    for i,(t_,c) in enumerate([("site name",(255,243,196)),("public key",(255,243,196)),("CA signature",(205,238,215))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,58,v.PH)
+SPEC+=[
+("HTTPS and TLS","Reel_HTTPS_in_30_Seconds","WHAT THE","PADLOCK","MEANS",ic_https,"Networking basics in 30 seconds"),
+("HTTPS and TLS","Reel_The_TLS_Handshake_Explained","THE TLS","HANDSHAKE","IN 30 SEC",ic_hs,"Networking basics in 30 seconds"),
+("HTTPS and TLS","Reel_What_Is_a_Website_Certificate","WHAT IS A","WEBSITE","CERTIFICATE?",ic_cert,"Networking basics in 30 seconds"),
+]
 if __name__=="__main__":
     import os; os.makedirs("out",exist_ok=True)
     for topic,name,a,b,c,ic,tag in SPEC:
