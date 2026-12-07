@@ -108,6 +108,18 @@ SPEC+=[
 ("HTTPS and TLS","Reel_The_TLS_Handshake_Explained","THE TLS","HANDSHAKE","IN 30 SEC",ic_hs,"Networking basics in 30 seconds"),
 ("HTTPS and TLS","Reel_What_Is_a_Website_Certificate","WHAT IS A","WEBSITE","CERTIFICATE?",ic_cert,"Networking basics in 30 seconds"),
 ]
+
+def ic_restapi(v):
+    for i,(t_,c) in enumerate([("You (app)",(205,225,250)),("Waiter = API",(253,229,208)),("Kitchen = server",(205,238,215))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,56,v.PH)
+def ic_methods(v):
+    for i,(t_,c) in enumerate([("GET  read",(205,225,250)),("POST  create",(205,238,215)),("PUT  update",(255,243,196)),("DELETE  remove",(255,214,214))]): pill(v,160,1090+i*130,920,1200+i*130,t_,c,52,v.PH)
+def ic_codes(v):
+    for i,(t_,c) in enumerate([("2xx  success",(205,238,215)),("4xx  your mistake",(255,243,196)),("5xx  server failed",(255,214,214))]): pill(v,160,1100+i*150,920,1220+i*150,t_,c,56,v.PH)
+SPEC+=[
+("REST APIs","Reel_REST_API_in_30_Seconds","WHAT IS A","REST API?","IN 30 SEC",ic_restapi,"Networking basics in 30 seconds"),
+("REST APIs","Reel_GET_POST_PUT_DELETE_Explained","HTTP METHODS","EXPLAINED","GET POST PUT",ic_methods,"Networking basics in 30 seconds"),
+("REST APIs","Reel_API_Status_Codes_Explained","API STATUS","CODES","EXPLAINED",ic_codes,"Networking basics in 30 seconds"),
+]
 if __name__=="__main__":
     import os; os.makedirs("out",exist_ok=True)
     for topic,name,a,b,c,ic,tag in SPEC:

@@ -32,6 +32,11 @@ T={
  ("Reel_The_TLS_Handshake_Explained","Cover_The_TLS_Handshake_Explained","TLS Handshake Explained in 30 Seconds #shorts","Client Hello, server certificate, secret key, encrypted data: how your browser makes a secure connection.","tls handshake, ssl handshake, how https works, networking interview","How does your browser make a secure connection?","tlshandshake https networking interviewprep cybersecurity simplestacks"),
  ("Reel_What_Is_a_Website_Certificate","Cover_What_Is_a_Website_Certificate","What Is a Website Certificate? #shorts","A certificate is an ID card for a website, signed by a Certificate Authority like a passport office.","ssl certificate, what is a certificate, certificate authority, https","What is a website certificate? ID card for a website.","sslcertificate certificateauthority https cybersecurity techbasics simplestacks"),
 ]),
+"REST APIs":("REST APIs Explained Simply: HTTP Methods, JSON and Status Codes (Beginner Friendly)",[
+ ("Reel_REST_API_in_30_Seconds","Cover_REST_API_in_30_Seconds","What Is a REST API? in 30 Seconds #shorts","An API is like a restaurant menu: you order, the kitchen answers. REST APIs use URLs and HTTP methods. Simple explanation.","what is a rest api, api explained, rest api for beginners, restful api","What is a REST API? The menu analogy.","restapi api webdev programming techbasics simplestacks"),
+ ("Reel_GET_POST_PUT_DELETE_Explained","Cover_GET_POST_PUT_DELETE_Explained","GET, POST, PUT, DELETE Explained #shorts","The four HTTP methods behind most APIs: read, create, update and delete (CRUD).","http methods, get vs post, put vs patch, crud, rest api","GET, POST, PUT, DELETE in 30 seconds.","httpmethods getvspost crud restapi webdev simplestacks"),
+ ("Reel_API_Status_Codes_Explained","Cover_API_Status_Codes_Explained","API Status Codes Explained #shorts","200 means success, 404 means not found, 500 means the server failed. Learn what API status codes mean.","http status codes, 200 404 500, api status codes, rest api","What do API status codes mean?","statuscodes http404 restapi webdev programming simplestacks"),
+]),
 }
 import os
 os.makedirs("md",exist_ok=True)

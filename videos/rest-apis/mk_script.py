@@ -1,0 +1,76 @@
+S=[
+("a01","REST APIs, made easy","Every app on your phone talks to a server. The weather app, the maps app, the food delivery app. But how do they ask for data? They use an A P I. Today, you will understand R E S T A P Is, step by step, and slowly, for complete beginners."),
+("a02","Part of the Simple Stacks networking series","This is video eight on Simple Stacks. In the last video, we learned how H T T P S protects an H T T P conversation. Now we use that same H T T P conversation, to build and use A P Is."),
+("a03","What we will cover","Here is our plan. First, what an A P I is. Then, what R E S T means. Then resources and U R Ls, the H T T P methods, and J S O N. After that, status codes, headers, and security. We finish with a demo, and a quiz."),
+("a04","What is an API? The restaurant story","What is an A P I? Think of a restaurant. You sit at a table. You do not walk into the kitchen. You read the menu, and tell the waiter what you want. The waiter brings your food. The A P I is the waiter, and the menu."),
+("a05","An API is a contract","A P I stands for Application Programming Interface. It is a contract. It says, if you ask in this exact way, I will answer in this exact way. You do not need to know how the kitchen works. You only follow the menu."),
+("a06","Web APIs use HTTP","A web A P I lets one program talk to another program, over the internet, using H T T P. Your weather app is the client. The weather company's computer is the server. The app sends a request, and the server sends back a response."),
+("a07","What is REST?","So what is R E S T? It stands for Representational State Transfer. It is not a program, and not a protocol. It is a style, a set of rules, for designing web A P Is. An A P I that follows these rules is called a RESTful A P I."),
+("a08","Resources: the things in your API","The heart of R E S T is the resource. A resource is a thing that your A P I manages. Users, products, orders, photos, messages. Everything is a resource. Each resource gets its own address."),
+("a09","URLs identify resources","The address of a resource is its U R L. Slash users, means, all users. Slash users, slash forty two, means, the user with number forty two. Slash users, slash forty two, slash orders, means, the orders of that user."),
+("a10","Use nouns, not verbs","A good tip. Use nouns in your addresses, not verbs. Write slash users, not slash get users. The action is not in the address. The action is shown by the H T T P method. That is a big idea in R E S T."),
+("a11","HTTP methods: the verbs","So how do we say what to do? With the H T T P method, which is like a verb. The five main ones are: get, post, put, patch, and delete. Same address, different method, different action."),
+("a12","GET: read data","Get means, read. Get slash users, gives me the list of users. Get slash users, slash forty two, gives me one user. Get only reads. It never changes anything on the server."),
+("a13","POST: create something new","Post means, create. Post slash users, with the details of a new person in the body, creates a new user. The server picks the new number, and tells you about it."),
+("a14","PUT: replace","Put means, replace. Put slash users, slash forty two, with a full set of new details, replaces user forty two completely. If you leave a field out, it is gone. Send the whole thing."),
+("a15","PATCH: change one part","Patch means, change a part. Patch slash users, slash forty two, with just the new email, changes only the email. All the other fields stay the same. Use put for a full replacement, and patch for a small change."),
+("a16","DELETE: remove","Delete means, remove. Delete slash users, slash forty two, removes that user. After that, a get request for user forty two should say, not found."),
+("a17","CRUD: four basic actions","These map to four basic actions, known as C R U D. Create is post. Read is get. Update is put or patch. And delete is delete. Almost every app does these four things, again and again."),
+("a18","Safe and idempotent","Two useful words. Safe means, it does not change data. Get is safe. Idempotent means, doing it many times has the same result as doing it once. Put and delete are idempotent. Post is not. Two posts can create two users."),
+("a19","JSON: the data format","What does the data look like? Usually, J S O N. It stands for JavaScript Object Notation. It is simple text, with names and values, inside curly braces. Humans can read it, and every programming language can use it."),
+("a20","Anatomy of a request","A request has four parts. The method, like post. The U R L, the address. Headers, which are extra information. And an optional body, which carries the data, usually J S O N. Get requests usually have no body."),
+("a21","A request example","Here is a real request. Post, slash users. A header says the content is J S O N. And the body has a name, and an email. This request says, please create a new user, with these details."),
+("a22","Anatomy of a response","The response has three parts. A status code, which says how it went. Headers. And a body, which is usually J S O N again. The status code is the first thing a program checks."),
+("a23","Success codes: 2xx","Codes that start with two mean success. Two hundred, O K. Two oh one, created, which is the answer to a post. And two oh four, no content, which is common after a delete. Everything worked."),
+("a24","Client errors: 4xx","Codes that start with four mean, you made a mistake. Four hundred, bad request, your data is wrong. Four oh four, not found. Four oh nine, conflict, for example a duplicate email. The client should fix the request."),
+("a25","401 vs 403","Two codes are often confused. Four oh one means, I do not know who you are. Please log in. Four oh three means, I know who you are, but you are not allowed to do this. Who are you, versus, you may not."),
+("a26","Server errors: 5xx","Codes that start with five mean, the server failed. Five hundred, internal server error, something broke. Five oh three, service unavailable, the server is too busy, or down. Here, the mistake is not yours."),
+("a27","Query parameters","Sometimes we want to filter or sort a list. We add query parameters, after a question mark. Slash users, question mark, page equals two, and, limit equals ten. This asks for page two, with ten users per page."),
+("a28","Path vs query parameters","A simple rule. Use the path to say which resource. Slash users, slash forty two. Use query parameters to shape a list. Filter, sort, search, or page. Path for what, query for how."),
+("a29","Important headers","A few headers matter a lot. Content Type says what format the body is. Accept says what format you want back. And Authorization carries your proof of identity, like a token or a key."),
+("a30","Authentication","Most A P Is need to know who is calling. Two common ways: an A P I key, which is a secret string, and a token, often sent as Bearer, followed by the token. Always send them over H T T P S, never plain H T T P."),
+("a31","Stateless","Now, an important R E S T rule. It is stateless. The server does not remember you between requests. Each request must carry everything the server needs, such as the token. Every request stands on its own."),
+("a32","Why stateless is powerful","Why is that good? Any server can answer any request. So we can add more servers, behind a load balancer, when traffic grows. If one server fails, another one takes over. Stateless means easy to scale."),
+("a33","The REST rules","Here are the main R E S T rules. Client and server are separate. Requests are stateless. Responses can be cached. There is a uniform interface, meaning same style everywhere. And the system can have layers, like proxies."),
+("a34","Caching","Caching means, remembering an answer, so we do not ask again. A get response can carry a header that says, keep this for one hour. Then browsers and servers can reuse it. That makes your A P I faster, and cheaper."),
+("a35","Versioning","A P Is change over time. But old apps still use the old format. So we add a version in the address. Slash v one, slash users. Later, slash v two. Old apps keep working, and new apps get the new features."),
+("a36","Pagination","Imagine a million users. We never send them all at once. We send a page at a time. The response includes the data for this page, and a link, or a number, for the next page. This is called pagination."),
+("a37","Rate limiting: 429","To protect itself, an A P I may limit how many requests you can make, for example sixty per minute. If you go over, it replies with four twenty nine, too many requests. Wait a little, and try again."),
+("a38","Designing a good API","A few tips for a good A P I. Use nouns in plural, like users. Use the right method. Return the right status code. Give clear error messages. Version your A P I. And always use H T T P S."),
+("a39","Demo: GET with curl","Let's try it. In the terminal, type curl, followed by the address of an A P I. By default, curl sends a get request. You will see a J S O N answer. Add dash i, to also see the status code and the headers."),
+("a40","Demo: POST with curl","Now, create something. Type curl dash X POST, then dash H, to set the content type to J S O N, then dash d, followed by your J S O N data, then the address. The server answers, two oh one, created."),
+("a41","Demo: DELETE and 404","To delete, type curl dash X DELETE, and the address of user forty two. You get two oh four. Now do a get again, and you get four oh four, not found. Tools like Postman, and your browser, can do the same."),
+("a42","Real world: a weather app","Let's see a real example. You open a weather app. The app sends a get request, to the weather server, for your city. The server replies with J S O N, and a two hundred code. The app reads it, and draws the sun, or the rain."),
+("a43","Quick quiz: pause and answer!","Quick quiz. Pause and answer. One, which method creates a new resource? Two, what does the status code four oh four mean? Three, what does stateless mean? Four, which header carries your token? Answers next."),
+("a44","Quiz answers","Answers. One, post. Two, not found. Three, the server does not remember you between requests, so each request carries everything. Four, the Authorization header. How many did you get right?"),
+("a45","Common myths","Three common myths. R E S T is not a protocol, it is a style. R E S T does not require J S O N, though J S O N is the most common. And put and patch are not the same. Put replaces everything, patch changes a part."),
+("a46","Recap: REST APIs","Let's recap, slowly. An A P I is a contract. R E S T is a style for web A P Is. Resources have U R Ls, made of nouns. Methods are the verbs, get, post, put, patch, delete. J S O N carries the data. Status codes tell the result. And every request is stateless."),
+("a47","Subscribe to Simple Stacks","If this helped, please like the video, and subscribe to Simple Stacks. Next up is subnetting and C I D R. Do watch the earlier videos, on H T T P S, and the O S I model. Thanks for watching, and see you in the next one!"),
+]
+CTA="Want the full story, in detail? Watch my video, R E S T A P Is Explained, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","What is a REST API?","What is a R E S T A P I? Let's find out, in thirty seconds."),
+("r1b","An API is a menu","An A P I is like a restaurant menu. You order, and the kitchen answers."),
+("r1c","Resources have URLs","Every resource has an address, called a U R L, like slash users, slash forty two."),
+("r1d","HTTP methods say what to do","And H T T P methods say what to do: get, post, put, and delete."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","The HTTP methods","Four H T T P methods run most of the web."),
+("r2b","GET reads","Get reads data. It never changes anything."),
+("r2c","POST creates","Post creates new data."),
+("r2d","PUT updates, DELETE removes","Put updates it. And delete removes it."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","API status codes","What do A P I status codes mean?"),
+("r3b","2xx success","Two hundred means success. Two oh one means created."),
+("r3c","4xx your mistake","Four hundred codes mean you made a mistake. Four oh four, not found."),
+("r3d","5xx server failed","Five hundred codes mean the server failed."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('a')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
