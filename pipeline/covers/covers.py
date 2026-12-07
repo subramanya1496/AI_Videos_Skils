@@ -76,6 +76,26 @@ SPEC=[
 ("Ports and Sockets","Reel_6_Ports_Every_Developer_Should_Know","6 PORTS","EVERY DEV","MUST KNOW",lambda v: ic_grid(v,(80,443,22,53,25,3306)),"Networking basics in 30 seconds"),
 ("Ports and Sockets","Reel_How_to_See_Open_Ports","SEE YOUR","OPEN","PORTS",ic_term,"Networking basics in 30 seconds"),
 ]
+
+LCOL=[(255,214,214),(255,229,200),(255,243,196),(205,238,215),(205,225,250),(225,215,240),(232,232,232)]
+NM=["7 Application","6 Presentation","5 Session","4 Transport","3 Network","2 Data Link","1 Physical"]
+def ic_stack(v):
+    for i in range(7): pill(v,160,1090+i*68,920,1150+i*68,NM[i],LCOL[i],42,v.PH)
+def ic_encap(v):
+    rows=[("DATA",[("DATA",v.YP)]),("",[("H4",LCOL[3]),("DATA",v.YP)]),("",[("H3",LCOL[4]),("H4",LCOL[3]),("DATA",v.YP)]),("",[("H2",LCOL[5]),("H3",LCOL[4]),("H4",LCOL[3]),("DATA",v.YP)])]
+    for i,(_,parts) in enumerate(rows):
+        x=540-sum(150 if s!="DATA" else 300 for s,_c in parts)/2; y=1110+i*130
+        for s,c in parts:
+            w=150 if s!="DATA" else 300; pill(v,x,y,x+w-10,y+100,s,c,56,v.CB); x+=w
+def ic_trbl(v):
+    for i,L in enumerate([7,4,3,2,1]):
+        y=1100+i*105; pill(v,160,y,920,y+85,NM[7-L],LCOL[7-L],46,v.PH)
+    arr(v,(70,1590),(70,1110),v.ORANGE,10)
+SPEC+=[
+("OSI Model","Reel_OSI_Model_in_30_Seconds","THE OSI","MODEL","IN 30 SEC",ic_stack,"Networking basics in 30 seconds"),
+("OSI Model","Reel_What_Happens_When_You_Open_a_Website","DATA GOES","DOWN THE","7 LAYERS",ic_encap,"Networking basics in 30 seconds"),
+("OSI Model","Reel_Fix_Network_Problems_Layer_by_Layer","FIX NETWORK","PROBLEMS BY","LAYER",ic_trbl,"Networking basics in 30 seconds"),
+]
 if __name__=="__main__":
     import os; os.makedirs("out",exist_ok=True)
     for topic,name,a,b,c,ic,tag in SPEC:

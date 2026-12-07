@@ -22,6 +22,11 @@ T={
  ("Reel_6_Ports_Every_Developer_Should_Know","Cover_6_Ports_Every_Developer_Should_Know","6 Ports Every Developer Should Know #shorts","80, 443, 22, 53, 25 and 3306: the ports you will meet again and again.","common ports, port 80 443 22, well known ports, developer basics","6 ports every developer should know.","ports developer webdev devops networking simplestacks"),
  ("Reel_How_to_See_Open_Ports","Cover_How_to_See_Open_Ports","How to See Open Ports on Your Computer #shorts","Use ss -tulnp on Linux or netstat -ano on Windows to see which ports are listening.","how to check open ports, ss tulnp, netstat ano, open ports","See which ports are open on your computer.","openports netstat linux cybersecurity networking simplestacks"),
 ]),
+"OSI Model":("OSI Model Explained Simply: All 7 Layers for Beginners (Slow and Easy)",[
+ ("Reel_OSI_Model_in_30_Seconds","Cover_OSI_Model_in_30_Seconds","OSI Model in 30 Seconds #shorts","Seven layers, one easy sentence to remember them: All People Seem To Need Data Processing.","osi model, osi model 7 layers, osi model explained, networking basics","The OSI model in 30 seconds.","osimodel osi7layers networking techbasics learnnetworking simplestacks"),
+ ("Reel_What_Happens_When_You_Open_a_Website","Cover_What_Happens_When_You_Open_a_Website","What Happens When You Open a Website? (OSI Layers) #shorts","Your data goes down the seven layers, gets wrapped in headers, crosses the network and is unwrapped on the other side.","encapsulation, osi model example, how data travels, networking basics","What happens when you open a website? Data goes down the 7 layers.","encapsulation osimodel networking howtheinternetworks simplestacks"),
+ ("Reel_Fix_Network_Problems_Layer_by_Layer","Cover_Fix_Network_Problems_Layer_by_Layer","Fix Network Problems Layer by Layer #shorts","Network not working? Start at layer 1 and work up: cable, link, IP, port, app. The OSI model as a troubleshooting map.","network troubleshooting, osi model troubleshooting, ping, networking basics","Network not working? Check it layer by layer.","networktroubleshooting osimodel ping itsupport devops simplestacks"),
+]),
 }
 import os
 os.makedirs("md",exist_ok=True)
