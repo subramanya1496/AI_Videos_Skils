@@ -1,0 +1,77 @@
+S=[
+("b01","Disks, archives and cron","The disk is full. You need a backup. A task must run every night. Linux has simple tools for all three. In this video, you will learn d f, d u, tar, zip, and cron."),
+("b02","Linux series, video 11","This is video eleven of the Linux series on Simple Stacks. You know commands, scripts, and S S H. Now you will manage storage, make backups, and automate jobs, so your server looks after itself."),
+("b03","What we will cover","Our plan. First, checking disk space. Then disks and mounts. Then archives with tar and zip. Then simple backups. Then cron, for scheduled jobs. Finally, scenarios, a demo, and a quiz."),
+("b04","Check free space: df","Start with d f. It shows each file system, its size, how much is used, and how much is free. Always add dash h, for human readable sizes, like gigabytes. Look at the use percent column. Above ninety percent, you should act."),
+("b05","Check folder size: du","D f shows whole disks. D u shows folders. Use, d u, dash s h, then a folder, for one total. Without dash s, it lists every subfolder. Add dash, d, one, to go one level deep. Then pipe into sort, dash r h, to put the biggest first."),
+("b06","Find the space hog","When a disk fills up, work from the top. Run, s u d o, d u, dash, h, dash, d, one, slash var, then sort it. Find the biggest folder. Go inside, and repeat. Usually it is logs, caches, or old backups."),
+("b07","Find big files","To find single large files, use find. Find, slash var, dash, type f, dash, size, plus, one hundred M. That means files larger than one hundred megabytes. Check before you delete."),
+("b08","Inodes","One more way to run out of space. Every file uses an inode, a small record. A disk can have free gigabytes, but no free inodes, if it holds millions of tiny files. Check with, d f, dash i."),
+("b09","Block devices: lsblk","Now, the disks themselves. Lsblk lists block devices as a tree. A disk, like s d a, has partitions, like s d a one. You see sizes, types, and mount points. A blank mount point, means the partition is not mounted."),
+("b10","Naming and blkid","Disks appear under slash dev. S d a, is the first S C S I or S A T A disk. N v m e, is a fast solid state drive. Blkid shows each partition's file system type, and its U U I D, a permanent identifier."),
+("b11","File systems","A partition needs a file system, to store files. On Linux, e x t four is the common default. X F S is popular on servers. Making one is called formatting."),
+("b12","Mounting","Linux has no drive letters. A disk is mounted onto a folder. S u d o, mount, slash dev, slash s d b one, slash mnt, slash data. Now, files on that partition appear in, slash mnt slash data. To remove it safely, use, u mount."),
+("b13","Careful with mkfs","A warning. Making a file system, with, mkfs, erases everything on that partition. There is no undo. Always check the device name, with lsblk, twice. A wrong letter can destroy the wrong disk."),
+("b14","fstab","A mount made by hand disappears after a reboot. To make it permanent, add a line to, slash e t c, slash f s tab. It lists the device, the mount point, the type, options, and two numbers. Use the U U I D, not the device name, because names can change."),
+("b15","Test fstab safely","A mistake in f s tab can stop the machine from booting. So after editing, run, s u d o, mount, dash a. It mounts everything in the file. If it prints an error, fix it now, before you reboot."),
+("b16","Why archives?","Now, archives. An archive packs many files into one file. That makes copying, emailing, and backing up easy. A compressed archive is also smaller. The classic Linux tool is tar."),
+("b17","tar: create","To create an archive, use, tar, dash, c, v, f, then the archive name, then the files. C is create. V is verbose, so it lists files. F means, the next word is the file name. For example, tar, c v f, backup dot tar, project."),
+("b18","tar with gzip","Add the letter z, for gzip compression. Tar, c z v f, backup dot tar dot g z, project. The file ends in, dot tar dot g z, or, dot t g z. It is much smaller. Use j for bzip two, or J for x z, which compress even more, but slower."),
+("b19","tar: list and extract","To look inside, without extracting, use, t. Tar, t z f, backup dot tar dot g z. To extract, use, x. Tar, x z f, backup dot tar dot g z. Add dash, C, and a folder, to extract somewhere else."),
+("b20","tar tips","Two tips. Relative paths are safer, so archives extract into their own folder. And, dash, dash, exclude, lets you skip things, like node underscore modules, or log files. A good habit is to list an archive, before you extract it."),
+("b21","zip and unzip","Zip is useful when you share files with Windows users. Zip, dash r, archive dot zip, folder, creates it. Unzip, archive dot zip, extracts it. Unzip, dash l, lists the contents."),
+("b22","gzip and friends","Gzip compresses a single file, and replaces it, with a dot g z file. Gunzip reverses it. Zcat, and, z grep, read compressed files without extracting them. This is how rotated log files are stored, so you can still search them."),
+("b23","Backup with rsync","For copies that stay up to date, use rsync. Rsync, dash a, source, destination. It copies only changes. Add dash, dash, delete, to make the copy an exact mirror. Be careful with that flag. It removes files from the destination, that are gone from the source."),
+("b24","A simple backup script","A backup script is short. Make a date stamp, with, date, plus, percent capital Y, dash, percent m, dash, percent d. Then run tar into a file with that date in its name. One archive per day, and nothing is overwritten."),
+("b25","The 3-2-1 rule","One golden rule. Keep three copies of your data, on two different types of storage, with one copy somewhere else. A backup on the same disk, is not a real backup. And, a backup you never tested, is just a hope. Practise restoring."),
+("b26","Why cron?","Now, automation. Cron is the Linux scheduler. It runs commands at the times you choose, every minute, every night, every Monday."),
+("b27","crontab","Each user has a crontab, a list of scheduled jobs. Edit yours with, crontab, dash, e. List it with, crontab, dash, l. Remove it with, crontab, dash, r, but be careful, because it deletes everything, without asking."),
+("b28","The five fields","A cron line has five time fields, then the command. Minute, hour, day of the month, month, and day of the week. A star means every. So, five stars means, every minute."),
+("b29","Cron examples","Examples. Zero, two, star, star, star, runs at two a m every day. Star slash five, star, star, star, star, runs every five minutes. Thirty, eight, star, star, one, runs at eight thirty, every Monday. Zero, zero, one, star, star, runs on the first of each month."),
+("b30","Special symbols","Four symbols help. A comma, gives a list, like one, three, five. A dash gives a range, like one to five, for Monday to Friday. A slash gives a step, like every ten. And at reboot, is a shortcut that runs a job, once, when the machine starts."),
+("b31","Cron environment","One big trap. Cron runs with a tiny environment, with a short P A T H. A command that works in your terminal, may fail in cron. So use full paths, like slash usr slash bin slash python three. And use the full path to your script, too."),
+("b32","Output and logs","Cron has no screen. Its output is emailed, or lost. So redirect it. Add, greater than, greater than, a log file, then, two, greater than, ampersand, one. That appends both normal output and errors to the log. It is the first thing to check when a job fails."),
+("b33","Make the script executable","Before you schedule a script, test it by hand. Make it executable, with chmod, plus x. Run it with the full path, from a different folder. If it works there, it will probably work in cron. Then add one line to the crontab."),
+("b34","System cron folders","Besides user crontabs, there are system folders. Slash e t c, slash cron dot daily, dot weekly, and dot monthly. Put an executable script inside, and it runs on that schedule."),
+("b35","Check that cron ran","How do you know cron ran your job? On Ubuntu, search the system log. Grep, c r o n, in, slash var, slash log, slash syslog. Or use, journalctl, dash u, cron. You will see a line for each run, with the command."),
+("b36","Other schedulers","Two alternatives. The, at, command runs a job once, at a later time. And systemd timers are the modern option, with better logging, and catch up after downtime. For simple jobs on one machine, cron is still the quickest, and the most common."),
+("b37","logrotate","Logs grow forever, unless something rotates them. Logrotate renames old logs, compresses them, and deletes the oldest. Its settings live in, slash e t c, slash logrotate dot d. It usually runs daily, from cron or a timer. Check it, if logs fill your disk."),
+("b38","Scenario: disk full","Scenario. The server says, no space left on device. Run, d f, dash h. The root disk is one hundred percent. Then, s u d o, d u, dash h, dash d one, slash var, sort it. Logs are huge. Clean them safely, and set up logrotate."),
+("b39","Scenario: nightly backup","Scenario. You want a nightly backup. Write a script that makes a dated tar dot g z of your project. Test it. Then add a cron line, zero, two, star, star, star, with the full path, and a log file. Check the archive next morning."),
+("b40","Scenario: cron did not run","Scenario. Your cron job never runs. Check, in order. Is the syntax right? Is the script executable? Does it use full paths? Is the cron service running? What does the log file say? Nine times out of ten, it is a path problem."),
+("b41","Scenario: restore","Scenario. A file was deleted. You have the nightly archive. List it first, with, tar, t z f. Then extract only that file, by naming it, into a safe folder, with dash C. Compare, then copy it back. A backup is only useful, when you can restore it."),
+("b42","Cleanup old backups","Backups pile up. Delete old ones with find. Find, the backup folder, dash, name, star dot tar dot g z, dash, mtime, plus, thirty. Add dash delete, but only after you run it without, and check the list. Put it in cron, too."),
+("b43","Cheat sheet","The cheat sheet. D f dash h, free space. D u dash s h, folder size. Lsblk, disks. Mount and u mount. Tar c z v f, to create. Tar x z f, to extract. Crontab dash e, to schedule. And always test, before you schedule."),
+("b44","Demo: disk and archive","Demo time. Run, d f, dash h. Then, d u, dash s h, on your home folder. Then, tar, c z v f, backup dot tar dot g z, notes. Then, tar, t z f, to list it. This output is illustrative, and yours will differ."),
+("b45","Demo: cron","Next, run, crontab, dash e. Add a line, every minute, that appends the date to a log file. Wait a minute. Then, cat the log. A new line appears every minute. Remove the line, when you finish testing."),
+("b46","Common mistakes","Common mistakes. Using mkfs on the wrong disk. Forgetting the U U I D in f s tab, and breaking boot. Extracting a tar into the wrong folder. Using dash, dash, delete without checking. And scheduling a script, without full paths."),
+("b47","Quiz time","Quiz time. Question one. Which command shows free disk space? Question two. Which tar letter extracts an archive? Question three. How many time fields are in a cron line? Pause, and think. The answers come next."),
+("b48","Quiz answers and subscribe","Answers. One, d f dash h. Two, x. Three, five. If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, Docker basics. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Linux Disks, Archives and Cron for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Disk full?","The server says, no space left on device. How do you find what is using the disk?"),
+("r1b","df -h","Run d f dash h. Look at the use percent. Above ninety percent, you must act."),
+("r1c","du and sort","Run s u d o d u dash h dash d one, slash var, then sort dash r h. The biggest folder comes first."),
+("r1d","Go deeper","Go inside the biggest folder, and repeat. Usually it is logs. Clean safely, and set up logrotate."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","tar in 30 seconds","How do you make and open an archive in Linux?"),
+("r2b","Create","Tar c z v f, backup dot tar dot g z, folder. C is create, z is gzip, f is the file name."),
+("r2c","List","Tar t z f, lists the contents, without extracting."),
+("r2d","Extract","Tar x z f extracts. Add dash capital C, to choose the destination folder."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","cron schedule","How do you run a script every night in Linux?"),
+("r3b","crontab -e","Run crontab dash e, and add a line. Five time fields, then the command."),
+("r3c","Read the fields","Zero, two, star, star, star. Minute zero, hour two. So it runs at two a m every day."),
+("r3d","Use full paths","Cron has a tiny path. Use full paths, and redirect the output to a log file."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
