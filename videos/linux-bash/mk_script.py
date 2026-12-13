@@ -1,0 +1,77 @@
+S=[
+("b01","Bash scripting basics","Typing the same commands again and again is boring. A bash script saves them in a file, so you can run them with one command. In this video, you will learn variables, arguments, conditions, loops, and functions, and write real scripts. Step by step."),
+("b02","Linux series, video 8","This is video eight of the Linux series on Simple Stacks. You should know basic commands, permissions, and how to edit a file with nano. Scripting is where Linux starts to feel like a superpower, because you automate your work."),
+("b03","What we will cover","Our plan. First, your first script, and how to run it. Then variables, arguments, and user input. Then conditions, and loops. Then functions, and safer scripts. Finally, real examples, common errors, a demo, and a quiz."),
+("b04","What is a script?","A script is just a text file, full of commands, which the shell runs from top to bottom. Anything you type in the terminal, you can put in a script. The difference is, you write it once, and run it as often as you like."),
+("b05","Your first script","Open nano, and create a file called hello dot s h. Type three lines. First, hash, bang, slash bin slash bash. Second, echo, quote, Hello from my script, quote. Third, echo, quote, Today is, quote, then the date command. Save and exit."),
+("b06","The shebang line","The first line is called the shebang. It starts with a hash, and an exclamation mark, then the path of the program that should run the file. Here, it is slash bin slash bash. Without it, the system may use a different shell."),
+("b07","Make it executable","A new file is not executable. Use c h m o d, plus x, hello dot s h. Now run it with dot slash, hello dot s h. The dot slash means, in this folder. Or skip c h m o d, and run it with, bash, hello dot s h."),
+("b08","Comments","Any line that starts with a hash is a comment. The shell ignores it. Use comments to explain why you did something, not only what. In six months, you will thank yourself. The shebang is the one special case, a comment with a job."),
+("b09","Variables","Variables store values. Write, name equals stacks, with no spaces around the equals sign. To use it, put a dollar sign in front. Echo, quote, Hello, dollar name, quote. Use double quotes, so the variable is expanded."),
+("b10","Command substitution","You can save the output of a command in a variable. Write, today equals, dollar, open bracket, date plus percent capital Y, dash, percent m, dash, percent d, close bracket. Now dollar today holds a date like this. Very useful for file names."),
+("b11","Arguments","Scripts can receive arguments, like commands do. Inside the script, dollar one, is the first argument. Dollar two, is the second. Dollar zero, is the script name. Dollar hash, is how many arguments were given. And dollar at, means all of them."),
+("b12","Example: greet.sh","Here is a tiny script, greet dot s h. It has one line, echo, quote, Hello, dollar one, quote. Run it, dot slash greet dot s h, Maya, and it prints, Hello Maya. Change the argument, and the output changes. No editing needed."),
+("b13","Reading input","To ask the user a question, use read. Read, dash p, quote, Your name, colon, quote, name. The dash p option shows a prompt. The answer is stored in the variable. Then echo, quote, Hi, dollar name, quote, uses it."),
+("b14","Exit codes","Every command ends with an exit code. Zero means success. Anything else means a problem. After a command, echo dollar question mark, shows the code. Scripts use this to decide what to do next. We will use it in conditions."),
+("b15","if statements","An if statement makes a decision. If, space, open square bracket, space, condition, space, close square bracket, semicolon, then. Commands go here. Then, fi, which is if backwards, closes it. The spaces inside the brackets are required."),
+("b16","Test operators","Handy tests. Dash f, file exists. Dash d, directory exists. Dash z, string is empty. Equals, strings are equal. For numbers, use dash e q, dash g t, and dash l t, for equal, greater than, and less than."),
+("b17","else and elif","Add else, for the other case. Add elif, for another condition, in between. The shell checks from the top, and runs the first branch that is true. Example, if the score is above ninety, print A. Elif, above eighty, print B. Else, print C."),
+("b18","Spaces matter","The most common beginner error. In square brackets, you need spaces on both sides. Writing, open bracket, dash f, file, close bracket, with no spaces, gives an error. Also, no spaces around the equals sign when you assign a variable."),
+("b19","And, or","Run a second command only if the first one succeeds, with double ampersand. Mkdir backup, and, cd backup. Run it only if the first fails, with double pipe. Command, or, echo, quote, failed, quote. Short, and very common in scripts."),
+("b20","for loops","A for loop repeats commands, for each item in a list. For name in, anna, ben, carl, semicolon, do. Echo, dollar name. Done. It prints three names. Use done, to close the loop, just like fi closes an if."),
+("b21","Looping over files","Loops are great with files. For f in star dot t x t, semicolon, do, echo, quote, dollar f, quote, done. The star is a wildcard, so the loop visits every text file in the folder. Always put the variable in double quotes."),
+("b22","while loops","A while loop repeats while a condition is true. Set count equals one. While, count is less than or equal to three, do, echo, dollar count, and then add one to count. Done. It prints one, two, three. Be careful, and always change something, or it never ends."),
+("b23","Arithmetic","For math, use double round brackets. Echo, dollar, open double bracket, five plus three, close double bracket, prints eight. You can use variables inside, without the dollar sign. Total equals, dollar, double bracket, a times b, close. Bash handles whole numbers only."),
+("b24","Functions","A function groups commands under a name. Write the name, then round brackets, then curly brackets with the commands. Define it first, then call it by its name. Functions avoid repeating code, and make scripts easier to read."),
+("b25","Function arguments","Functions take arguments, just like scripts. Inside, dollar one is the first argument of the function. Define, say hello, which echoes, Hello, dollar one. Then call, say hello, Maya, and say hello, Ben. One definition, many uses."),
+("b26","The exit command","Use exit, to stop a script. Exit zero, means success. Exit one, or any other number, means failure. Other scripts and tools read this code. If your script fails, exit with a non zero code, so that everyone knows."),
+("b27","Safer scripts","Add one line near the top. Set dash e. It stops the script when a command fails, instead of carrying on blindly. Many people also add, dash u, to stop on unset variables. Short, and it prevents expensive mistakes."),
+("b28","Quote your variables","If a value contains spaces, an unquoted variable breaks into pieces. A file called, my notes, would become two words. Always write, double quote, dollar file, double quote. It is the single most useful habit in bash scripting."),
+("b29","Debugging","When a script misbehaves, run it with, bash dash x, and the script name. Bash prints each command, with a plus sign, before it runs. You see exactly what the shell does, and which variable had which value. Debugging made easy."),
+("b30","Check the arguments","A good script checks its input. If dollar hash is less than one, print a usage message, and exit one. For example, Usage, backup dot s h, folder. This tells the user what to do, instead of failing in a confusing way later."),
+("b31","Output and logging","You can redirect output inside scripts. Echo, quote, started, quote, double arrow, backup dot log, appends a line to a log file. Add, two, arrow, and, ampersand one, to send errors to the same place. Logs help you understand what happened, later."),
+("b32","Example: backup script","A simple backup. Set source to, home slash stacks slash docs. Set dest to, home slash stacks slash backup dash, date. Then, c p dash r, source, dest, and echo, backup done. The date in the name makes every backup unique."),
+("b33","Example: restart if down","This one checks a service. S y s t e m c t l, is dash active, dash dash quiet, nginx, double pipe, s u d o, system c t l restart nginx. If nginx is not active, restart it. Run on a schedule, it becomes a tiny watchdog."),
+("b34","Example: bulk rename","Rename many files at once. For f in star dot t x t, do, m v, quote, dollar f, quote, quote, old dash, dollar f, quote, done. Every text file gets the prefix, old. Test with echo in front of m v first, to be safe."),
+("b35","Run from anywhere","To run a script from any folder, put it in a folder that is in your path, like home slash bin. Remember, from the last video, adding that folder to path, in dot bash r c. Then you just type the script name, without dot slash."),
+("b36","Scripts and cron","Scripts become powerful when they run by themselves. On Linux, the tool that runs commands on a schedule is cron. You tell it to run your backup script every night. We will cover cron in a later video."),
+("b37","Read before you run","Never run a script you do not understand. A script can delete files, or change settings, with your permissions. Be extra careful with commands that download a script, and pipe it into bash. Read it first, then run it."),
+("b38","A script template","A tidy script has a pattern. Shebang, first. Then a short comment about what it does. Then settings, like set dash e. Then variables. Then functions. And finally, the main commands. A clear structure helps others, and your future self."),
+("b39","Scenario: permission denied","Scenario. You run, dot slash, backup dot s h, and see, permission denied. The file is not executable. Fix it with c h m o d plus x. Or run it with, bash, backup dot s h. Check with l s dash l, for the x."),
+("b40","Scenario: command not found","Scenario. You type, backup dot s h, and see, command not found. The shell does not look in the current folder. Use, dot slash, backup dot s h. Or move the script into a folder in your path. Remember the path lesson."),
+("b41","Scenario: syntax error","Scenario. The script says, unexpected end of file, or syntax error. Check that every if has a fi. Every for has a done. Check the spaces inside square brackets. Then run bash dash x, to see where it stops."),
+("b42","Demo: first script","Demo time. Type, nano, hello dot s h. Write the shebang, and an echo line. Save. Then, c h m o d plus x, hello dot s h. Then, dot slash hello dot s h. You see the message. This output is illustrative."),
+("b43","Demo: arguments and if","Next, a script with an if. Check if the folder in dollar one exists. If it does, print found. Else, print missing. Run it with a real folder, and with a fake one. You see both branches. Try it on your machine."),
+("b44","Common mistakes","Common mistakes. Spaces around the equals sign. Missing spaces inside square brackets. Forgetting c h m o d plus x. Not quoting variables. Running a script you never read. And forgetting the shebang line."),
+("b45","Quiz time, part 1","Quiz time. Question one. What does the first line, hash, bang, slash bin slash bash, do? Question two. How do you read the first argument in a script? Pause, and think. The answers come in the next scene."),
+("b46","Quiz answers and part 2","Answers. One, it chooses bash to run the script. Two, dollar one. Question three. Which command makes a file executable? C h m o d plus x. And question four. Which loop repeats for each item in a list? The for loop."),
+("b47","Recap: bash scripting","Let's recap, slowly. A script is a file of commands, starting with a shebang. Make it executable, and run it with dot slash. Use variables, arguments, if, and loops. Quote your variables. Use set dash e, and bash dash x for safety."),
+("b48","Subscribe to Simple Stacks","If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, S S H, and remote servers. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Linux Bash Scripting for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Bash script","How do you write your first bash script?"),
+("r1b","Shebang","Start with the shebang line. Hash, bang, slash bin slash bash."),
+("r1c","Add commands","Add your commands. For example, echo, Hello from my script."),
+("r1d","Run it","C h m o d plus x, then run it with dot slash and the file name."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Variables and args","How do variables and arguments work in bash?"),
+("r2b","Variables","Write name equals stacks, with no spaces. Use it as dollar name."),
+("r2c","Arguments","Dollar one is the first argument, dollar two is the second."),
+("r2d","Quote them","Always put variables in double quotes, so spaces do not break them."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","if and for","How do you make decisions and loops in bash?"),
+("r3b","if","If, square brackets with spaces, then, and finish with fi."),
+("r3c","Tests","Dash f checks a file. Dash d checks a folder. Dash e q compares numbers."),
+("r3d","for","For f in star dot t x t, do something, done. One loop, every file."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
