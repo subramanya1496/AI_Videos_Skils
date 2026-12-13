@@ -1,0 +1,77 @@
+S=[
+("b01","Package management with apt","Need to install software on Linux? You do not download a setup file. You use a package manager. In this video, you will learn apt, the tool that installs, updates, and removes software on Ubuntu and Debian. Slowly, step by step."),
+("b02","Linux series, video 6","This is video six of the Linux series on Simple Stacks. You should know basic commands, and permissions, especially s u d o. Every server you set up, starts with the package commands in this video."),
+("b03","What we will cover","Our plan. First, what packages and repositories are. Then apt update, and apt upgrade. Then search, install, and remove. Then third party repositories, and d p k g. Then snap. Finally, real scenarios, a demo, and a quiz."),
+("b04","What is a package manager?","Think of a package manager as an app store, for the command line. You ask for a program by name. It finds it, downloads it, installs it, and later, updates or removes it. All with one simple command."),
+("b05","What is a package?","A package is a single file, that holds a program. Inside are the program files, and some information, like the name, the version, and which other packages it needs. On Ubuntu and Debian, packages end in dot d e b."),
+("b06","Dependencies","Most programs need other pieces to work. These are called dependencies. Without a package manager, you would hunt for each piece by hand. With apt, you ask for one program, and apt installs everything it needs, automatically."),
+("b07","Repositories","Where do packages come from? From repositories. A repository is a server, that stores thousands of packages, checked and signed by the distribution team. Your system keeps a list of them, and downloads software only from there."),
+("b08","Different families","Different Linux families use different tools. Ubuntu and Debian use apt. Fedora, and Red Hat style systems, use d n f. Arch uses pacman. The ideas are the same, only the commands change. In this video, we use apt."),
+("b09","apt and apt-get","You may also see apt dash get. It is the older tool, still common in scripts and guides. The newer command, apt, is friendlier, with progress bars and clear output. For typing by hand, use apt. For scripts, many people still prefer apt dash get."),
+("b10","Why sudo","Installing software changes the whole system, so these commands need admin rights. Put s u d o in front. Searching and showing information does not need it, but update, install, and remove do. Without it, you get a permission error."),
+("b11","apt update","Step one, always. S u d o, apt update. This does not install anything. It only refreshes the list of available packages and versions, from the repositories. Without it, your system may not know about newer versions."),
+("b12","apt upgrade","Next, s u d o, apt upgrade. This installs newer versions of the packages you already have. It shows the list, and asks you to confirm with y. It never removes packages, which makes it safe for routine use."),
+("b13","update vs upgrade","This confuses almost everyone. Update, refreshes the list. Upgrade, installs the new versions. Think of update as checking the menu, and upgrade as ordering the food. So the habit is, update first, then upgrade."),
+("b14","Seeing what can upgrade","Before upgrading, you can look. Apt list dash dash upgradable, shows which packages have newer versions waiting. Full dash upgrade, is a stronger version, that may also remove packages, when a new version needs it. Use it knowingly."),
+("b15","apt search","To find a program, use apt search, and a keyword. It lists matching packages, with short descriptions. The list can be very long, so pipe it into head, or into grep, to narrow it down. Searching does not need s u d o."),
+("b16","apt show","Found something? Check it first. Apt show, and the package name, prints its version, size, dependencies, and a longer description. It is a good habit, before you install something that you do not know."),
+("b17","apt install","Now the main one. S u d o, apt install, and the name. For example, apt install htop. Apt works out the dependencies, shows what it will download, and asks for confirmation. Press y, then enter, and it installs."),
+("b18","Install many, and -y","You can install several programs at once. Apt install curl, git, and htop, in one line. Adding dash y, answers yes automatically, which is handy in scripts. But when you are learning, read the list first, before you confirm."),
+("b19","What install does","Behind the scenes, apt does four things. It downloads the package. It fetches the dependencies. It unpacks the files into the right places. And it configures everything, so the program is ready to run."),
+("b20","Check what is installed","To see what you have, use apt list dash dash installed. Pipe it into grep, to check one name. Or use, which, and the program name, to see where its command lives. Then run it with dash dash version."),
+("b21","apt remove","To uninstall, use s u d o, apt remove, and the name. The program is gone, but its settings files stay in slash e t c. That is useful if you plan to install it again, and keep your configuration."),
+("b22","apt purge","To remove everything, including the settings, use purge. S u d o, apt purge, nginx. Use it when you want a clean start. Be careful, because your custom configuration will be deleted too."),
+("b23","apt autoremove","When you install a program, its dependencies come along. After you remove the program, those extras may stay behind. S u d o, apt autoremove, finds the packages that nobody needs anymore, and removes them. A good cleanup habit."),
+("b24","The apt cache","Apt keeps downloaded package files in a cache, under slash var slash cache slash apt. Over time, it uses disk space. S u d o, apt clean, empties it. It is safe, because the packages can always be downloaded again."),
+("b25","Fix broken installs","Sometimes an install stops halfway, and leaves things broken. Try, s u d o, apt install dash f, which means, fix broken. Or run, s u d o, d p k g, dash dash configure dash a, to finish pending setup. Then run apt update again."),
+("b26","The lock error","A common error says, could not get lock. It means another apt process is running, maybe an automatic update. Wait a minute, and try again. Do not delete lock files blindly. Check with p s, if something is really running."),
+("b27","Where repositories are listed","Your repositories are listed in slash e t c slash apt slash sources dot list, and in the folder, sources dot list dot d. Newer Ubuntu versions use files ending in dot sources. Read them with cat, and never edit them casually."),
+("b28","Third-party repositories","Sometimes a program is not in the default repositories, or you want a newer version. Many projects publish their own repository. Adding it means trusting that project, with your whole system. Only add repositories from sources you trust."),
+("b29","PPAs","On Ubuntu, a P P A is a personal package archive. You add it with s u d o, add dash apt dash repository, and the P P A name. Then run apt update, and install as usual. Each repository is signed with a key, which apt checks."),
+("b30","dpkg and .deb files","Sometimes you download a dot d e b file directly. Apt can install it, with s u d o, apt install, dot slash, and the file name. This also installs dependencies. The older tool, d p k g dash i, installs the file, but does not fetch dependencies."),
+("b31","dpkg queries","D p k g is also great for questions. D p k g dash l, lists installed packages. D p k g dash capital L, and a name, lists the files of a package. And d p k g dash capital S, and a file path, tells you which package owns that file."),
+("b32","apt policy","Which version will you get? Apt policy, and the name, shows the installed version, the candidate version, and which repository it comes from. Candidate means, the version apt would install right now."),
+("b33","Holding a package","Sometimes you must keep a specific version, because a newer one breaks your application. Apt dash mark hold, and the name, freezes it. Apt dash mark unhold, releases it. Apt dash mark showhold, lists the held ones."),
+("b34","What is snap?","Snap is another way to install software, popular on Ubuntu. A snap is a self contained bundle, that includes its own dependencies, and runs in a sandbox. Snaps come from the Snap Store, and update themselves automatically."),
+("b35","snap commands","The commands are simple. S u d o, snap install, and the name. Snap list, shows installed snaps. Snap find, searches the store. S u d o, snap remove, uninstalls. And snap refresh, updates them now. Some tools need dash dash classic."),
+("b36","apt vs snap","So which one? Apt packages are small, fast, and share libraries. Snaps are bigger, slower to start, but bundle everything, and stay up to date. A simple rule. Use apt first, and use snap when apt has no good version."),
+("b37","Other package managers","Here is a quick translation table. Install is, apt install, on Ubuntu, d n f install, on Fedora, and pacman dash capital S, on Arch. Remove, and search, have similar partners. Learn one well, and the others feel familiar."),
+("b38","Automatic security updates","Servers need security patches. On Ubuntu, the package, unattended dash upgrades, installs security updates automatically. Install it with apt, and it runs in the background. Still, check your servers regularly, and reboot when the system asks."),
+("b39","Scenario: new server","A real scenario. You have a fresh server. Step one, s u d o, apt update. Step two, s u d o, apt upgrade. Step three, install your tools, like curl, git, and htop. Then reboot, if the system asks. Always begin a new server this way."),
+("b40","Scenario: install nginx","Another one. You need a web server. S u d o, apt install nginx. Then check, system c t l status nginx, and it says active. Open the server address in a browser, and you see the welcome page. Three steps, done."),
+("b41","Scenario: package not found","Now an error. Unable to locate package. First, did you run apt update? Next, check the spelling, with apt search. Finally, the package may live in another repository, or have a different name, so read the documentation."),
+("b42","Demo: update and install","Demo time. Type, s u d o, apt update. Then, apt search, htop. Then, apt show, htop. Then, s u d o, apt install htop. This output is illustrative, and yours will differ. Try it on your own machine."),
+("b43","Demo: remove and clean","Next, type, which htop, to see its path. Then, s u d o, apt remove htop. Then, s u d o, apt autoremove. And, d p k g dash l, pipe, grep htop, to confirm that it is gone."),
+("b44","Common mistakes","Common mistakes. Installing before running apt update. Using apt remove, when you meant purge. Adding random repositories from the internet. And pressing y, or typing dash y, without reading what will be removed."),
+("b45","Quiz time, part 1","Quiz time. Question one. Which command refreshes the package list? Question two. Which command removes a package, and its configuration files? Pause, and think. The answers come in the next scene."),
+("b46","Quiz answers and part 2","Answers. One, apt update. Two, apt purge. Question three. Which command cleans up unused dependencies? Apt autoremove. And question four. Which tool installs self contained packages, from the Snap Store? Snap."),
+("b47","Recap: package management","Let's recap, slowly. A package manager installs software, with its dependencies. Update refreshes the list, and upgrade installs new versions. Install, remove, and purge manage programs. Repositories are trusted sources. And snap is another option."),
+("b48","Subscribe to Simple Stacks","If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, editors, and environment variables. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Linux Package Management with apt for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","apt update vs upgrade","What is the difference between apt update, and apt upgrade?"),
+("r1b","apt update","S u d o, apt update refreshes the list of available packages. It installs nothing."),
+("r1c","apt upgrade","S u d o, apt upgrade installs the newer versions of the programs you already have."),
+("r1d","The habit","So the habit is, update first, then upgrade. Check the menu, then order the food."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Install and remove","How do you install and remove software on Ubuntu?"),
+("r2b","apt install","S u d o, apt install, and the name. Apt also installs the dependencies for you."),
+("r2c","remove or purge","Apt remove keeps the settings files. Apt purge deletes them too."),
+("r2d","autoremove","Apt autoremove deletes the leftover dependencies that nobody needs."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","apt or snap?","Should you install software with apt, or with snap?"),
+("r3b","apt","Apt packages are small and fast, and they share libraries."),
+("r3c","snap","Snaps bundle everything, run in a sandbox, and update themselves."),
+("r3d","The rule","Use apt first. Use snap when apt has no good version."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
