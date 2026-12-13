@@ -1,0 +1,77 @@
+S=[
+("b01","Networking commands","Something is not connecting. Is it your machine, the network, D N S, or the server? Linux has small commands that answer exactly that. In this video, you will learn I P, ping, traceroute, dig, s s, and curl."),
+("b02","Linux series, video 10","This is video ten of the Linux series on Simple Stacks. If you watched the networking series, you know what I P addresses, D N S, and ports are. Now you will inspect them, on a real machine."),
+("b03","What we will cover","Our plan. First, a method for finding the problem. Then I P, to see your addresses and routes. Then ping and traceroute. Then dig, for D N S. Then s s, for ports, and curl, for web requests. Finally, scenarios and a demo."),
+("b04","Troubleshooting is a ladder","Think of a ladder. Step one, does my machine have an address? Step two, can it reach the router? Step three, can it reach the internet? Step four, does the name resolve? Step five, is the port open? Step six, does the application answer?"),
+("b05","One command per step","Each step has a command. I P shows addresses and routes. Ping tests reachability. Dig tests D N S. S s shows ports. Curl tests the application. Go from the bottom up, and the first failing step is your problem."),
+("b06","ip addr","The first command is, I P, space, addr. It lists every network interface, with its addresses. Shorten it to, I P, a. Dash, br, gives a brief table."),
+("b07","Reading ip addr","Look for the interface, like e t h zero, or e n s three. The word, state up, means the link works. The line starting with, inet, is your I P version four address, with its prefix, like slash twenty four. L o is the loopback, one two seven dot zero dot zero dot one."),
+("b08","Other ip commands","I P, link, shows the interfaces, and whether they are up. Hostname, dash, capital I, prints just your addresses. And to bring a link up, you use, s u d o, I P, link, set, e t h zero, up."),
+("b09","ip route","Next, I P, route. The most important line starts with, default, via. That address is your gateway, your router. All traffic for other networks goes there. If there is no default line, you cannot reach the internet."),
+("b10","ping","Ping is the simplest test. It sends a small message, called an I C M P echo request, and waits for a reply. Type, ping, then an address or a name. It proves that the other machine is reachable, and shows how long the trip took."),
+("b11","Reading ping output","Each line shows the bytes, the T T L, and the time, in milliseconds. Lower is faster. At the end, you get a summary, with the packet loss, and the minimum, average, and maximum times. Zero percent loss, is healthy."),
+("b12","ping options","On Linux, ping runs forever, until you press control and c. So use dash, c, four, to send just four. Dash, i, sets the interval. You can ping a name, or an address."),
+("b13","Ping in order","Use ping like the ladder. Ping the gateway first. If that works, ping a public address, like eight dot eight dot eight dot eight. If that works, ping a name, like example dot com. Where it stops working, shows you where the fault is."),
+("b14","Ping caveats","One warning. Many servers and firewalls block ping on purpose. So, no reply does not always mean the server is down. It may only mean that I C M P is blocked. Confirm with another test, like curl, or a port check."),
+("b15","traceroute","Ping tells you if the destination answers. Traceroute shows the path. It lists every router, called a hop, between you and the target. Run, traceroute, example dot com. If it is missing, install it with apt."),
+("b16","Reading traceroute","Each line is one hop, with three timing results. Times usually grow along the path. A line of stars, means that router did not answer. A few stars in the middle are normal. But if the trace stops, and every line after is stars, the problem is near that point."),
+("b17","mtr","Mtr combines ping and traceroute, in one live screen. It keeps measuring every hop, and shows packet loss for each. Use, mtr, dash, r, dash, c, ten, for a short report."),
+("b18","dig","Now D N S. Dig asks a D N S server a question. Type, dig, example dot com. The answer section shows the I P address, and the T T L, which is how long it may be cached. Look at the status line too. No error, means success."),
+("b19","dig tricks","Add dash, short, to print only the answer. Choose a record type, after the name. A is the address. M X is the mail servers. T X T is text. N S is the name servers. C name, is an alias. For example, dig, example dot com, M X."),
+("b20","dig a resolver","Dig can ask any server. Use an at sign. Dig, at, eight dot eight dot eight dot eight, example dot com. Now you are asking Google's resolver directly. If your own resolver fails, but this works, the problem is your D N S setting."),
+("b21","More DNS tools","Host, and nslookup, are shorter alternatives. Host example dot com, gives a quick answer. To see which resolver your machine uses, read, slash e t c, slash resolv dot conf, or run, resolvectl, status, on systems with systemd."),
+("b22","ss","Which ports are open on this machine? Use s s, for socket statistics. It replaced the old netstat command. The most useful form is, s s, dash, t, u, l, n, p."),
+("b23","ss flags","Let us decode it. T is T C P. U is U D P. L is listening only. N means show numbers, instead of names. P shows the program using the socket. Add s u d o, to see programs owned by other users."),
+("b24","Reading ss output","Look at the local address column. Zero dot zero dot zero dot zero, or a star, means the service listens on all interfaces, so anyone can reach it. One two seven dot zero dot zero dot one means local only. That difference explains many problems."),
+("b25","Filtering ss","To see active connections, type, s s, dash, t, n. To count them by state, add the state keyword, like, s s, dash, t, state, established. To check one port, add a filter, like, s s, dash, l, t, n, then, sport, equals, colon, eighty."),
+("b26","lsof for ports","Another option is, s u d o, l s o f, dash, i, colon, eight thousand eighty. It shows which process uses that port, with its name and process I D. You can then use k i l l, or fix the config. S s with dash p, gives the same answer."),
+("b27","curl","Curl talks to web servers, from the terminal. Type, curl, then a U R L. It prints the response body. Add dash, s, for silent, to hide the progress bar. Curl is the best way to test if an application, really answers."),
+("b28","curl headers and status","Add dash, capital I, to see only the headers, including the status code. Two hundred is success. Three hundred and one, is a redirect. Four hundred and four, is not found. Five hundred, is a server error. Add dash, v, for verbose details, including the T L S handshake."),
+("b29","curl useful flags","Dash, capital L, follows redirects. Dash, o, saves to a file. Dash, dash, max dash time, ten, stops waiting after ten seconds. Dash, dash, connect dash timeout, limits the connection step."),
+("b30","curl POST and headers","To call an A P I, use dash, X, post. Add a header, with dash, capital H, like content type, application slash json. Send data, with dash, d, and a quoted J S O N string."),
+("b31","curl timing","Curl can also measure speed. Use dash, w, with a format, like, time underscore total, or time underscore connect. It prints only the timings. It shows whether D N S, connect, or the server is slow."),
+("b32","wget","Wget downloads files. Type, wget, and a U R L. Add dash, c, to continue a broken download. Curl is better for testing A P Is. Wget is better for plain downloads."),
+("b33","nc","Netcat, or n c, tests a plain T C P port. Type, n c, dash, z, v, then a host and a port. For example, n c, dash z v, web one, twenty two. It reports, succeeded, or connection refused. No application protocol is needed."),
+("b34","Refused or timed out","Remember the two failures. Connection refused, means the machine answered, but nothing listens on that port. Timed out, means nothing answered at all, often a firewall, or a wrong address. They point to different fixes."),
+("b35","ip neigh and ufw","Two more quick checks. I P, neigh, shows the neighbour table, the A R P cache, with the hardware addresses on your local network. And, s u d o, u f w status, shows firewall rules, which may be blocking the port you are testing."),
+("b36","Scenario: no internet","Scenario. A server cannot reach the internet. I P addr, shows an address. I P route, shows no default line. That is the fault. Add the gateway, with, s u d o, I P, route, add, default, via, the router address. Then test with ping."),
+("b37","Scenario: website down","Scenario. A website does not load. Ping the name. It fails. Ping the I P address. It works. So the network is fine, and D N S is the problem. Dig, with at eight dot eight dot eight dot eight, confirms it. Fix the resolver."),
+("b38","Scenario: port in use","Scenario. Your app says, address already in use, on port eight thousand eighty. Run, s u d o, s s, dash t l n p, and look for eight thousand eighty. It shows the program, and its process I D. Stop it, or choose another port."),
+("b39","Scenario: only local","Scenario. A service works with curl on the server, but not from your laptop. Run s s, and look at the address. It says one two seven dot zero dot zero dot one, local only. Change the service to listen on all addresses, and check the firewall."),
+("b40","Scenario: slow site","Scenario. An app feels slow. Use curl with timing. If the connect time is large, suspect the network, and use mtr. If the connect time is small, but the total is large, the server application is slow. Now you know where to look."),
+("b41","tcpdump","One advanced tool. Tcpdump captures packets, live. For example, s u d o, tcpdump, dash i, any, port fifty three, shows D N S traffic. It needs root. Use it when the simpler tools disagree."),
+("b42","Cheat sheet","The cheat sheet. I P a, addresses. I P route, the gateway. Ping, reachability. Traceroute, or mtr, the path. Dig, D N S. S s, t u l n p, listening ports. Curl, dash I, the application. N c, dash z v, a single port."),
+("b43","Demo: local checks","Demo time. Run, I P, dash, br, a. Then, I P route. Then, ping, dash c four, to your gateway. Then ping, eight dot eight dot eight dot eight. Each step passes. Your network is healthy. This output is illustrative, and yours will differ."),
+("b44","Demo: names and ports","Next, dig, dash short, example dot com. It returns an address. Then, s s, dash t u l n p. Port twenty two is listening. Then curl, dash I, to a website, and read the status line. You just climbed the whole ladder."),
+("b45","Common mistakes","Common mistakes. Assuming that no ping reply means the server is down. Testing the name, when the problem is the address. Forgetting dash n, so s s waits for name lookups. Using if config, which is old. And forgetting s u d o, for program names."),
+("b46","Quiz time, part 1","Quiz time. Question one. Which command shows your default gateway? Question two. Which command shows the programs listening on ports? Pause, and think. The answers come in the next scene."),
+("b47","Quiz answers and part 2","Answers. One, I P route. Two, s s, t u l n p. Question three. Which tool tests D N S directly? Dig. And question four. Which curl flag shows only the headers? Dash, capital I."),
+("b48","Subscribe to Simple Stacks","Let's recap. Climb the ladder. I P, ping, dig, s s, and curl. If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, disks, archives, and cron. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Linux Networking Commands for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Troubleshoot with ping","A website will not load. Which command should you run first?"),
+("r1b","Ping the gateway","Ping your router first. If that works, ping eight dot eight dot eight dot eight, then a name."),
+("r1c","IP works, name fails","If the address works, but the name fails, D N S is broken. Test it with dig."),
+("r1d","No reply is not down","Many servers block ping on purpose, so confirm with curl, or a port check."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Which port is open?","How do you see which ports are open on Linux?"),
+("r2b","s s t u l n p","Run s u d o, s s, dash, t u l n p. It lists listening T C P and U D P ports, with the program."),
+("r2c","0.0.0.0 vs 127.0.0.1","Zero dot zero dot zero dot zero means everyone can reach it. One two seven means local only."),
+("r2d","Port in use?","Address already in use? Find the program with s s, then stop it, or pick another port."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","curl in 30 seconds","Curl tests a web server from the terminal."),
+("r3b","Headers only","Curl dash capital I shows the status code. Two hundred is success, four hundred and four is not found."),
+("r3c","Follow redirects","Add dash capital L to follow redirects, and dash dash max dash time, to stop waiting."),
+("r3d","Send JSON","Use dash X post, dash capital H for the header, and dash d for the data."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
