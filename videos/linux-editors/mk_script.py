@@ -1,0 +1,77 @@
+S=[
+("b01","Editors and environment variables","On a Linux server, there is no mouse and no notepad. To change a file, you use a terminal editor. And to control how programs behave, you use environment variables. In this video, you will learn nano, the basics of vim, variables, the P A T H, and the dot bash r c file. Step by step."),
+("b02","Linux series, video 7","This is video seven of the Linux series on Simple Stacks. You should know basic commands, and how files and permissions work. These skills let you edit configuration files, and customise your own shell."),
+("b03","What we will cover","Our plan. First, the nano editor. Then the basics of vim. Then environment variables, and the P A T H. Then the dot bash r c file, aliases, and a few safe habits. Finally, scenarios, a demo, and a quiz."),
+("b04","Why terminal editors?","Servers usually have no desktop. You connect through a terminal, and the configuration files are plain text. To change a setting, you open the file in a terminal editor, make the change, save, and exit."),
+("b05","nano and vim","Two editors matter most. Nano is simple. It shows its shortcuts on screen, so it is perfect for beginners. Vim is powerful, and almost every server has it, or its small cousin, vi. We will learn both, starting with nano."),
+("b06","nano: open a file","To open a file, type nano, and the file name. If the file does not exist, nano creates it when you save. Type your text, just like a normal editor. At the bottom, you see a help bar. The little caret symbol means the control key."),
+("b07","nano shortcuts","These shortcuts cover most work. Control O, writes the file, which means save, and you press enter to confirm the name. Control X, exits. Control W, searches. Control K, cuts a line. Control U, pastes it. And control G, opens help."),
+("b08","nano for system files","System files, like slash e t c slash hosts, belong to root. Open them with s u d o, nano, and the path. Without s u d o, you can read the file, but you cannot save your changes. Edit system files carefully, and make a backup first."),
+("b09","Why learn vim?","Vim looks strange at first, because it works differently. But it is installed almost everywhere, even in containers. You do not need to master it. You only need the basics, so you are never stuck."),
+("b10","vim modes","The big idea is modes. In normal mode, keys are commands, not text. In insert mode, keys type text. In command mode, you type a colon, and then a command, like save or quit. Press escape, to go back to normal mode."),
+("b11","vim: start typing","Type vim, and the file name. You start in normal mode. Press the letter i, to enter insert mode. The bottom of the screen says insert. Now type your text. When you finish, press escape, to return to normal mode."),
+("b12","vim: save and quit","From normal mode, type a colon, to open the command line. Colon w, writes the file. Colon q, quits. Colon w q, does both. And colon q exclamation mark, quits without saving, which throws away your changes."),
+("b13","Stuck in vim?","The fix is always the same. Press escape, a couple of times, to make sure you are in normal mode. Then type colon, q, exclamation mark, and press enter. You are out, and nothing was saved."),
+("b14","vim: moving around","In normal mode, the keys h, j, k, and l, move left, down, up, and right. The arrow keys also work. Zero, jumps to the start of the line. Dollar, jumps to the end. G g, goes to the top of the file. Capital G, goes to the bottom."),
+("b15","vim: editing commands","Still in normal mode, a few edit commands. X, deletes one character. D d, deletes the whole line. Y y, copies a line. P, pastes it below. U, undoes your last change. And control R, redoes it. These six cover a lot."),
+("b16","vim: search and line numbers","To search, type slash, then a word, and press enter. Press n, to jump to the next match. Capital N, goes to the previous one. To show line numbers, type colon, set number. Line numbers help a lot, when an error mentions a line."),
+("b17","Quick edits without an editor","Sometimes you do not need an editor at all. Echo, quote, text, quote, then two arrows, and a file name, adds a line at the end of a file. Before you change an important file, make a copy first. C p, file, file dot b a k."),
+("b18","Which editor should I use?","A simple rule. For a quick edit, use nano. It is friendly and safe. Learn the vim basics from this video, so you can survive on any server."),
+("b19","What is an environment variable?","An environment variable is a named value that lives in your shell, and is passed to the programs you run. Think of it as a sticky note, that programs can read."),
+("b20","Reading a variable","To read a variable, put a dollar sign in front of its name. Echo, dollar H O M E, prints your home folder. Echo, dollar U S E R, prints your user name. Echo, dollar S H E L L, prints your shell. The shell replaces the name with the value."),
+("b21","printenv and env","To see all your variables, type printenv, or env. The list is long, so pipe it into less, or into grep. Printenv, followed by a name, shows just that one variable."),
+("b22","Creating a variable","To create a variable, write the name, an equals sign, and the value. For example, name equals stacks. There must be no spaces around the equals sign. Then echo, dollar name, prints stacks. This variable exists only in your current shell."),
+("b23","export","Programs you start are called child processes. They do not see plain shell variables. To share a variable with them, use export. Export, name equals stacks. Now, programs that you start can read it."),
+("b24","Quotes and variables","Quotes change how variables behave. Inside double quotes, the shell replaces the variable with its value. Inside single quotes, it does not. Echo, double quote, dollar name, prints stacks. Echo, single quote, dollar name, prints the text as it is."),
+("b25","Common variables","Some variables are everywhere. H O M E, is your home folder. U S E R, is your name. S H E L L, is your shell. P W D, is your current folder. E D I T O R, is your preferred editor. And the most important is P A T H."),
+("b26","What is PATH?","When you type a command, like l s, how does Linux find it? It searches a list of folders, called the P A T H. The folders are separated by colons. The shell checks them from left to right, and runs the first match."),
+("b27","Looking at PATH","Type, echo, dollar P A T H. You see folders like slash usr slash bin, and slash bin. To find where a command lives, use, which, l s. Or type, followed by the command name. It tells you exactly which file will run."),
+("b28","command not found","Why do you see, command not found? Either the name is misspelled, or the program is not in any folder from the P A T H. A program in your current folder, is not found automatically. Run it with dot slash, or with the full path."),
+("b29","Adding to PATH","To add a folder, use export, P A T H equals, double quote, dollar P A T H, colon, dollar H O M E, slash bin, double quote. Notice that we keep the old P A T H, and add the new folder at the end. Now commands in that folder work from anywhere."),
+("b30","The PATH mistake","A classic mistake. Writing, P A T H equals slash home slash stacks slash bin, without the old value. That replaces the whole list. Suddenly, l s and cat are not found. Always include dollar P A T H. If it happens, close the terminal, and open a new one."),
+("b31","Temporary changes","There is a catch. Variables you set in the terminal disappear, when you close it. Each new terminal starts fresh. For a quick test, that is fine. But for settings you want every day, you need a place that loads automatically."),
+("b32","The .bashrc file","That place is the dot bash r c file, in your home folder. Bash reads it, every time you open a new terminal. Anything you write there, runs at the start. The name begins with a dot, so it is hidden. Use l s dash a, to see it."),
+("b33","Editing .bashrc","Open it with nano, tilde, slash, dot bash r c. Go to the bottom of the file. Add your lines, for example, export, E D I T O R equals nano. Save with control O, and exit with control X."),
+("b34","source","Your change does not apply to the terminal that is already open. To apply it now, type, source, tilde, slash, dot bash r c. This re reads the file, without closing the terminal. New terminals will load it automatically."),
+("b35","Aliases","An alias is a shortcut for a long command. Alias, u p d equals, single quote, s u d o apt update, and, s u d o apt upgrade, single quote. Now typing u p d, runs both. Put aliases in dot bash r c, and they are always ready."),
+("b36","The EDITOR variable","Some programs open an editor for you, like crontab dash e, or git commit. They ask the E D I T O R variable which one to use. Add, export, E D I T O R equals nano, to your dot bash r c file, and they will open nano."),
+("b37","One-time variables","You can also set a variable for just one command. Write the variable before the command. T Z equals U T C, date, shows the time in U T C. The variable exists only for that command."),
+("b38","Secrets and variables","Programs often read passwords and A P I keys from variables. That is better than writing them inside code. But be careful. Never commit secrets to Git. And remember, env prints everything, so do not share your screen, while it is open."),
+("b39","Scenario: my script is not found","Scenario. You wrote a script called backup dot s h, in your bin folder. Typing backup, gives, command not found. Make it executable, with c h m o d plus x, and add your bin folder to the P A T H. Now it runs from anywhere."),
+("b40","Scenario: edit a config safely","Scenario. You must change a server setting. Step one, copy the file to a backup. Step two, open it with s u d o, nano. Step three, make one small change, and test it. If something breaks, copy the backup back."),
+("b41","Scenario: the variable disappeared","Scenario. You set a variable, and it worked. Tomorrow, it is gone. Why? You set it in the terminal only. Add the export line to dot bash r c, and run source. Now it survives new terminals."),
+("b42","Demo: nano and vim","Demo time. Type, nano, notes dot t x t. Type a line, press control O, enter, then control X. Now type, vim, notes dot t x t. Press i, type, press escape, then colon w q. This output is illustrative."),
+("b43","Demo: variables and PATH","Next, type, name equals stacks, then echo, dollar name. Type, export, name, and then, bash dash c, echo dollar name. Now add, home slash bin to the P A T H, and check with echo. Finally, add it to dot bash r c."),
+("b44","Common mistakes","Common mistakes. Spaces around the equals sign. Overwriting the P A T H, instead of adding to it. Forgetting source, after editing dot bash r c. Forgetting to press escape in vim. And editing a system file, without a backup."),
+("b45","Quiz time, part 1","Quiz time. Question one. In nano, which shortcut saves the file? Question two. In vim, how do you quit without saving? Pause, and think. The answers come in the next scene."),
+("b46","Quiz answers and part 2","Answers. One, control O. Two, escape, then colon q exclamation mark. Question three. Which command makes a variable visible to child programs? Export. And question four. Which file loads every time you open a terminal? Dot bash r c."),
+("b47","Recap: editors and variables","Let's recap, slowly. Nano is simple, control O saves, control X exits. Vim has modes, escape, then colon w q. Variables hold values, and export shares them. The P A T H lists where commands live. And dot bash r c makes your settings permanent."),
+("b48","Subscribe to Simple Stacks","If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, bash scripting. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Linux Editors and Environment Variables for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Exit vim","How do you exit vim?"),
+("r1b","Escape first","Press escape first. That puts you in normal mode."),
+("r1c","Save and quit","Then type colon w q, to save and quit. Or colon q, to just quit."),
+("r1d","Quit without saving","Colon q exclamation mark, quits and throws away your changes."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","nano","Need a simple editor on a Linux server?"),
+("r2b","Open","Type nano, and the file name. It creates the file when you save."),
+("r2c","Save and exit","Control O saves. Control X exits."),
+("r2d","Edit faster","Control W searches. Control K cuts a line, and control U pastes it."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","PATH","Why does Linux say, command not found?"),
+("r3b","What is PATH","Linux looks for commands in the folders listed in the P A T H variable."),
+("r3c","Add a folder","Export P A T H equals, dollar P A T H, colon, your folder. Keep the old value!"),
+("r3d","Make it stay","Put that line in dot bash r c, then run source. It survives new terminals."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")

@@ -1,0 +1,9 @@
+0:00 Intro
+0:52 The nano editor
+2:16 vim basics
+4:50 Environment variables
+6:40 PATH
+8:07 .bashrc, aliases and safe habits
+10:21 Real scenarios
+11:08 Demo
+11:43 Mistakes, quiz and recap
