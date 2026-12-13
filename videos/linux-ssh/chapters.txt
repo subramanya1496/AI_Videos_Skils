@@ -1,0 +1,9 @@
+0:00 Intro
+0:45 What SSH is and your first login
+2:06 SSH keys
+4:18 Config file and remote commands
+5:06 scp, rsync and tunnels
+6:55 tmux and securing the server
+9:14 Troubleshooting errors
+10:22 Habits, scenarios and demo
+12:04 Mistakes, quiz and recap

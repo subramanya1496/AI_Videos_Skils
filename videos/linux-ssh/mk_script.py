@@ -1,0 +1,77 @@
+S=[
+("b01","SSH and remote servers","Most Linux servers are far away, in a data centre or the cloud. You reach them with S S H. In this video, you will learn to log in safely, use keys, copy files, and fix the common errors. Step by step."),
+("b02","Linux series, video 9","This is video nine of the Linux series on Simple Stacks. You should know basic commands, permissions, and how to edit files. With S S H, everything you learned works on any server."),
+("b03","What we will cover","Our plan. First, what S S H is, and your first login. Then keys, which are safer than passwords. Then config files, scp, and rsync. Then tmux, and securing the server. Finally, troubleshooting, a demo, and a quiz."),
+("b04","What is SSH?","S S H means secure shell. It gives you a terminal on another computer, over the network, with everything encrypted. Nobody in between can read your commands, or your passwords."),
+("b05","Client and server","There are two sides. The server runs a program called s s h d, which listens on port twenty two. Your computer runs the S S H client, the ssh command. The client connects to the server, proves who you are, and opens a shell."),
+("b06","Your first login","The command is simple. S s h, then your user name, at sign, then the server address. For example, ssh, stacks, at, two zero three dot zero dot one one three dot ten. Enter your password, and you are on the remote machine."),
+("b07","The host fingerprint","The first time you connect, S S H shows a fingerprint, and asks, are you sure you want to continue? It is the server's identity. If you trust it, type yes. S S H remembers it, in the file, known underscore hosts, and warns you if it ever changes."),
+("b08","Port and exit","Some servers use another port. Add dash p, and the number. S s h, dash p, two two two two, and the address. When you finish, type exit, or press control and d. The prompt returns to your own machine."),
+("b09","Why keys beat passwords","Passwords can be guessed, and bots try millions of them every day. Keys are far stronger. An S S H key is a long random secret, that nobody can guess. Let us see how keys work."),
+("b10","Public and private keys","A key pair has two parts. The public key is like a padlock. You can give copies to anyone. The private key is the only key that opens it, and it never leaves your computer. The server holds the padlock, and you hold the key."),
+("b11","ssh-keygen","Create a pair, with s s h dash keygen, dash t, e d two five five one nine. It asks where to save it. Press enter, for the default. Then choose a passphrase. It protects your private key, if the laptop is stolen."),
+("b12","The key files","Two files appear, in your dot s s h folder. I d underscore e d two five five one nine, is the private key. The same name ending in dot pub, is the public key. You can share the dot pub file freely. Never share, or upload, the private one."),
+("b13","Copy the key to the server","Use s s h dash copy dash i d, then user at server. It logs in once, with your password, and adds your public key to a file called authorized underscore keys, on the server. From now on, the server recognises your key."),
+("b14","Permissions matter","S S H is strict about permissions. The dot s s h folder should be seven hundred. The authorized underscore keys file, and your private key, should be six hundred. If they are too open, S S H refuses to use them, to protect you."),
+("b15","Log in with the key","Now run ssh, user at server again. This time, there is no server password. If you set a passphrase, you type that, to unlock your local key. You are in. This is the normal way to work, on every serious server."),
+("b16","ssh-agent","Typing the passphrase every time is tiring. The S S H agent remembers it, for your session. Start it, and type, s s h dash add. Enter the passphrase once. After that, every connection works instantly, while the key stays protected."),
+("b17","Run one command","You do not need a full login for a quick check. Ssh, user at server, then a command in quotes. For example, uptime. S S H connects, runs it, prints the result, and returns to your own prompt."),
+("b18","The config file","Long commands are annoying. Put the details in the file, tilde slash dot s s h slash config. Give each server a short name. Then you only type, ssh, and that name."),
+("b19","A config example","An entry has four lines. Host, web one. Host name, two zero three dot zero dot one one three dot ten. User, stacks. Identity file, tilde slash dot s s h slash id underscore e d two five five one nine. Now, ssh web one, is all you type."),
+("b20","scp: copy to a server","S c p copies files over S S H. Scp, then a local file, then user at server, colon, and the remote folder. For example, scp report dot t x t, stacks at web one, colon, slash home slash stacks. The colon marks the remote side."),
+("b21","scp: copy from a server","To download, swap the order. Scp, user at server, colon, the remote path, then a dot, for the current folder. Add dash r, to copy a whole folder. Add capital P, with the port, if the server uses another one. Note, capital P, not lowercase."),
+("b22","rsync","Rsync is smarter than scp. It copies only the parts that changed, so repeated copies are fast. A common form is, rsync, dash a v z, source, then user at server, colon, destination. Dash a keeps permissions, v shows progress, z compresses."),
+("b23","rsync details","One detail matters. A trailing slash on the source, means copy the contents of the folder. Without it, you copy the folder itself. Before a big copy, add dash dash dry dash run. It shows what would happen, and changes nothing."),
+("b24","sftp","S f t p is an interactive file transfer session over S S H. Type, sftp, user at server. Then use get, to download, put, to upload, l s, to list, and cd, to change folders. Type exit, to leave."),
+("b25","Port forwarding","S S H can also carry other traffic. Ssh, dash capital L, eight zero eight zero, colon, localhost, colon, eighty, user at server. Now, port eight zero eight zero on your computer, reaches port eighty on the server."),
+("b26","Why tmux?","One problem. If your connection drops, your session ends, and running programs may stop. Tmux solves this. It keeps your terminal session alive on the server, even when you disconnect. You can reconnect later."),
+("b27","tmux basics","Start a named session, with tmux new dash s work. Run your commands. To detach, press control and b, then d. The session keeps running. Later, after logging in again, type, tmux attach dash t work, and everything is still there."),
+("b28","Secure the server","A public server is attacked all day. A few settings help a lot. They live in slash e t c slash s s h slash s s h d underscore config. Edit it with s u d o. The first and best change, is to turn off password logins, once your key works."),
+("b29","Disable passwords and root","Set, Password Authentication, no. And set, Permit Root Login, no. The first stops password guessing completely. The second forces people to log in as a normal user, and then use s u d o. Always confirm your key login works, before you disable passwords."),
+("b30","Apply changes safely","After editing, restart the service. S u d o, system c t l restart ssh, on Ubuntu. And here is the golden rule. Keep your current session open, and test a new login in a second terminal. If it fails, you can still fix it."),
+("b31","Firewall","A firewall decides which ports are reachable. On Ubuntu, u f w is simple. S u d o, u f w allow, open S S H, then s u d o, u f w enable. Allow S S H first. Otherwise, you can lock yourself out."),
+("b32","Extra protection","Changing the port, hides S S H from some bots, but it is not real security. Keys are real security. For extra safety, install fail two ban. It watches the logs, and blocks addresses with too many failed logins, for a while."),
+("b33","First login to a cloud server","Cloud providers give you a key file, ending in dot p e m. Protect it, with c h m o d, four hundred. Then connect, with ssh, dash i, the key file, and user at address."),
+("b34","Error: connection refused","Connection refused, means the machine answered, but nothing listens on that port. Check that s s h d is running, with system c t l status ssh. Check the port number. And check the firewall."),
+("b35","Error: connection timed out","Timed out, means no answer at all. The address may be wrong, the server may be off, or a firewall may be silently dropping your packets. Check the address, the server, and the cloud security rules, for port twenty two."),
+("b36","Error: permission denied","Permission denied, public key, means the server did not accept your key. Check the user name. Check you are using the right key, with dash i. Check the permissions on the dot s s h folder. Then use ssh dash v, for a detailed log of the attempt."),
+("b37","Warning: host key changed","A scary warning says, remote host identification has changed. The server's fingerprint is different from before. Often, the server was reinstalled. But it could be an attack. Verify first. If it is safe, remove the old entry, with s s h dash keygen dash R, and the host."),
+("b38","Good habits","A few habits keep you safe. Use one key per device. Protect keys with a passphrase. Never share a private key, never commit one to Git, and never paste it into a chat. And remove keys of people who leave."),
+("b39","Scenario: new server login","Scenario. You get a new server. Step one, ssh in with the password you were given. Step two, from your laptop, run, ssh dash copy dash i d. Step three, test the key login. Step four, disable password login. Four steps, and the server is much safer."),
+("b40","Scenario: deploy files","Scenario. You built a small website, and want it on your server. Run rsync, dash a v z, with dash dash dry dash run first. Check the list. Then run it again, without dry run. Only the changed files travel, so updates take seconds."),
+("b41","Scenario: avoid lockouts","Scenario. You are changing S S H settings, and one typo could lock you out. So, keep your first terminal open. Edit, restart, and test in a second terminal. If it fails, fix it in the first one."),
+("b42","Demo: keys","Demo time. Run s s h dash keygen, and press enter at each question. Then, s s h dash copy dash i d, to your server. Then, ssh, to the server, with no password prompt. Then type exit. This output is illustrative, and yours will differ."),
+("b43","Demo: config and copy","Next, add a Host entry, called web one, to your config file. Now, ssh web one, works. Copy a file with scp, to web one, colon. Then run, ssh web one, uptime, to check the server."),
+("b44","Common mistakes","Common mistakes. Sharing the private key instead of the public one. Wrong permissions on the dot s s h folder. Disabling passwords before testing the key. Enabling the firewall before allowing S S H. And running commands on the wrong machine."),
+("b45","Quiz time, part 1","Quiz time. Question one. Which key do you copy to the server, the public key, or the private key? Question two. Which command copies a file to a server? Pause, and think. The answers come in the next scene."),
+("b46","Quiz answers and part 2","Answers. One, the public key. Two, scp. Question three. Which file lists the keys allowed to log in? Authorized underscore keys. And question four. Which tool keeps your session alive, after you disconnect? Tmux."),
+("b47","Recap: SSH","Let's recap, slowly. S S H gives you a secure terminal on a remote server. Use keys, not passwords. Use the config file for short names. Use scp and rsync to copy files. Use tmux to keep sessions alive. And secure the server, carefully."),
+("b48","Subscribe to Simple Stacks","If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, networking commands. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Linux SSH and Remote Servers for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","SSH key login","How do you log in to a server with an S S H key, instead of a password?"),
+("r1b","Create the key","Run s s h dash keygen, dash t, e d two five five one nine. It makes a public and a private key."),
+("r1c","Copy the public key","Run s s h dash copy dash i d, user at server. Only the public key goes to the server."),
+("r1d","Log in","Now, ssh, user at server, logs you in with no server password. Never share the private key."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","scp and rsync","How do you copy files to a Linux server?"),
+("r2b","scp","Scp, file, user at server, colon, folder. Add dash r for folders."),
+("r2c","rsync","Rsync dash a v z copies only the changes, so repeat copies are fast."),
+("r2d","Dry run","Add dash dash dry dash run, to preview the copy before you do it."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","SSH errors","S S H not working? Here are three errors, and the fix."),
+("r3b","Connection refused","The server answered, but nothing listens. Check that s s h d is running, and the port."),
+("r3c","Timed out","No answer at all. Check the address, the server, and the firewall rules for port twenty two."),
+("r3d","Permission denied","Check the user name, the key, and the permissions of the dot s s h folder. Use ssh dash v."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
