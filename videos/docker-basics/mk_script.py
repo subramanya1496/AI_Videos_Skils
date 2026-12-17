@@ -1,0 +1,77 @@
+S=[
+("b01","Docker basics","It works on my machine. Every developer has said it. Docker fixes that problem, by packaging your app, and everything it needs, into one container. In this video, you will learn images, containers, volumes, ports, Dockerfiles, and Compose."),
+("b02","Linux series, video 12","This is video twelve of the Linux series on Simple Stacks. You know commands, networking, and files. Docker builds on all of that. No Docker experience is needed. We start from zero."),
+("b03","What we will cover","Our plan. First, what a container is, and why it helps. Then images and running containers. Then ports and volumes. Then writing a Dockerfile. Then Docker Compose, and cleanup. Finally, scenarios, a demo, and a quiz."),
+("b04","The problem","Apps need the right language version, libraries, and settings. On a new machine, something is always different. Then the app breaks. Containers solve this. The app travels with its environment, so it runs the same everywhere."),
+("b05","What is a container?","A container is an isolated process. It has its own files, its own network, and its own process list. But it shares the host's Linux kernel. That makes it small, and fast to start, usually in under a second."),
+("b06","Containers vs virtual machines","A virtual machine runs a whole guest operating system, with its own kernel. It is heavy, and slow to start. A container shares the host kernel, so it is light. Virtual machines isolate more strongly. Containers are faster, and denser."),
+("b07","Image vs container","This is the key idea. An image is a read only template. It holds the app, and its files. A container is a running copy of an image. Think of an image as a recipe, and a container as the meal. One image can start many containers."),
+("b08","Docker Hub","Where do images come from? Docker Hub is the public library. It has official images, like nginx, python, node, and postgres. You can also build your own, and use private registries. Pulling an image downloads it to your machine."),
+("b09","Check your install","First, check that Docker works. Run, docker, dash dash version. Then, docker, run, hello dash world. Docker downloads a tiny image, starts a container, prints a message, and exits. If you see it, your setup is fine."),
+("b10","docker run","The main command is, docker run. Try, docker run, nginx. Docker pulls the image, if needed, and starts a container. This one stays in the foreground, and shows the logs. Press control and c to stop it."),
+("b11","Detached mode","Usually you want it in the background. Add dash d, for detached. Add dash dash name, to choose a name. For example, docker run, dash d, dash dash name, web, nginx. Docker prints a long container I D, and returns your prompt."),
+("b12","Publish a port","The container has its own network. To reach the web server, publish a port. Dash p, eight zero eight zero, colon, eighty. Host port first, then the container port. Now, open localhost, port eight zero eight zero, and you see the nginx page."),
+("b13","docker ps","See what is running with, docker ps. It shows the container I D, the image, the command, the status, the ports, and the name. Add dash a, to include stopped containers too. This is the first command to run, when something is wrong."),
+("b14","Stop, start, remove","Stop a container with, docker stop, and its name. Start it again, with docker start. Remove it with, docker rm. A running container needs dash f, to force removal. Removing a container does not remove the image."),
+("b15","docker logs","The app's output is kept as logs. Docker logs, web, shows them. Add dash f, to follow live, like tail dash f. Add dash dash tail, fifty, for the last fifty lines. Logs are your best debugging tool."),
+("b16","docker exec","To look inside a running container, use exec. Docker exec, dash i t, web, bash. The i and t flags give you an interactive terminal. Now you are inside. You can list files, and check settings. Type exit to leave."),
+("b17","Images","List your images with, docker images. You see the name, the tag, the size, and the I D. A tag is a version label, like nginx, colon, one point twenty five. If you give no tag, Docker uses latest."),
+("b18","Tags matter","Latest is not a version. It changes over time, so builds can break unexpectedly. In real projects, pin a specific tag, like python, colon, three point twelve, dash slim. Then everyone gets the same image. Slim and alpine variants are smaller."),
+("b19","Pull and remove images","Download an image without running it, with, docker pull. Remove one with, docker rmi. Docker will refuse, if a container still uses the image. Stop and remove that container first. Images take disk space, so clean them up now and then."),
+("b20","Environment variables","Containers are configured with environment variables. Use dash e. For example, docker run, dash e, POSTGRES underscore PASSWORD, equals, secret, postgres. The app reads that value when it starts. Never bake passwords into images."),
+("b21","Containers lose data","Here is a surprise. When you remove a container, its files disappear. The data lived in the container's writable layer. For a database, that is a disaster. We need storage that outlives the container. That is what volumes are for."),
+("b22","Volumes","A volume is storage managed by Docker, kept outside the container. Create one with, docker volume create. Mount it with dash v, name, colon, path. For example, dash v, pgdata, colon, slash var, slash lib, slash postgresql, slash data. Remove the container, and the data stays."),
+("b23","Bind mounts","A bind mount shares a folder from your machine, with the container. Use dash v, with a full path, like dollar P W D, colon, slash app. It is perfect for development. Edit code on your laptop, and the container sees the change instantly."),
+("b24","Docker networks","Containers on the same user defined network can reach each other by name. Create one with, docker network create. Start containers with dash dash network. Then, a web app can connect to a database, using the host name, db. No I P address needed."),
+("b25","Why a Dockerfile?","So far, we used ready made images. To package your own app, you write a Dockerfile. It is a text file, with step by step instructions. Docker follows them, and builds an image. It is your recipe, in code."),
+("b26","Dockerfile instructions","The main instructions. FROM, picks the base image. WORKDIR, sets the folder. COPY, adds your files. RUN, executes a command while building. EXPOSE, documents a port. And CMD, sets the command that starts the container."),
+("b27","A Python example","Here is a small example. FROM python, three point twelve, slim. WORKDIR, slash app. COPY, requirements dot t x t, dot. RUN, pip install, dash r, requirements dot t x t. COPY, dot, dot. And CMD, python, app dot p y."),
+("b28","docker build","Build the image with, docker build, dash t, myapp, colon, one point zero, then a dot. The dot means, use the current folder. Docker runs each step, and shows progress. When it finishes, your image appears in docker images."),
+("b29","Run your image","Now run it. Docker run, dash d, dash p, five thousand, colon, five thousand, myapp, colon, one point zero. Your own app is running in a container. Send it to a friend, and it runs the same on their machine."),
+("b30","Layers and cache","Each instruction creates a layer. Docker caches layers, so unchanged steps are skipped. That is why we copy requirements first, then install, then copy the code. Code changes often. Dependencies rarely do. This order makes rebuilds fast."),
+("b31","dockerignore","A dot docker ignore file lists what not to copy, like dot git, node underscore modules, and secret files. It keeps images small, and keeps secrets out. It works like dot git ignore. Always add one, before you build."),
+("b32","Push to a registry","To share an image, log in with docker login. Tag it with your user name, like, docker tag, myapp, colon, one point zero, your user, slash myapp. Then docker push. Anyone can now pull it, from Docker Hub."),
+("b33","Why Compose?","Real apps have several parts, like a web app, a database, and a cache. Starting each with a long command is painful. Docker Compose lets you describe them all in one file, and start everything with a single command."),
+("b34","compose.yaml","A Compose file lists services. Each has an image, or a build folder, ports, environment variables, and volumes. Indentation matters, because it is Y A M L. Use spaces, never tabs. Compose also creates a shared network automatically."),
+("b35","Compose commands","Start everything with, docker compose up, dash d. See the services with, docker compose ps. Read logs, with, docker compose logs. Stop and remove it all, with, docker compose down. Add dash v, to delete volumes too, carefully."),
+("b36","Cleanup","Docker uses disk space quietly. Stopped containers, old images, and unused volumes pile up. Docker system df shows the usage. Docker system prune removes unused data. Read the warning first. Volumes are only removed, if you add the volumes flag."),
+("b37","Resource limits and restart","Two production settings. Dash dash restart, unless dash stopped, brings a container back after a crash or reboot. And dash dash memory, with a value like five hundred twelve M, stops one container from eating the whole machine."),
+("b38","Security basics","A few safe habits. Use official images. Pin versions. Do not run as root inside the container, use the USER instruction. Never put secrets in the Dockerfile. Keep images small. And update them, because old images carry known vulnerabilities."),
+("b39","Scenario: port in use","Scenario. Docker says, port is already allocated. Something already uses that host port. Find it with, s s, dash t l n p. Either stop that program, or publish a different host port, like eight zero eight one, colon, eighty."),
+("b40","Scenario: container exits","Scenario. Your container starts, and exits immediately. Check, docker ps, dash a, for the exit code. Then, docker logs. Usually the command failed, or a setting was missing. Fix it, and run again. Logs tell the story."),
+("b41","Scenario: data vanished","Scenario. You recreated a database container, and the data is gone. You had no volume. Next time, mount a volume at the data folder. Test it. Remove the container, start a new one, and check the data survived."),
+("b42","Scenario: can't connect","Scenario. Your web app cannot reach the database. Are they on the same network? Does the app use the service name, not localhost? Inside a container, localhost means that container itself. This mistake is very common."),
+("b43","Cheat sheet","The cheat sheet. Docker run, starts. Docker ps, lists. Docker logs, shows output. Docker exec, opens a shell. Docker build, creates an image. Docker compose up, starts a stack. And docker system prune, cleans up."),
+("b44","Demo: nginx","Demo time. Run, docker run, dash d, dash p, eight zero eight zero, colon, eighty, dash dash name, web, nginx. Then, docker ps. Then, curl, localhost, eight zero eight zero. Then docker logs, web. This output is illustrative, and yours will differ."),
+("b45","Demo: stop and clean","Finish the demo. Docker stop, web. Docker rm, web. Docker ps, dash a, now shows nothing. The image is still there, so docker images lists nginx. Remove it with docker rmi, if you want the space back."),
+("b46","Common mistakes","Common mistakes. Using the latest tag in production. Forgetting to publish a port. Storing data without a volume. Using localhost between containers. Copying secrets into images. And never cleaning up, until the disk is full."),
+("b47","Quiz time","Quiz time. Question one. What is the difference between an image and a container? Question two. Which flag publishes a port? Question three. How do you keep database data, after removing the container? Pause, and think."),
+("b48","Quiz answers and subscribe","Answers. One, an image is a template, a container is a running copy. Two, dash p. Three, a volume. If this helped, please like the video, and subscribe to Simple Stacks. Next in the Linux series, Git basics. See you in the next one."),
+]
+CTA="Want the full story, in detail? Watch my video, Docker Basics for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Image vs container","What is the difference between a Docker image and a container?"),
+("r1b","The image","An image is a read only template. It holds your app, and its files."),
+("r1c","The container","A container is a running copy of an image. One image can start many containers."),
+("r1d","Recipe and meal","Think of an image as a recipe, and a container as the meal."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Docker run","How do you start a web server with Docker in one line?"),
+("r2b","The command","Docker run, dash d, dash p, eight zero eight zero colon eighty, nginx."),
+("r2c","Ports","Dash p publishes a port. Host port first, then container port."),
+("r2d","Check it","Docker ps lists it. Docker logs shows the output. Open localhost, port eight zero eight zero."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Data vanished?","You removed a container, and the data disappeared. Why?"),
+("r3b","The problem","A container's files live in its own layer, and they vanish when you remove it."),
+("r3c","Use a volume","Dash v, pgdata colon, the data folder. The volume lives outside the container."),
+("r3d","Test it","Remove the container, start a new one with the same volume, and the data is still there."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
