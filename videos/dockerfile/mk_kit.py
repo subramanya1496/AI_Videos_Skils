@@ -1,5 +1,5 @@
 import json
-T1="Dockerfile Best Practices and Multi-Stage Builds for Beginners: Layers, Cache, Non-Root and Smaller Images"
+T1="Dockerfile Best Practices and Multi-Stage Builds for Beginners | Simple Stacks"
 CH=open('chapters.txt').read().strip(); DUR=open('dur.txt').read().strip()
 kit=f"""# Upload Kit: Dockerfile Best Practices and Multi-Stage Builds
 
@@ -10,6 +10,8 @@ kit=f"""# Upload Kit: Dockerfile Best Practices and Multi-Stage Builds
 
 ## Description
 Your Docker image decides how fast you build, how fast you deploy and how safe you are. In this slow, beginner-friendly Terminal Neon explainer you will learn Dockerfile best practices from the ground up: layers and the build cache, instruction order, copying dependency files first, .dockerignore, pinning base image tags, slim vs alpine vs distroless, combining RUN commands, apt-get best practice, COPY vs ADD, WORKDIR, CMD vs ENTRYPOINT and exec form, ARG vs ENV, EXPOSE, running as a non-root USER, HEALTHCHECK, LABEL, keeping secrets out of images and BuildKit secret and cache mounts. Then multi-stage builds with Go and Node examples, naming stages, COPY --from, --target, scratch and distroless, size comparison, docker history, build flags, tagging and image scanning. Includes a bad vs improved Dockerfile demo, real scenarios (slow rebuilds, huge image, permission denied), common mistakes and a quiz. Watch Docker Basics and Docker Compose first if you are new. Video 3 of the Simple Stacks Docker series.
+
+Search @simplestacks on YouTube for more Linux, Docker and networking basics.
 
 Chapters:
 {CH}
@@ -27,10 +29,10 @@ Ports and Sockets Explained: https://youtu.be/cOXFChFH7LU
 Next in the Docker series: Docker networks and volumes in depth (coming soon)
 
 ## Tags
-dockerfile best practices, dockerfile tutorial, docker multi stage build, docker multi-stage builds for beginners, docker layer caching, dockerignore, docker image size, dockerfile for beginners, docker non root user, docker build secrets, learn docker, linux for beginners, simple stacks, tech basics, devops basics
+dockerfile best practices, dockerfile tutorial, docker multi stage build, docker multi-stage builds for beginners, docker layer caching, dockerignore, docker image size, dockerfile for beginners, docker non root user, docker build secrets, learn docker, linux for beginners, simple stacks, simple stacks docker, @simplestacks, tech basics, devops basics
 
 ## Pinned comment
-Docker series video 3 is live! Which Dockerfile habit was new to you: layer order, .dockerignore, multi-stage builds or the non-root user? Tell me below, and what I should cover next.
+Docker series video 3 is live! Which Dockerfile habit was new to you: layer order, .dockerignore, multi-stage builds or the non-root user? Tell me below, and what I should cover next. Search @simplestacks for more.
 
 ## Playlist
 Docker for Beginners (Simple Stacks)
@@ -67,7 +69,7 @@ Files: `{mp}`  |  Cover: `{cv}`
 **Description:**
 {d}
 Watch the full video: {T1} [link]
-New tech explainers on Simple Stacks. Subscribe!
+New tech explainers on Simple Stacks. (@simplestacks). Subscribe!
 {ht}
 
 **Tags:** {tg}
@@ -79,7 +81,7 @@ New tech explainers on Simple Stacks. Subscribe!
 {ti}. 👇
 {d}
 Full video on YouTube: Simple Stacks (link in bio).
-Follow Simple Stacks for more tech basics.
+Follow Simple Stacks (@simplestacks) for more tech basics.
 
 **Hashtags:** {ih}
 
