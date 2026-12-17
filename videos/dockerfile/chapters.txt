@@ -1,0 +1,11 @@
+0:00 Intro
+0:49 Dockerfile recap
+1:22 Layers and the build cache
+2:27 Base images
+3:16 Writing good instructions
+5:28 Non-root user and secrets
+6:47 Multi-stage builds
+9:14 Inspecting, tagging and scanning
+10:20 Demo
+11:14 Troubleshooting
+12:06 Mistakes, quiz and recap

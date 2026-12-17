@@ -1,0 +1,77 @@
+S=[
+("b01","Dockerfile","Your Docker image decides how fast you build, how fast you deploy, and how safe you are. A careless Dockerfile makes huge, slow, risky images. In this video, you will learn Dockerfile best practices, and multi stage builds."),
+("b02","Docker series, video 3","This is video three of the Docker series on Simple Stacks. Video one covered images and containers. Video two covered Compose. Now we make your images small, fast, and safe. Watch those first, if you are new."),
+("b03","What we will cover","Our plan. First, a quick Dockerfile recap. Then layers and caching. Then smaller, safer images. Then secrets, and a non root user. Then multi stage builds, with examples. Finally, troubleshooting, and a quiz."),
+("b04","Dockerfile recap","A Dockerfile is a text recipe for an image. From, picks a base image. Workdir, sets the folder. Copy, adds your files. Run, executes a command at build time. Cmd, sets what runs when the container starts."),
+("b05","Build and run","Build it with, docker build, dash t, my app, colon, one, and a dot. The dot is the build context, the folder Docker can see. Then run it, with docker run. Every best practice in this video, improves this one cycle."),
+("b06","Layers","Every instruction creates a layer. Layers are stacked, read only, and cached. If a layer, and everything before it, is unchanged, Docker reuses it. That is why builds are fast, or slow. Your job is to help the cache."),
+("b07","Cache order matters","When one layer changes, every layer after it rebuilds. So put things that change rarely, at the top. And things that change often, at the bottom. Your source code changes every day. Your dependency list does not."),
+("b08","Copy dependencies first","So copy only the dependency file first, like package dot json. Run the install. Only then, copy the rest of your code. Now a code change reuses the cached install layer. A rebuild drops from minutes, to seconds."),
+("b09","The dockerignore file","Docker sends the whole build context to the builder. Add a file called, dot docker ignore. List node underscore modules, dot git, logs, and dot env. A smaller context builds faster, and keeps secrets out of your image."),
+("b10","Pin the base image","Never write, from node, with no tag. That means latest, and latest changes without warning. Pin a version, like node, colon, twenty, dash slim. Your build then stays the same, next month, and on every machine."),
+("b11","Choose a small base","Smaller base, fewer problems. Full images are large, and carry many tools. Slim variants remove most of them. Alpine is tiny. Distroless has almost nothing, but your app. Less software means less to download, and less to attack."),
+("b12","Alpine caution","Alpine uses a different C library, called musl. Some programs, and some Python packages, behave differently, or need extra build steps. For beginners, slim is the safest small choice. Try alpine later, and test your app carefully."),
+("b13","Combine RUN commands","Each run creates a layer. If you download a file in one layer, and delete it in the next, the file stays hidden in the first. Join steps with, double ampersand, in one run. Then clean up inside that same run."),
+("b14","Install packages the right way","On Debian images, run, apt dash get update, and apt dash get install, in the same run. Add, dash y, and, dash dash no dash install dash recommends. End with, remove, var lib apt lists. This keeps the layer small."),
+("b15","COPY versus ADD","Prefer copy. It only copies files, simple and predictable. Add can also unpack archives, and download from web addresses, which surprises people. Use add only when you truly need to extract a tar file. Otherwise, use copy."),
+("b16","Use WORKDIR","Do not write, run, cd, slash app. A cd does not carry over to the next instruction. Use workdir, slash app. It creates the folder, and sets the location for every later instruction, and for the running container."),
+("b17","CMD and ENTRYPOINT","Cmd is the default command, and it is easy to override at run time. Entrypoint is the fixed program, and cmd supplies default arguments to it. For most apps, one cmd is enough. Use entrypoint when the container acts like a tool."),
+("b18","Exec form","Write cmd in exec form, as a list in square brackets, with quotes. The shell form runs your app inside a shell, which can block stop signals. With exec form, docker stop reaches your app, and it shuts down cleanly."),
+("b19","ARG versus ENV","Arg exists only at build time. Env stays in the image, and in the running container. Use arg for build options, like a version number. Use env for settings the app reads. Never put a password in either one."),
+("b20","EXPOSE","Expose documents which port your app listens on. It does not publish anything by itself. You still need, dash p, or ports in Compose. Still, write it. It helps every person who reads your Dockerfile, and many tools use it."),
+("b21","Run as non root","By default, containers run as root. If an attacker breaks in, root is a bad start. Create a normal user, then add, user, app. Now your app runs with fewer rights. This is one of the simplest security wins."),
+("b22","HEALTHCHECK","A healthcheck tells Docker if the app really works, not just whether it started. Add healthcheck, with an interval, and a command, like curl dash f, localhost. Compose and orchestrators use that status to restart, or wait."),
+("b23","LABEL","Labels add metadata. Put the maintainer, the source repository, and the version. Tools can read them later. It is a small habit, that helps teams find who owns an image, and where its code lives."),
+("b24","No secrets in images","Never copy passwords, keys, or tokens into an image. Anyone who gets the image can read every layer, even if you delete the file later. Pass secrets at run time, with environment variables, or a secrets manager."),
+("b25","BuildKit secret mounts","What if the build itself needs a secret, like a private package token? Use a build secret. Run, with, mount equals type secret. The secret is available during that one step, and never saved in a layer. Docker BuildKit handles it."),
+("b26","The size problem","Look at a typical build. To compile your app, you need compilers, build tools, and source code. But to run it, you only need the finished program. If you ship the build tools too, your image is huge, and slower to pull."),
+("b27","Multi stage idea","Multi stage builds fix that. You write several from lines, in one Dockerfile. The first stage builds the app. The last stage is small, and copies only the result. Everything else is thrown away, with its layers."),
+("b28","Go example","Here is a Go example. Stage one, from golang, as builder. It copies the code, and runs go build. Stage two, from a tiny base image. Copy, dash dash from equals builder, takes only the binary. The final image is tiny."),
+("b29","Naming stages","Name each stage with, as. Then copy from it with, dash dash from, and the name. You can also use a number, but names are clearer. You can copy files from any earlier stage, or even from another image."),
+("b30","Node example","Node works the same way. Stage one installs all dependencies, and builds the front end. Stage two starts from node slim. It copies only the build output, and production dependencies. Dev tools, and test libraries, never reach production."),
+("b31","Build a single stage","You can stop at any stage with, dash dash target. For example, target builder, builds just that stage. This is great for testing, or for a development image with extra tools, while production uses the small last stage."),
+("b32","Scratch and distroless","The final stage can be extremely small. Scratch is an empty image, perfect for static binaries. Distroless has certificates and basics, but no shell, no package manager. Fewer tools means a much smaller attack surface."),
+("b33","Size comparison","Here is an illustration. A single stage image with compilers might be hundreds of megabytes. The same app, built with multi stage, on a slim base, can shrink to a few tens. Your numbers will differ, but the trend is real."),
+("b34","Cache mounts","Dependency downloads can be slow, even with good layers. A cache mount keeps the package cache between builds. Use, run, dash dash mount equals type cache, with a target folder. Rebuilds then reuse downloaded packages, instead of fetching them again."),
+("b35","Inspect your layers","Want to know why an image is big? Run, docker history, and the image name. It lists every layer, and its size. Docker image ls shows total size. Look for a large layer, then ask which instruction created it."),
+("b36","Useful build flags","A few build flags. Dash t, names and tags the image. Dash dash no dash cache, ignores the cache, for a clean rebuild. Dash dash progress equals plain, prints full logs, which helps when a build fails. Dash f, picks another Dockerfile."),
+("b37","Tag versions","Tag every image with a version, not only latest. For example, my app, colon, one point two. You can add several tags to one image. In production, deploy a specific tag, so you always know what runs, and can roll back."),
+("b38","Scan your images","Images can contain known vulnerabilities, in the base image, or in packages. Scan them. Docker scout, or tools like Trivy, report known issues. Rebuild often, on updated base images, and you fix many problems for free."),
+("b39","Demo: a bad Dockerfile","Demo time. Here is a weak Dockerfile. From node, no tag. Copy dot dot first. Then npm install. Run as root. Any code change, reinstalls every package. Build it, and note the time, and the size. This output is illustrative."),
+("b40","Demo: improved","Now the improved version. Pinned node slim. Copy package files, then npm ci. Then copy the code. Add a dot docker ignore, and a non root user. Build again, after changing code. The install layer says, cached."),
+("b41","Demo: multi stage","Finally, multi stage. A builder stage runs the build. The final stage copies only the output. Run, docker image ls. The size drops sharply. Run the container, and the app works the same. Smaller, faster, and safer."),
+("b42","Scenario: slow rebuilds","Scenario. Every tiny code change reinstalls all dependencies. Your copy order is wrong. Copy the dependency file first, install, and copy the code after. Also check your dot docker ignore, so unrelated file changes do not bust the cache."),
+("b43","Scenario: huge image","Scenario. Your image is over a gigabyte. Run docker history, and find the large layers. Switch to a slim base, remove build tools with a multi stage build, clean package caches, and use a dot docker ignore."),
+("b44","Scenario: permission denied","Scenario. After adding a non root user, the app says, permission denied. Files were copied as root. Use, copy, dash dash chown, app, to set the owner. Also check that the folders the app writes to, are owned by that user."),
+("b45","Common mistakes","Common mistakes. Using the latest tag. Copying everything before installing. Leaving secrets in the image. Running as root. Skipping the dot docker ignore. Shipping compilers to production. And never checking image size, with docker history."),
+("b46","Quiz time","Quiz time. Question one. Why copy the dependency file before the rest of the code? Question two. What does copy, dash dash from, do? Question three. Why avoid the latest tag? Pause, and think."),
+("b47","Quiz answers","Answers. One, so the install layer stays cached when only code changes. Two, it copies files from an earlier stage, so the final image stays small. Three, because latest changes without warning, and breaks repeatable builds."),
+("b48","Recap and subscribe","Let's recap. Order layers for the cache. Pin small base images. Never store secrets. Run as non root. Use multi stage builds, to ship only what you need. Please like, and subscribe to Simple Stacks. Next in the Docker series, networks and volumes, in depth."),
+]
+CTA="Want the full story, in detail? Watch my video, Dockerfile Best Practices and Multi Stage Builds, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Slow builds?","Why does a tiny code change reinstall every package in your Docker build?"),
+("r1b","The cause","Docker rebuilds every layer after the first change. Copying all your code first, breaks the cache."),
+("r1c","The fix","Copy package dot json first. Run the install. Then copy the rest of your code."),
+("r1d","Result","Code changes now reuse the cached install layer. Rebuilds take seconds."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Huge image?","Why is your Docker image so big, when the app is so small?"),
+("r2b","Build tools","Compilers and build tools are needed to build, but not to run."),
+("r2c","Multi stage","Build in stage one. Copy only the result into a small final stage."),
+("r2d","Copy from","Copy, dash dash from, builder. Everything else is thrown away."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Dockerfile habits","Five Dockerfile habits for smaller, safer images."),
+("r3b","Pin and slim","Pin the base image tag. Choose a slim base. Never use latest."),
+("r3c","Use dockerignore","Keep node modules, Git history, and secrets out of the build context."),
+("r3d","Non root user","Add a user, and switch to it. Your app should not run as root."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
