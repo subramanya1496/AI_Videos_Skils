@@ -1,0 +1,77 @@
+S=[
+("b01","Docker Compose","Real apps are never one container. A web app needs a database, a cache, maybe a worker. Docker Compose runs them all, from one file, with one command. In this video, you will learn Compose from the ground up."),
+("b02","Docker series, video 2","This is video two of the Docker series on Simple Stacks. In video one, you learned images, containers, ports, and volumes. Now we combine them. If you missed it, watch Docker Basics first."),
+("b03","What we will cover","Our plan. First, why Compose exists. Then the compose file, service by service. Then networks, volumes, and environment files. Then start order and health checks. Then daily commands, and troubleshooting. Finally, a full example, and a quiz."),
+("b04","The problem","Imagine starting a web app, a database, and a cache by hand. Three long docker run commands, with ports, volumes, networks, and variables. You must remember them all, and run them in order. It is slow, and easy to get wrong."),
+("b05","The Compose idea","Compose turns that into a file. You describe every service once, in Y A M L. Then, docker compose up, creates the network, the volumes, and the containers, in one step. Commit the file to Git, and your whole team gets the same setup."),
+("b06","Compose file basics","The file is usually called, compose dot y a m l. The top level has a key called services. Optionally, you also have volumes, and networks. Each service is one container. The service name becomes its host name on the network."),
+("b07","YAML rules","Y A M L uses indentation, to show structure. Use two spaces, never tabs. A dash starts a list item. A colon separates a key from its value. One wrong space can break the whole file, so check your indentation first, when you see an error."),
+("b08","Your first service","Start small. Services, then web, then image, nginx, and ports, with eight zero eight zero, colon, eighty, in quotes. Save the file. Run, docker compose up. Compose pulls the image, creates a network, and starts the container."),
+("b09","Build instead of image","Your own app is not on Docker Hub. Use, build, dot, instead of image. Compose builds the image from the Dockerfile in that folder. For more control, build can be a map, with a context folder, and a Dockerfile name."),
+("b10","Ports and expose","Ports publishes a container port to your machine. Expose only documents a port, for other containers. A database rarely needs published ports. Other containers reach it over the network. Publishing it, only helps you connect from your laptop."),
+("b11","Environment variables","Set variables with, environment. You can write a list, like, A P P underscore mode, equals, dev. Or a map. Compose also replaces variables from your shell, written as dollar, brace, name, brace. This keeps one file useful, in many places."),
+("b12","The env file","Passwords should not sit in the compose file. Put them in a file called, dot env, next to it. Compose reads it automatically, for the dollar brace substitutions. Or use env underscore file, to pass a whole file to a service. Never commit real secrets to Git."),
+("b13","Add a database","Now add a second service. A database called db, using postgres sixteen. Give it an environment variable, for the password. The web service can then connect, using the host name, db. No I P address needed, because Compose runs a shared network."),
+("b14","Compose networking","Compose creates one default network for the project. Every service joins it, and can reach the others by service name. You can define your own networks, to separate things. For example, a front network, and a back network, so the database is hidden from the web."),
+("b15","Volumes","Without a volume, database data dies with the container. Under the service, add, volumes, and a line like, pgdata, colon, the data folder. Then at the top level, declare, volumes, and the name, pgdata. Now the data survives, down and up."),
+("b16","Bind mounts for development","For development, mount your code into the container. Use, dot slash, src, colon, slash app. Now, when you edit a file on your laptop, the container sees the change at once. No rebuild is needed. This is the main reason developers love Compose."),
+("b17","depends_on","Some services need others first. Depends underscore on, says that web should start after db. But there is a catch. It only waits for the container to start, not for the database inside to be ready. The web app may still fail, at first."),
+("b18","Health checks","A health check fixes that. Under the database, add a healthcheck. The test runs a command, like p g underscore is underscore ready. Add an interval, and retries. Then in web, use depends underscore on, with condition, service underscore healthy."),
+("b19","Restart policies","Services can restart themselves. Restart, unless dash stopped, brings a container back after a crash, or a reboot. Restart, on dash failure, only restarts after errors. For development, you often use no restart. For servers, unless dash stopped is common."),
+("b20","Commands: up and down","The core commands. Docker compose up, dash d, starts everything in the background. Docker compose down, stops and removes the containers and the network. Your volumes stay safe, unless you add dash v. That flag deletes them, so be careful."),
+("b21","Commands: ps and logs","Docker compose ps, lists the services and their state. Docker compose logs, shows output from all of them. Add dash f, to follow, and a service name, to see just one. Logs from a stack of services are the best way to find a failure."),
+("b22","Commands: exec and run","Run a command in a running service, with, docker compose exec, web, bash. Run a one off container, with, docker compose run, then dash dash rm, then the service, and a command. This is perfect for migrations, tests, and scripts."),
+("b23","Commands: build and pull","After you change a Dockerfile, rebuild with, docker compose build. Or use, up, dash dash build, to do both. Docker compose pull, downloads newer images. Together they keep a stack current. Compose only recreates services that actually changed."),
+("b24","Commands: stop and restart","Docker compose stop, stops containers, without removing them. Start brings them back. Restart does both. You can name one service, like, docker compose restart web. This is handy when you change a setting, and want a quick reload."),
+("b25","Scaling","You can run several copies of a service. Docker compose up, dash d, dash dash scale, web, equals three. Do not publish a fixed host port on a scaled service. Three containers cannot share one host port. A load balancer in front solves that."),
+("b26","Profiles","Profiles let you switch services on, only when needed. Give a service, profiles, debug. It starts only with, dash dash profile, debug. This is useful for tools like database admin screens, or test runners, that you do not want every day."),
+("b27","Override files","Compose merges two files, automatically. Compose dot y a m l, and compose dot override dot y a m l. Keep production settings in the first. Put developer extras, like bind mounts, in the override. Or choose files yourself, with, dash f."),
+("b28","Project names","Compose names everything with a project name, usually the folder name. Containers become, project, dash, service, dash, one. Two copies of the same stack, need different project names. Use, dash p, or the name key. It avoids clashes."),
+("b29","Resource limits","A runaway container can eat all memory. Limit it. Under deploy, resources, limits, set memory, to five hundred twelve M. For simple setups, mem underscore limit also works. Limits protect the other services, and the host."),
+("b30","Full example: files","Let us build a full example. A small web app, a Postgres database, and a Redis cache. One compose file, three services. The web app builds from a Dockerfile. Postgres has a volume, and a health check. Redis needs only an image."),
+("b31","Full example: run","Create the dot env file, with the password. Run, docker compose up, dash d, dash dash build. Check, docker compose ps. All three should be running, and healthy. Open localhost, port eight thousand, and the app answers."),
+("b32","Full example: data test","Now test your volume. Add some data in the app. Run, docker compose down. Then, docker compose up, again. Open the app. The data is still there. That proves the volume works, and that your stack is safe to rebuild."),
+("b33","Config check","Before you start, validate the file. Docker compose config, prints the final merged file, with all variables filled in. It reports Y A M L errors, and shows which values are used. Use it whenever a setting seems to be ignored."),
+("b34","Scenario: port conflict","Scenario. Compose says, port is already allocated. Another program, or another stack, uses that host port. Find it with, s s, dash t l n p. Then change the left side of the mapping, for example, eight zero eight one, colon, eighty."),
+("b35","Scenario: db not ready","Scenario. The web container crashes at start, with a database connection error. The database was still starting. Add a health check to the database, and use depends on, with service healthy. Or make the app retry its connection."),
+("b36","Scenario: variable empty","Scenario. A setting arrives empty, inside the container. Check the dot env file name and location. Run, docker compose config, to see the final value. Remember, shell variables override the dot env file. Fix the source, then recreate."),
+("b37","Scenario: change not applied","Scenario. You edited a Dockerfile, but the old behaviour remains. Compose reused the old image. Run, docker compose up, dash d, dash dash build. For a stubborn cache, add, dash dash no dash cache, to the build command."),
+("b38","Scenario: orphans and cleanup","Scenario. Compose warns about orphan containers. They belong to services you removed from the file. Run, docker compose down, dash dash remove dash orphans. For stale images and networks, docker system prune cleans up, after you read its warning."),
+("b39","Compose in production","A word on production. Compose is great for development, testing, and small single server setups. Big, multi server systems usually use Kubernetes. The ideas you learn here, services, networks, and volumes, carry over directly."),
+("b40","Security habits","A few habits. Keep secrets in env files, outside Git. Pin image versions. Publish only the ports you need. Run services as a non root user. Use separate networks, to hide the database. And update images regularly."),
+("b41","Compose cheat sheet","The cheat sheet. Up, dash d, starts. Down, stops and removes. Ps, status. Logs, dash f, output. Exec, a shell. Build, rebuilds. Config, validates. Run, dash dash rm, a one off job. Keep these eight in your head."),
+("b42","Demo: start the stack","Demo time. Write a compose file with web and db. Run, docker compose up, dash d. Then, docker compose ps. Both services show as up. Then, curl, localhost, eight zero eight zero. This output is illustrative, and yours will differ."),
+("b43","Demo: inspect","Next, read the logs, with, docker compose logs, dash dash tail, ten. Open a shell, with, docker compose exec, db, psql. Then check the volume, with, docker volume ls. You can see exactly what Compose created."),
+("b44","Demo: clean up","Finish by cleaning up. Docker compose down. The containers and the network vanish. The volume stays. Docker volume ls still shows it. Run, docker compose down, dash v, only when you really want to delete the data."),
+("b45","Common mistakes","Common mistakes. Tabs in the Y A M L file. Using localhost between services, instead of the service name. Forgetting a volume for the database. Committing the dot env file. Using down dash v by accident. And never validating with config."),
+("b46","Quiz time","Quiz time. Question one. What does docker compose down, dash v, delete, that plain down does not? Question two. How does the web service reach the database? Question three. Which key waits for a healthy service? Pause, and think."),
+("b47","Quiz answers","Answers. One, the volumes, and the data inside them. Two, by the service name, like db. Three, depends underscore on, with condition service underscore healthy. If you got them all, you understand Compose."),
+("b48","Recap and subscribe","Let's recap. One file describes all services. Up starts, down stops. Use volumes, env files, and health checks. If this helped, please like the video, and subscribe to Simple Stacks. Next in the Docker series, Dockerfile best practices, and multi stage builds."),
+]
+CTA="Want the full story, in detail? Watch my video, Docker Compose for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Why Compose?","How do you run a web app, a database, and a cache with one command?"),
+("r1b","One file","Describe every service in one compose dot y a m l file."),
+("r1c","One command","Docker compose up, dash d, creates the network, the volumes, and all the containers."),
+("r1d","Team ready","Commit the file to Git, and your whole team gets the same setup."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","DB not ready?","Your web container crashes, because the database is not ready. How do you fix it?"),
+("r2b","The catch","Depends on only waits for the container to start, not for the database inside."),
+("r2c","Add a health check","Test with p g underscore is underscore ready, with an interval and retries."),
+("r2d","Wait for healthy","Use depends on, with condition service underscore healthy."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Compose commands","Five Docker Compose commands you will use every day."),
+("r3b","Up and down","Up, dash d, starts everything. Down stops and removes it."),
+("r3c","Logs and ps","Logs, dash f, follows the output. Ps shows the state of each service."),
+("r3d","Exec and config","Exec opens a shell in a service. Config validates your file, before you start."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
