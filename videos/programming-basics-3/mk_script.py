@@ -1,0 +1,81 @@
+import os
+S=[
+("b01","Decisions","Your phone decides when to dim the screen. A game decides if you won. An app decides whether your password is right. Programs make decisions all day long. In this video, you will learn operators and conditions, the tools every program uses to decide."),
+("b02","Programming Basics, video 3","This is video three of the Programming Basics series on Simple Stacks. We have covered what programming is, and variables and data types. Today, operators and conditions. Next come loops, functions, collections, and bugs. After that, we move to the Go language."),
+("b03","What we will cover","Here is our plan. First, operators for maths. Then comparison operators that ask questions. Then and, or, and not. Then the if statement, with else and elif. We finish with Python and Go examples, common mistakes, and a quiz."),
+("b04","What is an operator","First, what is an operator? An operator is a symbol that does something with values. A plus sign adds. A star multiplies. You already used them. The values they work on are called operands. In five plus three, the plus is the operator."),
+("b05","Arithmetic operators","The arithmetic operators are the ones from school. Plus adds. Minus subtracts. Star multiplies. Slash divides. Computers use a star for times, because the letter x is already a name. Five star three is fifteen."),
+("b06","Bill example","Let's use them. Price is two hundred. Quantity is three. Total is price star quantity, six hundred. Discount is total slash ten, sixty. Final is total minus discount, five hundred forty. Variables and operators working together."),
+("b07","Division and remainder","Two more helpful operators. Double slash gives the whole number part of a division. Seventeen double slash five is three. And percent gives the remainder. Seventeen percent five is two. Because five fits in seventeen three times, with two left over."),
+("b08","Even or odd","Why is the remainder useful? To check even or odd. Any number percent two gives zero if even, and one if odd. It also helps with clocks. Eight o clock plus five hours, percent twelve, gives one o clock."),
+("b09","Power","Another one, power. Two star star three means two times two times two, which is eight. Squares, cubes, and compound interest all use it. In Go, there is no power operator, and you use a maths function instead."),
+("b10","Order of operations","Order matters. Two plus three star four is not twenty. Multiplication goes first, so the answer is fourteen. Use brackets to change the order. Two plus three, in brackets, star four, is twenty. When unsure, add brackets."),
+("b11","Shortcut operators","There are shortcuts too. Score plus equals ten means, add ten to score. It is the same as score equals score plus ten. There are matching ones for minus, star, and slash. Programmers love them, because they are shorter."),
+("b12","Operators and types","Remember types from last time. Operators behave differently on different types. Plus adds numbers, but joins text. Star on text repeats it. Ha star three gives ha ha ha. The operator stays, the type decides the action."),
+("b13","Comparison operators","Now the second family, comparison operators. They ask a question about two values, and the answer is always a boolean. True or false. Is five bigger than three? True. Is two equal to ten? False."),
+("b14","The six comparisons","There are six. Double equals, equal to. Exclamation equals, not equal to. Greater than. Less than. Greater than or equal to. And less than or equal to. Learn these six, and you can ask almost any question."),
+("b15","Double equals","Now a classic trap. A single equals sign assigns. Age equals eighteen puts eighteen in the box. A double equals sign compares. Age double equals eighteen asks, is it eighteen? Mixing them up is the most common beginner mistake."),
+("b16","Comparing text","You can compare text too. Asha double equals Asha is true. Asha double equals asha, with a small a, is false, because case matters. Text is also compared alphabetically, so apple is less than banana."),
+("b17","With variables","Comparisons usually use variables. Age is twenty. Age greater than or equal to eighteen is true. Balance is fifty. Balance greater than price, with price eighty, is false. The answers are stored in variables like any value."),
+("b18","Booleans from comparisons","So a comparison gives a boolean, and a boolean can live in a variable. Is adult equals age greater than or equal to eighteen. Now is adult holds true. Naming booleans with is or has makes code read like English."),
+("b19","Logical operators","The third family, logical operators. They combine true and false answers. There are three, and, or, and not. In plain English, they work exactly as you expect. Let's meet them one by one."),
+("b20","And","And needs both sides to be true. Think of a cinema. You need a ticket and a seat. Ticket but no seat, not allowed. Seat but no ticket, not allowed. Only when both are true, you can enter."),
+("b21","Or","Or needs at least one side to be true. Think of paying a bill. You can pay by card or cash. Card works, cash works, both work. Only when neither is available, you cannot pay."),
+("b22","Not","Not flips the answer. Not true is false. Not false is true. If is raining is true, then not is raining is false. It is handy for questions like, is the user not logged in?"),
+("b23","Combining","Let's combine them. Age is twenty, has ticket is true. Age greater than or equal to eighteen, and has ticket. Both are true, so the answer is true. The door opens. Change the ticket to false, and the answer flips."),
+("b24","Truth table","Here is the full picture, the truth table. And is true only when both are true. Or is false only when both are false. Not simply flips. Keep this table in mind, and logic problems become easy."),
+("b25","Brackets in logic","With and and or together, use brackets. A or B and C can be read two ways. Brackets make your intention clear. And in most languages, and is checked before or. When in doubt, use brackets."),
+("b26","If statement","Now the big one, the if statement. It lets a program choose what to do. If a condition is true, run this code. If not, skip it. A condition is just any question with a true or false answer."),
+("b27","If example","Example. If it is raining, take an umbrella. In code, if is raining colon, then print, take an umbrella. When is raining is true, the message appears. When it is false, the program skips it, and nothing happens."),
+("b28","Python syntax","Look at the shape in Python. The word if, then the condition, then a colon. The lines that belong to the if are pushed in, with four spaces. That pushed in block is what runs when the condition is true."),
+("b29","Indentation","Indentation is not decoration in Python, it is the structure. Lines pushed in belong to the if. A line at the left edge runs always. One wrong space, and the program behaves differently, or fails with an error."),
+("b30","Else","What if the condition is false, and you want a different action? Use else. If it is raining, take an umbrella. Else, wear sunglasses. Exactly one of the two blocks always runs, never both, never neither."),
+("b31","Ticket price","Real example. Age is ten. If age is less than twelve, price is fifty. Else, price is one hundred. Print the price. For age ten, it prints fifty. Change the age to thirty, and it prints one hundred."),
+("b32","Elif","Sometimes there are more than two choices. Use elif, short for else if. If marks are above ninety, grade A. Elif marks are above seventy five, grade B. Elif above sixty, grade C. Else, grade D."),
+("b33","Grade example","Try marks equal to eighty. Is it above ninety? No. Above seventy five? Yes! Grade B, and the rest of the chain is skipped. Python checks from top to bottom, and stops at the first true condition."),
+("b34","Order matters","So order matters. Suppose you check marks above sixty first. Then eighty gets grade C, because the first test is already true. Always put the strictest condition first, and the most general one last."),
+("b35","Flowchart","Here is the same logic as a flowchart. Start. Ask the question. If yes, follow the yes arrow. If no, follow the no arrow. Both paths join again afterwards. Drawing a flowchart is a great way to plan a decision."),
+("b36","Nested ifs","You can put an if inside another if. This is called nesting. First check, is the user logged in? If yes, then check, is the user an admin? Each level is pushed in further. The inner check only happens if the outer one is true."),
+("b37","Simplify with and","Deep nesting gets hard to read. Often, you can flatten it with and. If logged in and is admin, show the panel. One line instead of two levels. Simple code has fewer places for bugs to hide."),
+("b38","Go syntax","In Go, the idea is identical, the look is different. If age greater than or equal to eighteen, then curly brackets, and the code inside. No colon, and no brackets around the condition. Else works the same way, and Go uses else if."),
+("b39","Python vs Go","So compare. Python uses a colon and indentation. Go uses curly braces. Python writes and, or, not. Go writes double ampersand, double bar, and exclamation mark. Python writes elif. Go writes else if. Same logic, different spelling."),
+("b40","Switch","One more tool. When one value has many possible matches, like the day of the week, a long chain of else if gets messy. Go has switch, which lists each case neatly. Newer Python has a similar match statement. We will meet switch again in the Go series."),
+("b41","Login check","Let's build real examples. A login check. If username equals saved name, and password equals saved password, print welcome. Else, print wrong details. Two comparisons joined with and, inside one if."),
+("b42","ATM example","An ATM withdrawal. If amount is less than or equal to balance, subtract it, and print, take your cash. Else, print, not enough balance. Every bank app uses this exact pattern, a comparison guarding an action."),
+("b43","Traffic light","A traffic light. If light is red, stop. Elif light is yellow, slow down. Else, go. Three choices, one chain. The program reads the light, and decides. Self driving cars use much more complex versions of this idea."),
+("b44","Mistake equals","Now, common mistakes. Mistake one, a single equals inside a condition. If age equals eighteen tries to assign, and Python reports a syntax error. Use double equals to compare. Read your conditions aloud, to check."),
+("b45","Mistake colon","Mistake two, forgetting the colon, or the indentation. Python complains, expected a colon, or expected an indented block. The fix is small. Add the colon, push the lines in, with four spaces, and run again."),
+("b46","Mistake logic","Mistake three, mixing up and with or. Age below twelve and above sixty can never be true, nobody is both. You wanted or. Test your conditions with a few real values, including the edges, like exactly eighteen."),
+("b47","Good habits","Good habits. Name your booleans with is or has. Keep conditions short. Use brackets when mixing and with or. Put the strictest check first. Avoid deep nesting. And always test the edge values, like zero, and exactly the limit."),
+("b48","Everywhere","Conditions are everywhere. A game checks, is health zero. A shop checks, is the item in stock. A bank checks, is there enough balance. A phone checks, is the battery low. Every smart behaviour starts with a simple if."),
+("b49","Quiz time","Quiz time. Question one. What is the difference between a single and a double equals sign? Question two. What does true and false give? Question three. Which keyword handles more than two choices? Pause, and think."),
+("b50","Quiz answers","Answers. One, single equals assigns, double equals compares. Two, false, because and needs both sides true. Three, elif, or else if. Well done, you can now make a program decide."),
+("b51","Recap and subscribe","Let's recap. Operators work on values. Comparison operators give true or false. And, or, and not combine answers. If, elif, and else choose what runs. Please like, and subscribe. Next, loops, where programs repeat work, without getting tired."),
+]
+CTA="Want the full story, in detail? Watch my video, Operators and Conditions, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","What is an if statement?","What is an if statement, in simple words?"),
+("r1b","The idea","It lets a program choose. If a condition is true, run this code."),
+("r1c","Example","If it is raining, take an umbrella. If not, skip it."),
+("r1d","With else","Add else for the other case. Exactly one of the two always runs."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Single or double equals?","Single equals or double equals? Beginners mix them up."),
+("r2b","Single equals assigns","A single equals sign assigns. Age equals eighteen puts eighteen in the box."),
+("r2c","Double equals compares","A double equals sign compares. Age double equals eighteen asks, is it eighteen?"),
+("r2d","Remember","Assign with one. Compare with two."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","and, or, not","And, or, not, in thirty seconds."),
+("r3b","and","And needs both sides true. A ticket and a seat, to enter."),
+("r3c","or","Or needs at least one true. Card or cash, to pay."),
+("r3d","not","Not flips the answer. Not true is false."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    os.makedirs(f'../reels/r{k}',exist_ok=True); open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w)
