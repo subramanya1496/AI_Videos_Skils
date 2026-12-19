@@ -1,0 +1,10 @@
+0:00 Intro and recap
+1:05 Branching workflows
+2:25 Merge, rebase and interactive rebase
+4:30 Cherry-pick, stash, reset, revert and reflog
+6:06 Git hooks
+7:10 Commits, pull requests and tags
+8:15 GitHub Actions
+10:09 Demo
+10:57 Troubleshooting scenarios
+11:42 Mistakes, quiz and recap
