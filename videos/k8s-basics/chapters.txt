@@ -1,0 +1,11 @@
+0:00 Intro
+0:52 Why Kubernetes
+1:25 Cluster architecture and kubectl
+2:45 Pods
+4:10 Deployments, scaling and rollbacks
+6:08 Services and namespaces
+7:48 ConfigMaps, Secrets and probes
+9:46 YAML and debugging
+10:37 Demo
+11:24 Troubleshooting scenarios
+12:16 Mistakes, quiz and recap
