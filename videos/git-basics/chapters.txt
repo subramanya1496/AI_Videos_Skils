@@ -1,0 +1,10 @@
+0:00 Intro
+0:45 Version control and the three areas
+1:48 Your first repository
+3:47 Undoing local changes
+4:29 Branches and merging
+5:55 Remotes, GitHub and pull requests
+7:38 Revert, reset, stash and history tools
+9:24 Demo
+10:06 Troubleshooting scenarios
+10:51 Mistakes, quiz and recap
