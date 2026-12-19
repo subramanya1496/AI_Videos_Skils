@@ -1,0 +1,77 @@
+S=[
+("b01","Docker security and CI CD","Containers make shipping software easy. But a careless container can open a door to your whole machine. In this video, you will learn Docker security basics, and how to build and ship images with C I C D."),
+("b02","Docker series, video 5","This is video five, the last in the Docker series on Simple Stacks. Videos one to four covered images, Compose, Dockerfiles, networks, and volumes. Now we make everything safe, and automatic. Watch those first, if you are new."),
+("b03","What we will cover","Our plan. First, how container isolation really works. Then trusting images, and scanning them. Then locking down containers. Then secrets. Then C I C D pipelines, with GitHub Actions and Jenkins. Finally, a demo, scenarios, and a quiz."),
+("b04","Containers are not VMs","A container is not a virtual machine. Containers share the kernel of the host. Isolation comes from namespaces and control groups. It is strong, but not magic. A bad configuration can let a process escape, so we reduce risk, layer by layer."),
+("b05","Trust your images","Every image is code you run. Prefer official images, and verified publishers. Be careful with random images from unknown users. Check the source repository, the update date, and the download count. An untrusted image is an untrusted program."),
+("b06","Pin versions and digests","A tag can move. Today's node, twenty slim, is not tomorrow's. For stricter control, pin a digest. Write from, node, colon, twenty dash slim, at sha two five six, and the long hash. The same bytes, every time."),
+("b07","Keep images small","Fewer packages mean fewer vulnerabilities. Use slim bases, or distroless. Use multi stage builds, so compilers never reach production. Remove tools you do not need, like curl, or a shell, when you can. Less software means less attack surface."),
+("b08","Scan for vulnerabilities","Scan every image. Docker scout, cves, and the image name, lists known problems. Trivy does the same. Look at severity, and whether a fixed version exists. Often, rebuilding on an updated base image fixes many issues."),
+("b09","Run as non root","If a process runs as root inside a container, a breakout is far worse. Add a user in your Dockerfile, and switch with, user. Or run with, dash dash user, one thousand, colon, one thousand. Non root is the first habit to build."),
+("b10","Read only filesystem","Run with, dash dash read dash only. The container cannot write to its own filesystem, so malware cannot drop files. If the app needs scratch space, add, dash dash tmpfs, slash tmp. Mount volumes only where writing is needed."),
+("b11","Drop capabilities","Linux splits root power into capabilities. Docker gives containers a default set. Drop them all, with, dash dash cap dash drop, all. Then add back only what you need, like, cap dash add, net bind service, to use port eighty."),
+("b12","No new privileges","Add, dash dash security dash opt, no dash new dash privileges, colon, true. It stops a process from gaining more rights, for example through set u i d programs. It costs nothing, and blocks a whole class of attacks."),
+("b13","Never privileged","The flag, dash dash privileged, gives a container almost full access to the host. Devices, kernel features, everything. Avoid it. If a container needs one device, pass just that device, with, dash dash device."),
+("b14","The Docker socket","Mounting, slash var slash run slash docker dot sock, into a container is dangerous. Whoever controls that socket can start containers as root on the host. Treat it as root access. Avoid it, or use a restricted proxy."),
+("b15","Resource limits","One greedy container can starve the rest. Set limits. Dash dash memory, five hundred twelve m. Dash dash cpus, one. Dash dash pids dash limit, two hundred. Limits stop memory leaks, and fork bombs, from taking down the host."),
+("b16","Secrets, the wrong way","Never put passwords in a Dockerfile, in an image, or in plain environment variables you commit to Git. Environment variables show up in docker inspect, and in logs. Anyone with the image, or the repository, can read them."),
+("b17","Secrets, the better way","Use secrets mounted as files. In Compose, declare a secret from a file. It appears inside the container under, slash run slash secrets. Many images, like Postgres, read, password underscore file. Keep the secret file out of Git."),
+("b18","Network exposure","Publish only the ports you need. Bind private services to one two seven dot zero dot zero dot one. Put databases on an internal network. Never expose database ports to the internet. A firewall helps, but do not rely on it alone."),
+("b19","Keep things updated","Security is not one time. Rebuild images regularly, to pick up base image fixes. Update Docker itself. Remove old images, and unused containers. Automated pipelines make this easy, which brings us to C I C D."),
+("b20","Rootless Docker","Rootless mode runs the Docker daemon itself as a normal user. Even if something escapes, it does not become root on the host. It has limits, like some networking features. For many setups, it is worth considering."),
+("b21","Sign your images","How do you know an image was not changed? Signing. Tools like cosign sign an image, so others can verify it. Teams use signatures, plus scans, to prove an image came from their pipeline, and was not tampered with."),
+("b22","Hardened run command","Let's combine habits in one command. Docker run, read only, cap drop all, no new privileges, user one thousand, memory limit, and a localhost port. It looks long, but it is a strong default for many apps."),
+("b23","Hardened Compose","The same settings work in Compose. Under a service, set user, read only, true, cap drop all, security opt, and limits. Put the file in Git, and the whole team gets the same secure defaults, every time."),
+("b24","Security checklist","A short checklist. Trusted, pinned, small image. Scanned. Non root. Read only, minimal capabilities. No secrets in the image. Limited ports and resources. Updated often. Tools like Docker Bench for Security can audit your host."),
+("b25","What is CI CD","Now, C I C D. Continuous integration means every change is built and tested automatically. Continuous delivery, or deployment, means passing builds are shipped automatically. The goal is fast, repeatable, low risk releases, with no manual steps."),
+("b26","Pipeline stages","A typical Docker pipeline. Checkout the code. Run tests. Build the image. Scan it. Push it to a registry. Deploy it. If any stage fails, the pipeline stops, and nothing broken reaches production."),
+("b27","Why Docker in CI","Docker makes pipelines predictable. The same Dockerfile builds the same image on your laptop, and in the pipeline. Tests run in a clean container, so they never depend on a developer's machine. The image you test is the image you ship."),
+("b28","Registries","A registry stores images. Docker Hub is the default. GitHub Container Registry, and cloud registries, are common too. Log in with, docker login. Tag the image with the registry name. Then run, docker push. Use access tokens, not passwords."),
+("b29","Tagging strategy","Do not rely only on latest. Tag every build with the git commit, like short S H A. Also tag releases, like one point two point zero. A unique tag tells you exactly what runs, and makes rollbacks easy."),
+("b30","GitHub Actions","Here is a GitHub Actions workflow. On every push, it checks out the code, logs in to the registry with secrets, then builds and pushes the image. The tag uses the commit S H A. Short, readable, and version controlled."),
+("b31","Jenkins pipeline","In Jenkins, a Jenkinsfile describes stages. Build, test, and push, each running docker commands. Credentials come from the Jenkins credential store, never from the file. The Jenkins agent only needs Docker installed."),
+("b32","CI secrets","Pipelines need secrets, like registry tokens. Store them in the platform's secret store. Never write them in the pipeline file. Never echo them in logs. Use least privilege tokens, and rotate them. A leaked token is an open door."),
+("b33","Cache in CI","CI machines start clean, so builds can be slow. Use build cache. With Buildx, cache from, and cache to, keep layers between runs. Good layer order, from video three, makes the cache work. Faster builds mean faster feedback."),
+("b34","Test in containers","Run tests inside the image you built. Docker run, remove, the image, and npm test. For integration tests, use Docker Compose to start a database, and the app, run the tests, then tear everything down."),
+("b35","Security gates","Make security part of the pipeline. Scan after the build. If critical vulnerabilities appear, fail the job, with a non zero exit code. Trivy has an exit code option for this. Catch problems before the image reaches a registry."),
+("b36","Multi architecture","Your laptop may be ARM, and your server may be Intel. Buildx can build multi architecture images, with, dash dash platform, linux slash amd sixty four, comma, linux slash arm sixty four. One tag then works on both."),
+("b37","Deploying","Deploying can be simple. On the server, run, docker compose pull, then, docker compose up, dash d. Compose replaces only changed containers. To roll back, switch the tag to the previous version, and run it again."),
+("b38","Rollbacks and health","Health checks, from video three, tell the platform when a new container is ready. Keep the last few image tags. If a release misbehaves, redeploy the older tag. Fast rollbacks are why unique tags matter."),
+("b39","Demo: hardened run","Demo time. Run a hardened container with read only, dropped capabilities, no new privileges, and a non root user. Try to write a file inside. Permission denied. Exactly what we wanted. Output is illustrative."),
+("b40","Demo: build and push","Now a manual pipeline. Build the image. Tag it with the commit. Scan it. Log in, and push it. Check the registry, and the tag is there. A pipeline simply automates these same commands."),
+("b41","Demo: the pipeline","Put those commands in a workflow file, and commit. The pipeline starts by itself. It tests, builds, scans, and pushes. A green check means the image is ready. A red cross means something failed, and nothing shipped."),
+("b42","Scenario: slow pipeline","Scenario. The pipeline takes ten minutes every run. Check the cache. Is the Dockerfile order right? Use build cache in C I C D. Use a smaller context with dot docker ignore. Run tests in parallel with the build."),
+("b43","Scenario: old code","Scenario. The server runs old code, after a new push. You used the latest tag, and the server reused a cached image. Tag with the commit, pull explicitly, and deploy that exact tag."),
+("b44","Scenario: leaked secret","Scenario. A token was committed to Git. Revoke it first, immediately. Then create a new one. Then remove it from history, and from the image layers. Deleting the file is not enough. Treat it as compromised."),
+("b45","Common mistakes","Common mistakes. Running as root. Mounting the Docker socket. Using privileged mode. Secrets in the image. Only using latest. No scanning in the pipeline. And exposing database ports to everyone."),
+("b46","Quiz time","Quiz time. Question one. Why is mounting the Docker socket dangerous? Question two. Why tag images with the commit S H A? Question three. What does cap drop all do? Pause, and think."),
+("b47","Quiz answers","Answers. One, whoever controls the socket controls Docker, which means root on the host. Two, a unique tag shows exactly what runs, and makes rollbacks easy. Three, it removes all extra Linux privileges from the container."),
+("b48","Recap and subscribe","Let's recap. Trust and scan images. Run as non root, with minimal rights. Keep secrets out of images. Automate build, test, scan, and push. Please like, and subscribe to Simple Stacks. Next, Git basics, the foundation of every pipeline."),
+]
+CTA="Want the full story, in detail? Watch my video, Docker Security and C I C D, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Dangerous mount","Never mount the Docker socket into a container."),
+("r1b","What it is","Slash var slash run slash docker dot sock controls the Docker daemon."),
+("r1c","The risk","Whoever controls the socket can start containers as root on your host."),
+("r1d","Safer","Avoid it. Or use a restricted proxy, and never in production."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Harden it","Run containers with fewer powers."),
+("r2b","Fewer rights","Read only. Cap drop all. No new privileges."),
+("r2c","Not root","Add dash dash user one thousand, and a memory limit."),
+("r2d","Result","A hacked app can do much less damage."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Stop using latest","Why latest is a bad tag for deployments."),
+("r3b","The problem","Latest moves, so you never know what is running."),
+("r3c","Tag with commit","Tag every build with the git commit S H A."),
+("r3d","Easy rollback","Deploy the exact tag. Rolling back means deploying the old one."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
