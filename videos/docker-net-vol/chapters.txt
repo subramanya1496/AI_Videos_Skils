@@ -1,0 +1,10 @@
+0:00 Intro
+0:42 Why networks and volumes
+0:58 Docker networks and ports
+3:09 Compose networks and isolation
+4:32 Network troubleshooting
+5:21 Volumes and bind mounts
+8:36 Backups, sharing and cleanup
+10:14 Demo
+11:03 Troubleshooting scenarios
+11:50 Mistakes, quiz and recap

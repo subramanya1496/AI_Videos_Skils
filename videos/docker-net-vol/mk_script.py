@@ -1,0 +1,77 @@
+S=[
+("b01","Docker networks and volumes","Containers are isolated. That is great, until they need to talk to each other, or keep their data. In this video, you will learn Docker networks, and Docker volumes, from the ground up."),
+("b02","Docker series, video 4","This is video four of the Docker series on Simple Stacks. Videos one to three covered images, Compose, and Dockerfiles. Now we connect containers, and keep their data safe. Watch those first, if you are new."),
+("b03","What we will cover","Our plan. First, how container networking works. Then ports, and custom networks. Then network troubleshooting. Then volumes, bind mounts, and backups. Finally, a demo, real scenarios, and a quiz."),
+("b04","Why this matters","Two facts. One, every container has its own private network. Two, every container has its own filesystem, and it disappears when the container is removed. Networks solve the first problem. Volumes solve the second."),
+("b05","Default networks","Docker creates three networks for you. Bridge is the default, for normal containers. Host shares the network of the machine. None gives a container no network at all. Docker network ls, lists them."),
+("b06","The default bridge","On the bridge network, each container gets a private address, like one seven two dot seventeen dot zero dot two. Containers can reach the internet through the host. But the outside world cannot reach them, unless you publish a port."),
+("b07","Publishing ports","Publish a port with dash p. Dash p, eight zero eight zero, colon, eighty, means host port eight thousand eighty, forwards to container port eighty. The first number is the host. The second is the container. Remember, host first."),
+("b08","Bind to localhost","By default, a published port listens on every network interface. That can expose your database to everyone. To keep it private, bind to localhost. Write dash p, one two seven dot zero dot zero dot one, colon, five four three two."),
+("b09","Default bridge limits","On the default bridge, containers can talk by IP address, but not by name. IP addresses change every time a container restarts. So hard coding an address is fragile. We need names. That is what custom networks give us."),
+("b10","User defined bridge","A user defined bridge network has built in DNS. Containers on it can find each other by container name, or by service name. Names never change, even when addresses do. For real projects, always create your own network."),
+("b11","Create a network","Create the network with, docker network create, app net. Then start a database, with dash dash network, app net, and dash dash name, db. Then start a web container, on the same network. Both are now connected."),
+("b12","Ping by name","From the web container, run ping, db. It resolves the name, to the database address, and replies. Docker DNS did the work. Output here is illustrative. A web app can now connect to the host name, db."),
+("b13","Compose networks","Compose does this for you. It creates one network per project, and attaches every service. Each service name becomes a host name. So in your web app, the database host is simply, db. No IP address, and no extra setup."),
+("b14","Isolate with networks","You can define several networks. Put the web server and the API on a frontend network. Put the API and the database on a backend network. The web server can reach the API, but never the database."),
+("b15","Internal networks","An internal network has no route to the outside world. Create one with, dash dash internal. Containers on it can talk to each other, but not to the internet. It is a good fit for databases, and private workers."),
+("b16","Host and none","Host mode removes network isolation. The container uses the machine's network directly, so port publishing is not needed. It works mainly on Linux. None mode gives only a loopback interface. Use it for jobs that must stay offline."),
+("b17","Network commands","Useful commands. Docker network ls lists networks. Docker network inspect shows connected containers and addresses. Docker network connect, and disconnect, attach or detach a running container. Docker network rm, removes an unused network."),
+("b18","The localhost trap","Here is a classic mistake. Inside a container, localhost means that container itself, not your machine, and not other containers. If your web app connects to localhost for the database, it fails. Use the service name instead."),
+("b19","Reach the host","Sometimes a container needs a service running on your machine. On Docker Desktop, use the name host dot docker dot internal. On Linux, add, dash dash add dash host, host dot docker dot internal, colon, host dash gateway."),
+("b20","Debug networking","When connections fail, check in order. Is the container running? Is it on the right network? Can you ping the name? Use docker exec, to run curl, or nslookup, inside the container. Check logs, and the published ports."),
+("b21","Containers forget","Now volumes. A container writes into a thin writable layer. When you remove the container, that layer is deleted, and so is your data. A database in a plain container loses everything. We need storage outside the container."),
+("b22","Three mount types","Docker offers three ways. Volumes are managed by Docker, and are best for data. Bind mounts link a folder from your machine, great for development. Tmpfs lives in memory only, and disappears when the container stops."),
+("b23","Named volumes","Create a volume with, docker volume create, my data. Then mount it with dash v, my data, colon, slash data. Anything the container writes into slash data, is stored in the volume, outside the container's own layer."),
+("b24","Where data lives","On Linux, Docker keeps volumes under, slash var slash lib slash docker slash volumes. Docker volume inspect, shows the exact path. You normally never edit those files by hand. Treat the volume as Docker managed storage."),
+("b25","Data survives","Remove the container with, docker rm. The volume stays. Start a new container, and mount the same volume. Your files are still there. That is the whole point. Containers are disposable. Data is not."),
+("b26","Bind mounts","A bind mount maps a folder from your machine into the container. Write dash v, dollar P W D, colon, slash app. Edit code on your machine, and the container sees it instantly. Perfect for development, but tied to your folder layout."),
+("b27","Mount syntax","Two syntaxes exist. Dash v is short. Dash dash mount is longer, but clearer, with type, source, and target written out. Dash dash mount gives an error if a bind folder is missing, while dash v quietly creates it."),
+("b28","Read only mounts","Add colon, r o, to mount something read only. For example, a config file. The container can read it, but cannot change it. It is a simple safety habit. Give containers the least write access they need."),
+("b29","Tmpfs mounts","A tmpfs mount stores data in memory. It is fast, and never written to disk. When the container stops, the data is gone. Use it for temporary secrets, or scratch files. Add, dash dash tmpfs, and a path."),
+("b30","Anonymous volumes","If you write, volume, in a Dockerfile, or use dash v with only a path, Docker creates an anonymous volume, with a random name. They are easy to forget, and pile up. Prefer named volumes, so you can find them."),
+("b31","Database example","For a database, always mount a volume. Postgres keeps its data in, slash var slash lib slash postgresql slash data, for most versions. Mount a named volume there. Now upgrades, and container restarts, keep your tables."),
+("b32","Permissions","If a container says permission denied on a mount, check the owner. The user inside the container needs access to the folder. Fix it with, chown, or by setting the user. On some Linux systems, add colon z, for SELinux."),
+("b33","Back up a volume","To back up, run a small helper container. Mount the volume, and your current folder. Then run tar, to create an archive. Use alpine, with, tar c z f, backup dot t g z, and the data folder. Test restores, too."),
+("b34","Restore a volume","To restore, do the reverse. Create an empty volume. Run a helper container, with the volume and the backup folder mounted. Extract the archive into the volume, with tar x z f. Then start your database on it."),
+("b35","Share a volume","Several containers can mount the same volume. One writes files, another reads them. Be careful with two writers. Without coordination, they can corrupt data. Use read only, on the reader, whenever you can."),
+("b36","Volumes in Compose","In Compose, declare volumes at the top level. Under a service, write volumes, and the mapping, like db data, colon, the data path. Compose creates the volume on first start, and reuses it every time after."),
+("b37","Cleaning up","Compose down keeps volumes. Compose down, dash v, deletes them, and your data. Docker volume ls, shows what exists. Docker system df, shows disk use. Docker volume prune removes unused volumes, so check before you run it."),
+("b38","Volume drivers","Volumes can live elsewhere. Volume drivers store data on network storage, like NFS, or on cloud disks. Your containers use them the same way. For beginners, local volumes are enough. Remember the idea, for production."),
+("b39","Demo: network","Demo time. Create a network. Start a database, and a web container on it. Exec into the web container, and run ping, db. It answers. Then try the same on the default bridge. Name resolution fails. Output is illustrative."),
+("b40","Demo: volume","Now a volume. Run a container with a named volume. Write a file into it. Remove the container. Start a new container with the same volume. The file is still there. Data now outlives containers."),
+("b41","Demo: Compose","Finally, one Compose file. A web service, a database service, a named volume, and a backend network. Docker compose up, starts everything. Down, and up again. The database keeps its data. Names work. Simple, and repeatable."),
+("b42","Scenario: cannot connect","Scenario. The web app cannot connect to the database. Check the host name. Is it localhost? Use the service name. Are both containers on the same user defined network? Use docker network inspect, to confirm."),
+("b43","Scenario: data vanished","Scenario. Your database data vanished after a restart. Was there a volume? Did you run, compose down, dash v? Was it an anonymous volume, with a new random name? Use named volumes, and avoid dash v, casually."),
+("b44","Scenario: port and permissions","Scenario. Port is already allocated means something else uses that host port. Change the left number. Permission denied on a mount means the owner is wrong. Check the user, the folder owner, and read only flags."),
+("b45","Common mistakes","Common mistakes. Using localhost between containers. Relying on the default bridge. Publishing databases to everyone. No volume for a database. Using compose down dash v by habit. And never testing backups."),
+("b46","Quiz time","Quiz time. Question one. Why use a custom network, instead of the default bridge? Question two. What does dash p, eight zero eight zero, colon, eighty, mean? Question three. What does compose down, dash v, do? Pause, and think."),
+("b47","Quiz answers","Answers. One, custom networks give name based DNS between containers. Two, host port eight thousand eighty forwards to container port eighty. Three, it stops everything, and also deletes the volumes, and the data."),
+("b48","Recap and subscribe","Let's recap. Use custom networks, and talk by name. Publish only the ports you need. Put important data in named volumes. Back up, and test restores. Please like, and subscribe to Simple Stacks. Next in the Docker series, security, and C I C D."),
+]
+CTA="Want the full story, in detail? Watch my video, Docker Networks and Volumes in Depth, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","Cannot connect?","Why can't your Docker containers find each other by name?"),
+("r1b","The default bridge","The default bridge network has no name lookup. Containers only see IP addresses, and those change."),
+("r1c","Custom network","Run docker network create app net. Put both containers on it."),
+("r1d","Use the name","Now ping db works. Docker DNS resolves the name. Your app connects to db, never localhost."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Data gone?","Why did your Docker database lose all its data?"),
+("r2b","Ephemeral","A container's own storage is deleted when the container is removed."),
+("r2c","Named volume","Mount a named volume. Dash v, db data, colon, the data folder."),
+("r2d","It survives","Remove the container. Start a new one. Same volume, same data."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Port warning","Docker dash p can expose your database to the world."),
+("r3b","Default behavior","Dash p, five four three two, listens on every network interface."),
+("r3c","Bind to localhost","Write dash p, one two seven dot zero dot zero dot one, colon, five four three two."),
+("r3d","Safer","Now only your own machine can connect. Publish only what you need."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w,w/150,"min@150wpm")
