@@ -1,0 +1,81 @@
+import os
+S=[
+("b01","Reuse","You use a calculator without building one each time. You press a button, and it does the work. Programmers do the same with functions. In this video, you will learn functions, the way to package code once, and reuse it anywhere."),
+("b02","Programming Basics, video 5","This is video five of the Programming Basics series on Simple Stacks. We have covered what programming is, variables, conditions, and loops. Today, functions. Next come collections, and bugs. After that, we move to the Go language."),
+("b03","What we will cover","Here is our plan. First, what a function is, and why we need one. Then parameters, which are inputs. Then return values, which are outputs. Then scope, and built in functions. Then Python and Go, real examples, mistakes, and a quiz."),
+("b04","Repeated code","Imagine you print a greeting in ten places. Hello, welcome to our shop. You copy and paste the same lines ten times. Then the shop name changes. Now you must fix ten places, and you will probably miss one."),
+("b05","What is a function","A function is a named block of code that does one job. You write it once, give it a name, and then use that name whenever you need the job done. Think of it as a small machine, or a kitchen recipe."),
+("b06","Recipe analogy","A recipe has a name, like pancakes. It takes ingredients, follows the steps, and gives you a result. You do not rewrite the recipe each morning. You just say, make pancakes. Functions work the same way."),
+("b07","Defining","Let's write one. In Python, the word def starts it, short for define. Then the name, greet. Then brackets, a colon, and the pushed in lines. Def greet, colon, print, hello. That is the definition."),
+("b08","Calling","But defining only saves the recipe. Nothing runs yet. To run it, you call it, by writing its name with brackets. Greet, brackets. Hello appears. Call it three times, and hello appears three times."),
+("b09","Fix once","Now the shop name changes. You edit the one function, and every place that calls it is fixed at once. This idea has a famous name, don't repeat yourself. Write once, use many times."),
+("b10","Parameters","But a greeting for everyone is boring. We want to greet Asha, or Ravi. So the function needs an input. An input is called a parameter. It goes inside the brackets. Def greet, name. It is like a blank in a form."),
+("b11","Arguments","When you call the function, you fill the blank with a real value. Greet, Asha. Prints hello Asha. Greet, Ravi. Prints hello Ravi. The value you pass in is called an argument. Parameter is the blank, argument is the value."),
+("b12","Many parameters","A function can take many parameters, separated by commas. Def add, a, b. Add three comma four. The order matters. The first argument goes to the first parameter, the second to the second. Mix them up, and you get surprises."),
+("b13","Return","So far, our functions print. But often you want the answer back, to use later. That is what return does. Def add a, b, return a plus b. The function hands the result back to the caller, like a vending machine giving you a snack."),
+("b14","Using the result","The returned value can go into a variable. Total equals add, three comma four. Now total holds seven. You can use it again, add more, compare it, or print it. A returned value is a normal value."),
+("b15","Print vs return","A common confusion, print versus return. Print shows text on the screen, for humans. Return gives a value back to the program, for later use. A function that only prints cannot hand you the answer. Use return, when you need the result."),
+("b16","Return ends","One more fact. Return also ends the function immediately. Any line after return, never runs. That is useful. Is the number even? Return true, or return false. The function leaves as soon as it knows."),
+("b17","Input process output","So a function has three parts. Inputs, the parameters. A process, the steps inside. And an output, the return value. Input, process, output. Some functions have no input, and some have no output, but most have both."),
+("b18","Tax example","Example, adding tax. Def with tax, price. Return price times one point one eight. With tax, one hundred, gives one hundred eighteen. Every product in a shop can reuse this same function. One formula, all prices."),
+("b19","Even example","Another, is a number even? Def is even, n. Return n percent two equals zero. Is even four, gives true. Is even seven, gives false. A small function, with a clear name, makes the code that uses it read like English."),
+("b20","Default values","You can give a parameter a default value. Def greet, name, greeting equals hello. If the caller skips it, the default is used. Greet Asha, says hello Asha. Greet Asha, namaste, says namaste Asha."),
+("b21","Why functions help","Why do programmers love functions? Reuse, you write once. Clarity, a good name explains the step. Testing, you can check a small piece alone. And teamwork, people can build different functions at the same time."),
+("b22","Break big problems","Functions also break big problems into small ones. Make a pizza becomes, make the dough, add the sauce, add the cheese, bake. Each step is a function. The big program becomes a short list of clear steps."),
+("b23","Scope","Now a subtle idea, scope. A variable made inside a function lives only inside that function. It is local, like a note in a private room. Outside, nobody can see it. When the function ends, the note is thrown away."),
+("b24","Scope example","Example. Def make total. Inside, total equals ten. After the call, printing total outside gives an error, name error, total is not defined. The variable was local. It never existed outside the function."),
+("b25","Why scope","Why is that a good thing? Two functions can use the same variable name, without clashing. Each has its own private room. It also stops one function from accidentally changing another function's data. Safer, and cleaner."),
+("b26","Passing data","So how does data travel? In, through parameters. Out, through return values. That is the clean way. Avoid reaching for outside variables inside a function. Pass in what you need, and return what you produce."),
+("b27","Built in functions","You have already used functions, built into the language. Print shows output. Len counts the characters or items. Max finds the biggest. Min the smallest. Round rounds a number. Someone else wrote them, and you just call them."),
+("b28","Built in example","Example. Len of the word hello is five. Max of three, nine, and four is nine. Round of three point six is four. You rarely need to write these yourself. Check what exists, before you build your own."),
+("b29","Functions calling functions","Functions can call other functions. Def pizza, calls make dough, then add sauce, then bake. This is how big programs are built, small functions, used by bigger functions, used by even bigger ones. Like boxes inside boxes."),
+("b30","Call order","What happens when a function calls another? The program pauses the first one, runs the second until it returns, and then continues where it stopped. It is like asking a colleague for a number, and waiting for the answer."),
+("b31","Python function","Let's see the full Python shape. The word def, the name, brackets with parameters, a colon. Then the pushed in body. A return line, if needed. Four spaces of indentation, just like if statements and loops."),
+("b32","Go function","Now Go. The keyword is func, not def. Parameters need their types, written after the name. Func add, a int, b int, then the return type, int. Then curly braces. Go is strict, every input and output has a type."),
+("b33","Go multiple returns","Go has a special feature. A function can return more than one value. Divide returns the result, and an error. Result comma error equals divide, ten comma two. This is how Go reports problems. We will meet it again in the Go series."),
+("b34","Python vs Go","So compare. Python uses def, Go uses func. Python needs no types. Go requires them. Python uses a colon and indent, Go uses curly braces. Python returns one value, usually. Go can return several. Same idea, different spelling."),
+("b35","Real example, area","Real examples now. Area of a rectangle. Def area, width, height. Return width times height. Area of five and four is twenty. Any design tool, any game, any map, uses small maths functions like this, thousands of times."),
+("b36","Real example, validate","Checking a password. Def is strong, password. Return length of password is at least eight. Every sign up form calls a function like this. The form does not care how it works. It only asks, is this strong?"),
+("b37","Real example, discount","A shopping function. Def final price, price, percent. Discount equals price times percent divided by hundred. Return price minus discount. Final price, two hundred, ten, gives one eighty. One function, used for every offer."),
+("b38","Real example, loop","Functions and loops work together. For each price in the cart, call with tax, and add it to the total. The loop repeats, the function calculates. Small tools, combined, make powerful programs."),
+("b39","Mistake brackets","Now, common mistakes. Mistake one, forgetting the brackets when calling. Writing greet, without brackets, does not run the function. It only points to it. Python does not complain, but nothing happens. Always write the brackets."),
+("b40","Mistake return","Mistake two, forgetting return. The function calculates, but never hands the result back. The caller receives none, which means nothing. Printing it shows None. If you see None where a number should be, check your return."),
+("b41","Mistake arguments","Mistake three, the wrong number of arguments. Add expects two, but you pass one. Python says, type error, add missing one required positional argument. Count the parameters, and match them in your call."),
+("b42","Mistake scope","Mistake four, using a local variable outside. The name error we saw. Fix it by returning the value, and storing it in a variable outside. And a quiet mistake, a function that does too many jobs. Split it up."),
+("b43","Good habits","Good habits. Give each function one job. Use verb names, like calculate total, or is even. Keep them short. Use parameters instead of outside variables. And write a tiny example call, to test it, right after you write it."),
+("b44","Naming","Naming deserves a second look. A good name saves a comment. Compare f, and calculate tax. The second tells you everything. Code is read many more times than it is written, so name for the reader, including future you."),
+("b45","Everywhere","Functions are everywhere. A button click calls a function. A web page request calls a function. Your phone's camera app calls hundreds. Entire programs are just functions calling functions, with a short main function at the start."),
+("b46","Library idea","And here is a bigger idea. When many functions are useful, people share them as libraries. Someone else wrote the code to send emails, or draw charts. You call their functions, and save months of work. Functions are how programmers stand on each other's shoulders."),
+("b47","Recap pattern","Remember the pattern. Define once with def, or func. Give it inputs, called parameters. Do the work inside. Return the answer. Then call it as many times as you like, with different arguments."),
+("b48","Practice idea","A practice idea. Write a function that takes a temperature in Celsius, and returns Fahrenheit. Multiply by nine, divide by five, add thirty two. Call it with zero, one hundred, and thirty seven. Small functions, practiced daily, build skill."),
+("b49","Quiz time","Quiz time. Question one. What is the difference between a parameter and an argument? Question two. What does return do? Question three. Where can you use a variable created inside a function? Pause, and think."),
+("b50","Quiz answers","Answers. One, a parameter is the blank in the definition, an argument is the real value you pass. Two, return hands a value back, and ends the function. Three, only inside that function. Well done!"),
+("b51","Recap and subscribe","Let's recap. A function is a named block of reusable code. Parameters bring data in, return sends results out. Variables inside stay local. Go uses func, with types. Please like, and subscribe. Next, collections, where we store many values together."),
+]
+CTA="Want the full story, in detail? Watch my video, Functions for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","What is a function?","What is a function, in simple words?"),
+("r1b","The idea","A function is a named block of code. Write it once, use it anywhere."),
+("r1c","Example","Define greet once. Then call greet, three times, and it runs three times."),
+("r1d","Fix once","Change the function once, and every call is fixed. Don't repeat yourself."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","print vs return","Print or return? Beginners mix them up."),
+("r2b","print","Print shows text on the screen, for humans."),
+("r2c","return","Return hands a value back to the program, to use later."),
+("r2d","Remember","Need the answer later? Use return."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Parameter vs argument","Parameter or argument? Two words, one idea."),
+("r3b","parameter","The parameter is the blank in the function definition."),
+("r3c","argument","The argument is the real value, you pass when calling it."),
+("r3d","Example","Def greet, name. Greet Asha. Name is the parameter. Asha is the argument."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    os.makedirs(f'../reels/r{k}',exist_ok=True); open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w)
