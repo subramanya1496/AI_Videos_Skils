@@ -1,0 +1,81 @@
+import os
+S=[
+("b01","Repeat","Brush your teeth, twice a day. Every day. Same steps, again and again. Computers repeat things too, and they never get bored. In this video, you will learn loops, the tool that makes a program repeat work, a thousand times, in a blink."),
+("b02","Programming Basics, video 4","This is video four of the Programming Basics series on Simple Stacks. We have covered what programming is, variables, and conditions. Today, loops. Next come functions, collections, and bugs. After that, we move to the Go language."),
+("b03","What we will cover","Here is our plan. First, why we need loops. Then the for loop, and the while loop. Then infinite loops, and the break and continue keywords. Then nested loops, and how Go does loops. We finish with mistakes, and a quiz."),
+("b04","Why loops","Why do we need loops? Imagine printing hello one hundred times. You could write one hundred print lines. Boring, and slow. And if the boss wants one thousand, you write ten times more. There must be a smarter way."),
+("b05","The idea","There is. A loop says, repeat these steps. Write the steps once, and the computer runs them again and again. Change a single number, and the same code repeats one thousand times, or one million, with no extra typing."),
+("b06","Everyday loops","Loops are everywhere in real life. Washing dishes, until the sink is empty. Climbing stairs, one step at a time. A music playlist, song after song. Anything you repeat, a program can repeat too."),
+("b07","The for loop","The first kind is the for loop. Use it when you know how many times to repeat. Do this five times. Do this for every item in a list. The for loop counts, and it stops by itself, when the counting is done."),
+("b08","For syntax","Look at the shape in Python. For i in range five, colon. Then the pushed in line, print hello. This prints hello five times. Just like the if statement, the pushed in lines are the ones that repeat."),
+("b09","Range counts from zero","Now, a surprise. Range five does not give one to five. It gives zero, one, two, three, four. Computers start counting at zero, and range stops just before the number you give. Five numbers, starting from zero."),
+("b10","Loop variable","The letter i is the loop variable. On each round, it holds the current number. First zero, then one, then two. You can use it inside the loop. Print i, and you see the count. You can name it anything, like count or day."),
+("b11","Start and stop","Range can also take a start and a stop. Range one comma six gives one, two, three, four, five. Start at one, stop before six. This is how you count the way humans do, from one."),
+("b12","Counting by twos","Add a third number, and you control the step. Range zero comma ten comma two gives zero, two, four, six, eight. Counting by twos. Use a negative step, and you can even count backwards."),
+("b13","Looping over items","The for loop can also walk through items. For letter in the word cat prints c, then a, then t. For name in a list of names, says hello to each one. No counting needed. Just, for each item, do this."),
+("b14","Running total","A classic use, the running total. Start with total equals zero. Then for each price, total plus equals price. Prices ten, twenty, thirty. The total grows, ten, thirty, sixty. The variable remembers its value between rounds."),
+("b15","The while loop","The second kind is the while loop. Use it when you do not know how many rounds you need. It means, keep repeating, while this condition is true. It checks the condition before every round, and stops when it becomes false."),
+("b16","While example","Example, a countdown. Count equals three. While count is greater than zero, print count, then subtract one. It prints three, two, one. Then count is zero, the condition is false, and the loop ends."),
+("b17","Three parts","A while loop has three parts. A starting value, before the loop. A condition, to keep going. And an update, inside the loop, that moves toward the end. Start, check, update. Forget the update, and trouble begins."),
+("b18","While real example","A real use. Keep asking for the password, while it is wrong. You cannot know in advance if the user needs one try, or ten. The condition decides. That is the perfect job for a while loop."),
+("b19","For or while","So which one? Use for, when you know the count, or you have a list. Use while, when you repeat until something happens. Ten rounds, use for. Until the user types quit, use while. Both can do both, but one fits better."),
+("b20","Infinite loop","Now the famous danger, the infinite loop. If the condition never becomes false, the loop never ends. The program runs forever, and your computer may freeze. Every programmer causes one by accident, at least once."),
+("b21","Infinite example","Here is how it happens. Count equals three. While count is greater than zero, print count. But we forgot to subtract one. Count stays three forever. It prints three, three, three, without stopping."),
+("b22","Stopping it","How do you escape? In a terminal, press control and c together. That stops the running program. Then fix the bug. Check, does something inside the loop change the condition? If not, you found the problem."),
+("b23","Infinite on purpose","Sometimes, infinite is intentional. A web server waits for visitors, forever. A game keeps running, until you quit. They use while true, a loop that never ends by itself. But they always have a way out, or a reason to run."),
+("b24","Break","That way out is the break keyword. Break stops the loop immediately, and jumps out. Like pressing an emergency exit. Inside a while true loop, if the user types quit, then break. The program carries on after the loop."),
+("b25","Break example","Example, searching. Loop through the names. If the name is Asha, print found, and break. No need to check the rest of the list. Break saves time, once you have your answer."),
+("b26","Continue","Its cousin is continue. Continue skips the rest of this round, and goes straight to the next one. The loop does not stop, it just skips one turn. Break means stop everything. Continue means skip this one."),
+("b27","Continue example","Example, print only odd numbers. For i in range ten. If i percent two equals zero, continue. Even numbers skip the print. Only one, three, five, seven, nine appear. Remember percent from the last video."),
+("b28","Loops with if","Loops and if statements are best friends. The loop repeats, the if decides, on every round. Count the passed students. For each mark, if mark is at least forty, add one to passed. Repeat, and decide."),
+("b29","Finding the biggest","Another classic, find the biggest number. Start with biggest equals the first number. For each number, if it is greater than biggest, replace biggest. At the end, biggest holds the winner. Every maximum function does this."),
+("b30","Quick sum","Let's try one together. Add the numbers from one to one hundred. Total equals zero. For i in range one comma one hundred and one, total plus equals i. Five thousand fifty. Four lines, and the computer finishes instantly."),
+("b31","Nested loops","Now, a loop inside a loop. This is called nesting. The outer loop runs once. And for each of its rounds, the inner loop runs completely. Think of a clock. The minute hand goes around, once for every step of the hour hand."),
+("b32","Nested example","Example, a times table. For row in range one to four. And inside it, for column in range one to four. Print row times column. Four rows, with four columns each. Sixteen results, from just four lines of code."),
+("b33","Counting rounds","How many times does the inside run? Rows times columns. Three outer rounds, and four inner rounds, gives twelve. Nested loops multiply the work. A loop inside a loop inside a loop can get very slow, so use them wisely."),
+("b34","Grids and pixels","Where are nested loops used? Anything with rows and columns. Spreadsheets, game boards, and images. A photo is a grid of pixels. To brighten it, a program loops through every row, and every column."),
+("b35","Go has one loop","Now, Go. Here is a fun fact. Go has only one loop keyword, for. There is no while. Go uses for in every case, which makes the language smaller, and easier to learn. Let's see its three forms."),
+("b36","Go counting loop","First, the counting form. For i colon equals zero, semicolon, i less than five, semicolon, i plus plus, then curly braces. Three parts, start, condition, update, written on one line. Same idea as Python, just spelled out."),
+("b37","Go while form","Second, the while form. Write for, then only the condition. For count greater than zero, curly braces. That is Go's while loop. And the third form, for with nothing at all, is an infinite loop, which you leave using break."),
+("b38","Python vs Go","So compare. Python has for and while. Go has only for. Python writes for i in range five. Go writes for i colon equals zero, i less than five, i plus plus. Python uses a colon and indent. Go uses curly braces. Same ideas, different spelling."),
+("b39","Real example, bill","Real examples now. A shopping bill. Prices in a list. Total equals zero. For each price, add it to the total. Print the total. Every checkout page, in every online shop, loops over the items in your cart."),
+("b40","Real example, retry","Retrying. A login allows three attempts. For attempt in range three, ask for the password. If it is correct, print welcome, and break. If not, loop again. After three failures, the account locks. A loop, an if, and a break."),
+("b41","Real example, files","Processing many things. Resize a thousand photos. Send an email to every customer. Read every line of a log file. Doing it by hand takes days. A loop does it in seconds. Automation is mostly loops, doing boring work for you."),
+("b42","Real example, games","Games are loops too. A game loop runs about sixty times a second. Each round, it reads your keys, moves the characters, and draws the screen. The whole game is one while true loop, that runs until you quit."),
+("b43","Mistake off by one","Now, common mistakes. Mistake one, off by one. Range five gives zero to four, not one to five. You wanted five rounds, but forgot the zero start, or expected the end number included. Test with a small number, and count by hand."),
+("b44","Mistake no update","Mistake two, forgetting the update. A while loop where nothing changes the condition, never ends. Before you run any while loop, ask, what makes this stop? If you cannot answer, add the update."),
+("b45","Mistake indentation","Mistake three, wrong indentation. Lines pushed in, repeat. Lines at the edge, run once, after the loop. Print total inside the loop, shows every step. Print total after the loop, shows only the answer. One space, big difference."),
+("b46","Error message","And a typical error. For i in range five, without the colon, gives, SyntaxError, expected a colon. Another one, a missing indent, gives, IndentationError, expected an indented block. Read the message, add the colon, push the lines in."),
+("b47","Good habits","Good habits. Prefer for when you know the count. Give while loops a clear exit. Use meaningful loop names, like price, not just i. Keep loops short. Test with small numbers first. And print a value inside, to watch the loop work."),
+("b48","Everywhere","Loops are everywhere. A music app plays song after song. A map app checks every road. A search engine scans millions of pages. An online shop sums your cart. Behind every large task, a small loop repeats a small step."),
+("b49","Quiz time","Quiz time. Question one. What numbers does range four give? Question two. Which loop do you use when you do not know the number of rounds? Question three. What does break do? Pause, and think."),
+("b50","Quiz answers","Answers. One, zero, one, two, three. Two, a while loop. Three, break stops the loop immediately. Well done! You can now make a program repeat work for you."),
+("b51","Recap and subscribe","Let's recap. A loop repeats steps. For is used when you know the count, while is used until something changes. Break exits, continue skips. Go has only for. Please like, and subscribe. Next, functions, where we package code, so we can reuse it."),
+]
+CTA="Want the full story, in detail? Watch my video, Loops for Beginners, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","What is a loop?","What is a loop, in simple words?"),
+("r1b","The idea","A loop repeats steps, so you write them only once."),
+("r1c","Example","Print hello one hundred times? Write one line, and put it in a loop."),
+("r1d","Stops by itself","The loop counts, and stops by itself, when the counting is done."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","for or while?","For loop or while loop? Which one should you use?"),
+("r2b","for","Use for, when you know how many times. Do this five times."),
+("r2c","while","Use while, when you repeat until something happens. Until the user types quit."),
+("r2d","Remember","Know the count, use for. Know the condition, use while."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Infinite loop","The infinite loop. Every programmer causes one."),
+("r3b","Why","If the condition never becomes false, the loop never ends."),
+("r3c","Example","Count is three. While count is above zero, print count. But nobody subtracts one."),
+("r3d","Escape","Press control and c to stop it. Then add the update."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    os.makedirs(f'../reels/r{k}',exist_ok=True); open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w)
