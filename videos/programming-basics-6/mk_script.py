@@ -1,0 +1,81 @@
+import os
+S=[
+("b01","Many values","Your phone holds thousands of contacts. A shop sells hundreds of items. A game tracks dozens of players. Programs rarely work with just one value. In this video, you will learn collections, the way to keep many values together."),
+("b02","Programming Basics, video 6","This is video six of the Programming Basics series on Simple Stacks. We have covered what programming is, variables, conditions, loops, and functions. Today, collections. Next comes bugs and debugging. After that, we move to the Go language."),
+("b03","What we will cover","Here is our plan. First, why we need collections. Then lists, with indexes, adding, and removing. Then looping over a list. Then dictionaries, which store pairs. Then Python and Go, real examples, mistakes, and a quiz."),
+("b04","One variable per item","Imagine you want to store five student names. You could make five variables. Name one, name two, name three, and so on. But for five hundred students, that is painful. And you cannot loop over separate variables."),
+("b05","What is a collection","A collection is one variable that holds many values. Think of a shopping list, a bag of marbles, or a phone book. One name, many items inside. The two most important kinds are lists, and dictionaries."),
+("b06","List","A list is an ordered collection. The items stay in the order you put them. In Python, you write square brackets, with items separated by commas. Names equals Asha, Ravi, Meena. One variable, three names."),
+("b07","Mixed values","A list can hold numbers, text, or even a mix. Prices equals ten, twenty, thirty. Flags equals true, false, true. Most of the time, you keep the same kind of item together, because it keeps your code predictable."),
+("b08","Index","Every item in a list has a position number, called an index. And here is the part that surprises everyone. The first item is index zero, not one. Asha is zero, Ravi is one, Meena is two."),
+("b09","Why zero","Why start from zero? Because the index is the distance from the start. The first item is zero steps from the start. The second item is one step away. It feels odd at first, but you get used to it quickly."),
+("b10","Access","To get an item, write the list name, then the index in square brackets. Names, zero, gives Asha. Names, two, gives Meena. You can also count from the end. Names, minus one, always gives the last item."),
+("b11","Change an item","Lists can be changed. Set names, one, equal to Ravi Kumar, and the second item is replaced. The list keeps its size, but one item is different. This is called mutable, meaning changeable."),
+("b12","Length","How many items are there? The len function tells you. Len of names is three. The last valid index is always the length minus one. Remember that, and you will avoid the most common list mistake."),
+("b13","Append","To add an item at the end, use append. Names dot append, Kiran. Now the list has four items. The new item sits at index three. Append is how shopping carts, to do lists, and message feeds grow."),
+("b14","Insert and remove","You can insert at a position, and remove an item. Names dot insert, zero, Divya puts Divya first, and pushes the others along. Names dot remove, Ravi, deletes Ravi. And pop removes the last item, and hands it back to you."),
+("b15","Checking membership","Is something in the list? Use the word in. Asha in names, gives true. Zoya in names, gives false. This pairs perfectly with if statements. If name in banned list, block the user."),
+("b16","Sort","Lists can be sorted. Numbers sort smallest to largest. Text sorts alphabetically. Sorted of three, one, two, gives one, two, three. Also, min and max work on lists, so you can find the smallest and biggest in one line."),
+("b17","Loop over list","Now combine with loops. For name in names, print name. The loop visits every item, in order, one at a time. No indexes, no counting. It works for three items, or three million. This is the most common loop in programming."),
+("b18","Total example","Example, a total. Prices equals ten, twenty, thirty. Total equals zero. For price in prices, total plus equals price. Total is sixty. Python also has a built in sum function, which does exactly this in one word."),
+("b19","Filter example","Another, a filter. Marks equals thirty five, eighty, fifty five, ninety. Passed starts as an empty list. For mark in marks, if mark is at least forty, append it. Passed becomes eighty, fifty five, ninety. A loop, an if, and a list working together."),
+("b20","Index with loop","Sometimes you need the position too. Use enumerate. For index, name in enumerate names. It gives pairs, zero Asha, one Ravi, two Meena. Handy for numbered lists, like a leaderboard, where you print one, two, three."),
+("b21","Slicing","You can also take a slice, a piece of the list. Names, colon two, gives the first two items. Names, one colon, skips the first. The slice starts at the first number, and stops just before the second, just like range."),
+("b22","Why dictionary","Lists find items by position. But what if you want to look up a phone number by name? Searching a whole list is slow and clumsy. For that, there is a better tool, the dictionary."),
+("b23","Dictionary idea","A dictionary stores pairs. Each pair has a key, and a value. Think of a real dictionary. You look up a word, the key, and get its meaning, the value. Or a phone book. Look up a name, get a number."),
+("b24","Dictionary syntax","In Python, a dictionary uses curly braces. Inside, each pair is key, colon, value. Phone equals Asha colon nine eight, Ravi colon seven six. The keys are usually text, and each key can appear only once."),
+("b25","Lookup","To look up a value, use the key in square brackets. Phone, Asha, gives nine eight. It is instant, however big the dictionary is. No loops needed. This speed is why dictionaries are everywhere in real software."),
+("b26","Add and update","To add a pair, assign to a new key. Phone, Meena, equals five five. To update, assign to an existing key. Phone, Asha, equals new number. The same line adds, or updates, depending on whether the key exists."),
+("b27","Delete and check","To delete a pair, use del. Del phone, Ravi. To check if a key exists, use in. Meena in phone, gives true. Always check first, or use the get method, which returns nothing instead of crashing, when a key is missing."),
+("b28","Loop over dictionary","To loop over a dictionary, use items. For name, number in phone dot items. Each round gives you one key, and its value. You can also loop over only the keys, or only the values. Great for reports, and summaries."),
+("b29","List of dictionaries","Real programs combine both. A list of dictionaries. Each student is a dictionary, with a name and marks. The whole class is a list of students. This is exactly the shape of data that web services send, called JSON."),
+("b30","Nested example","Look at one. Students is a list. Students, zero, name, gives Asha. First pick the item by index, then pick the field by key. Loop over the list, and print each student's name and marks, one by one."),
+("b31","List vs dictionary","So which one? Use a list when order matters, or you just have a group of similar items, like names or prices. Use a dictionary when you look things up by a label, like a phone book, settings, or a user profile."),
+("b32","Other collections","There are a few other collections. A tuple is like a list that cannot change. A set holds unique items only, no duplicates. Both are useful, but lists and dictionaries cover most of your daily needs."),
+("b33","Set example","A quick set example. Visitors equals Asha, Ravi, Asha, Meena. As a set, it becomes Asha, Ravi, Meena. Duplicates vanish. That is a quick way to count unique visitors, or remove repeated items from a list."),
+("b34","Go arrays and slices","Now Go. Go has arrays, with a fixed size, and slices, which can grow. A slice of strings looks like, names colon equals open bracket close bracket string, curly braces, Asha, Ravi. Slices are what you use almost every time."),
+("b35","Go append","In Go, you add to a slice with append. Names equals append names, Kiran. Notice, you assign the result back. Append may create a new slice behind the scenes, so Go makes you store it. Length uses len, just like Python."),
+("b36","Go maps","Go's dictionary is called a map. Phone colon equals map, string to int, curly braces. Keys are strings, values are ints. Phone, Asha equals ninety eight. Reading and writing look just like Python, with square brackets."),
+("b37","Go missing key","In Go, looking up a missing key gives a zero value, not an error. So Go offers a second result. Value, ok equals phone, Asha. If ok is true, the key exists. It is the same comma ok pattern you will meet again in the Go series."),
+("b38","Python vs Go","So compare. Python calls them list and dict. Go calls them slice and map. Python writes square brackets for lists, and curly braces for dicts. Go writes the type first, then the values. Both count from zero, and both use len."),
+("b39","Real example, cart","Real examples now. A shopping cart. Cart is a list of items, each with a name and a price. Add an item with append. Total is a loop over the cart. Remove an item with remove. Every online shop works like this."),
+("b40","Real example, word count","Counting words. Start with an empty dictionary. For each word in the text, if the word is in the dictionary, add one. Else, set it to one. At the end, you have each word, and how often it appeared. Search engines start this way."),
+("b41","Real example, contacts","A contacts app. A dictionary maps each name to a phone number. Type a name, get the number instantly. Add a contact, update a number, delete a contact. Four actions, and you have built the core of a contacts app."),
+("b42","Real example, settings","Settings. An app stores its settings in a dictionary. Theme is dark, font size is sixteen, language is English. To change the theme, update one key. Almost every app, and every config file, is a dictionary at heart."),
+("b43","Mistake index error","Now, common mistakes. Mistake one, the index error. A list of three items has indexes zero, one, and two. Asking for index three gives, IndexError, list index out of range. The last index is length minus one."),
+("b44","Mistake key error","Mistake two, the key error. Asking a dictionary for a key that does not exist gives, KeyError. Check with in first, or use get, which returns none instead. Typos in keys cause most of these, so check the spelling."),
+("b45","Mistake modifying","Mistake three, changing a list while looping over it. Removing items inside the loop makes the loop skip items. Safer, build a new list, or loop over a copy. Collect what you want to keep, instead of deleting what you do not."),
+("b46","Mistake copy","Mistake four, thinking a copy is a copy. B equals a does not copy the list. Both names point to the same list. Change one, and the other changes too. To make a real copy, use a dot copy, or a slice."),
+("b47","Good habits","Good habits. Use plural names for lists, like names, and prices. Keep one kind of item in each list. Use clear keys in dictionaries. Check before you access. Prefer a loop over many separate variables. And print a collection, to see what is inside."),
+("b48","Everywhere","Collections are everywhere. A music app, a list of songs. A chat app, a list of messages. A map app, dictionaries of places. A bank, lists of transactions. Almost every real program is lists and dictionaries, passed between functions."),
+("b49","Quiz time","Quiz time. Question one. What is the index of the first item in a list? Question two. How do you add an item to the end of a list? Question three. When would you choose a dictionary over a list? Pause, and think."),
+("b50","Quiz answers","Answers. One, zero. Two, append. Three, when you look up values by a label, like a name or a key. Well done! You can now store and organise many values."),
+("b51","Recap and subscribe","Let's recap. A list keeps ordered items, counted from zero. A dictionary stores key and value pairs. Loops walk through both. Go uses slices and maps. Please like, and subscribe. Next, bugs and debugging, where we learn to find and fix problems."),
+]
+CTA="Want the full story, in detail? Watch my video, Lists and Dictionaries, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","What is a list?","What is a list, in simple words?"),
+("r1b","The idea","A list is one variable that holds many items, in order."),
+("r1c","Example","Names equals Asha, Ravi, Meena. Three names, one variable."),
+("r1d","Index","Counting starts at zero. Names zero is Asha. Names two is Meena."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","List or dictionary?","List or dictionary? Which one should you use?"),
+("r2b","list","Use a list for an ordered group of items. Like names, or prices."),
+("r2c","dictionary","Use a dictionary to look up values by a label. Like a phone book."),
+("r2d","Remember","Position, use a list. Label, use a dictionary."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Index error","Why do lists start at zero?"),
+("r3b","Why","The index is the distance from the start. The first item is zero steps away."),
+("r3c","Example","Three items have indexes zero, one, and two. Index three crashes."),
+("r3d","Remember","The last index is always length minus one."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    os.makedirs(f'../reels/r{k}',exist_ok=True); open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w)
