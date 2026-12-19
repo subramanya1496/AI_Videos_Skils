@@ -1,0 +1,9 @@
+0:00 Intro and recap
+1:06 ConfigMaps
+3:06 Secrets
+4:59 Volumes
+6:32 Persistent volumes and claims
+8:41 Storage classes and StatefulSets
+10:06 Demo
+10:54 Troubleshooting scenarios
+11:42 Mistakes, quiz and recap
