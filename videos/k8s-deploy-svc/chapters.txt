@@ -1,0 +1,11 @@
+0:00 Intro and recap
+1:04 Deployment anatomy
+1:50 Rolling updates and strategies
+2:54 Rollouts, rollbacks and probes
+4:31 Scaling and the HPA
+5:53 Services in depth
+8:06 Ingress
+9:49 Debugging services
+10:22 Demo
+11:16 Troubleshooting scenarios
+12:05 Mistakes, quiz and recap
