@@ -1,0 +1,81 @@
+import os
+S=[
+("b01","Think first","Beginners think programming means typing code. But the real skill is thinking. Good programmers spend more time planning than typing. In this video, you will learn problem solving, and build a small game from scratch."),
+("b02","Programming Basics, video 8","This is video eight, the last of the Programming Basics series on Simple Stacks. We covered variables, conditions, loops, functions, collections, and debugging. Today, problem solving, and a small project. Next comes a new series, Go for Beginners."),
+("b03","What we will cover","Here is our plan. First, why thinking comes before coding. Then four steps for any problem. Then pseudo code. Then what to do when you are stuck. Then a full project, a number guessing game, plus Go, mistakes, and a quiz."),
+("b04","Coding is the small part","Typing the code is the small part. Imagine building a house. Nobody starts by laying bricks. First you understand what is needed, then you draw a plan, then you build, then you check. Programs work the same way."),
+("b05","Four steps","Here are four steps that work for any problem. One, understand the problem. Two, make a plan. Three, write the code, a little at a time. Four, test it. And if it fails, go back and debug. Remember these four."),
+("b06","Understand the problem","Step one, understand the problem. Before writing anything, say it in your own words. What do I want the program to do? If you cannot explain the problem simply, you are not ready to solve it yet."),
+("b07","Inputs and outputs","Ask two questions. What goes in, the inputs? What comes out, the outputs? For example, a program that finds the biggest number. Input, a list of numbers. Output, one number, the biggest. Now the problem is clear."),
+("b08","Ask questions","Ask clarifying questions. What if the list is empty? What if two numbers are equal? What if there are negative numbers? Thinking about these cases early saves a lot of pain later. Real programmers ask many questions before they code."),
+("b09","Solve by hand","A great trick, solve it by hand first. Take a small example, like three, nine, four. Find the biggest yourself, and notice what your brain does. You look at each number, and remember the biggest so far. That is already the algorithm."),
+("b10","Break it down","Step two, make a plan. The key idea is to break a big problem into small steps. A big problem is scary. Five small problems are easy. Keep splitting, until every piece is something you already know how to do."),
+("b11","Sandwich example","Think of making a sandwich. Get the bread. Spread the butter. Add the filling. Close it. Cut it. Each step is simple. A recipe is just a big task, split into small ones. Programs are recipes, written for a computer."),
+("b12","Pseudo code","To plan, use pseudo code. It means fake code, plain English steps that look a bit like a program. It is not a real language. The computer cannot run it. But it helps you think, without worrying about brackets and commas."),
+("b13","Pseudo code example","Example, biggest number. Set biggest to the first number. For each number in the list, if it is bigger than biggest, update biggest. At the end, show biggest. Five lines, and the logic is done, before any real code."),
+("b14","Flowchart","Another planning tool is a flowchart. Boxes are steps, diamonds are questions, and arrows show the order. Start, get a number, is it bigger than biggest? If yes, update. Then the next number. Drawing it on paper often reveals mistakes."),
+("b15","Solve a smaller problem","If the problem is still too hard, solve a smaller version first. Cannot handle a million numbers? Try three. Cannot build the whole game? Build one round. Once the small version works, growing it is much easier."),
+("b16","Spot patterns","Look for patterns you already know. Doing something again and again? That is a loop. Choosing between options? A condition. Storing many items? A collection. Repeating a recipe? A function. Most problems are these pieces, combined."),
+("b17","Use your tools","You already own the tools. Variables to remember things. Conditions to decide. Loops to repeat. Functions to reuse. Collections to hold many values. And debugging to fix mistakes. This whole series was your toolbox."),
+("b18","Write the code","Step three, write the code. Do not write everything at once. Write one small piece, run it, and check it works. Then add the next piece. If something breaks, you know it was the last thing you added."),
+("b19","Build up","Build up like stairs. Piece one works. Add piece two, test again. Add piece three, test again. Never write fifty lines and then run them for the first time. Small steps feel slower, but they are faster in the end."),
+("b20","Test it","Step four, test. Try the normal case, where everything should work. Then the edge cases, an empty list, zero, a negative number, a huge number. Compare the real result with what you expected, using the example you solved by hand."),
+("b21","Back to debug","If a test fails, do not panic. Go back to debugging. Read the error, print the values, change one thing at a time. A failing test is not bad news. It is information, pointing at exactly where to look next."),
+("b22","When you are stuck","Everybody gets stuck. Here is what to do. Re read the problem. Solve a smaller example by hand. Explain it to a rubber duck. Take a walk. Search for the error message. Then, if still stuck, ask for help, showing what you tried."),
+("b23","Project time","Now, a project. We will build a number guessing game. The computer picks a secret number between one and a hundred. You guess. The computer says, too high, or too low. Keep going until you win. Let us solve it properly."),
+("b24","Understand the game","Step one, understand. Input, the player's guesses. Output, hints, and a final win message. Questions, what if the player types text? How many guesses allowed? For now, unlimited, and we will improve it later."),
+("b25","Plan the game","Step two, break it down. One, pick a secret number. Two, ask for a guess. Three, compare the guess to the secret. Four, give a hint. Five, repeat until correct. Six, say well done, and show the number of tries."),
+("b26","Game pseudo code","Pseudo code. Secret is a random number from one to a hundred. Tries is zero. Repeat, ask for a guess, add one to tries. If the guess is too high, say so. If too low, say so. Otherwise, win, and stop."),
+("b27","Piece one","Step three, code it in pieces. Piece one, the secret number. Import random. Secret equals random dot randint, one, one hundred. Print the secret, just to test that it works. Run it, and see a number. Piece one done."),
+("b28","Piece two","Piece two, the guess. Guess equals int of input, asking, your guess. Input always gives text, so we convert it to a number with int. Print the guess back, to check. Works. Now piece three."),
+("b29","Piece three","Piece three, compare. If guess is greater than secret, print, too high. Elif guess is less than secret, print, too low. Else, print, you got it. Those are the three possible outcomes, and a condition handles each one."),
+("b30","Piece four","Piece four, the loop. We want to repeat until the player wins. Use a while loop. While true, ask, compare, and when the guess is correct, use break to leave the loop. Now the game keeps asking until you win."),
+("b31","Count tries","Piece five, count the tries. Set tries to zero before the loop. Inside the loop, add one to tries after each guess. At the end, print, you won in, tries, guesses. A variable that grows, inside a loop. You know this already."),
+("b32","Whole program","Put it together. Import random. Secret, tries, and a while loop. Inside, input, int, tries plus one, and the three way comparison. Fifteen lines, built from variables, conditions, a loop, and input. Every piece came from this series."),
+("b33","Run it","Here is a sample run. Your guess, fifty. Too low. Your guess, seventy five. Too high. Sixty. Too low. Sixty eight. Too high. Sixty four. You got it, in five guesses! That is a real, playable game you built."),
+("b34","Test edge cases","Step four, test the edges. What if the player types the word hello? The program crashes with a ValueError. You know this error from the debugging video. The fix is try and except, around the int line."),
+("b35","Handle bad input","Wrap the guess in try. Guess equals int of input. Except ValueError, print, please type a number, and continue, which skips to the next round. Now typing hello gives a friendly message, instead of a crash."),
+("b36","Improve the game","Now improve it. Limit the guesses to seven, so the game has tension. Use a for loop, or check if tries equals seven, and print the secret. A good project grows in small steps, each one tested before the next."),
+("b37","Use a function","Another improvement, put the game in a function, called play. Then you can call play again, and again. Ask, play again, yes or no. Functions make code reusable, and a program with functions is easier to read and fix."),
+("b38","Go version","The same plan works in Go. Rand dot Intn, one hundred gives the secret. Fmt dot Scan reads the guess. A for loop repeats, and if, else if, else compares. Different words, the same steps. The plan matters more than the language."),
+("b39","Second problem","A second problem, the classic FizzBuzz. Count from one to fifteen. For multiples of three, print Fizz. For multiples of five, print Buzz. For both, print FizzBuzz. Otherwise, print the number. Interviewers love this one."),
+("b40","FizzBuzz plan","Plan it. A loop from one to fifteen. Inside, check both first. If divisible by three and five, FizzBuzz. Elif divisible by three, Fizz. Elif divisible by five, Buzz. Else, the number. Order matters, so check the hardest case first."),
+("b41","FizzBuzz lesson","The lesson. We did not guess. We split the problem, found a loop, found conditions, used the percent operator to test divisibility, and chose the right order. Solving, not memorising, is the skill that grows with practice."),
+("b42","Third problem","Third, count the vowels in a word. Plan it. Start a count at zero. Loop over each letter. If the letter is in the text, a e i o u, add one. Show the count. A loop, a condition, a variable. Again, the same tools."),
+("b43","Mistake jump to code","Now common mistakes. Mistake one, jumping straight into code. Ten minutes of planning can save an hour of confusion. If you feel lost while typing, stop, and go back to your plan, or your pseudo code."),
+("b44","Mistake too big","Mistake two, attacking the whole problem at once. Big problems feel impossible. Shrink them. Build the smallest version that works, then add features one at a time. Every large program started as a small one."),
+("b45","Mistake copy paste","Mistake three, copying code without understanding it. It may work today, and break tomorrow, and then you cannot fix it. Read each line. If you can explain it to a friend, you own it. If you cannot, slow down."),
+("b46","Mistake no testing","Mistake four, not testing. It works on my example is not enough. Try the strange inputs, the empty ones, and the huge ones. Bugs hide in the cases you did not think of, so go looking for them yourself."),
+("b47","Good habits","Good habits. Practice a little every day, even twenty minutes. Solve small problems often. Write pseudo code first. Test as you build. Keep your code simple. And read other people's code, to learn new tricks."),
+("b48","Where to practice","Where to practice? Start with tiny exercises, like reversing a word, summing a list, or checking for a palindrome. Then try small projects, a to do list, a calculator, a quiz game. Websites with coding challenges are great too."),
+("b49","Quiz time","Quiz time. Question one. What are the four problem solving steps? Question two. What is pseudo code? Question three. What should you do when you are stuck? Pause, and think."),
+("b50","Quiz answers","Answers. One, understand, plan, code, and test. Two, plain English steps that plan your logic, before real code. Three, shrink the problem, re read it, explain it aloud, take a break, or ask for help. Well done!"),
+("b51","Recap and subscribe","Let's recap. Understand first. Break the problem into small steps. Write pseudo code. Build and test one piece at a time. Congratulations, you finished Programming Basics! Please like, and subscribe. Next, Go for Beginners, where we start coding in Go."),
+]
+CTA="Want the full story, in detail? Watch my video, Problem Solving, on my YouTube channel, Simple Stacks. Follow for more tech basics!"
+R=[
+("r1a","4 steps","How do you solve any coding problem? Four steps."),
+("r1b","Understand","Step one, understand the problem. Say it in your own words. What goes in, and what comes out?"),
+("r1c","Plan and code","Step two, plan in small steps. Step three, code one piece at a time."),
+("r1d","Test","Step four, test it. Try the normal case, and the strange ones."),
+("r1e","Full video on Simple Stacks",CTA),
+("r2a","Pseudo code","What is pseudo code?"),
+("r2b","The idea","Pseudo code is fake code. Plain English steps that plan your program."),
+("r2c","Example","Set biggest to the first number. For each number, if it is bigger, update biggest. Show biggest."),
+("r2d","Why","The computer cannot run it. But it helps you think, before you code."),
+("r2e","Full video on Simple Stacks",CTA),
+("r3a","Stuck?","Stuck on a coding problem? Try this."),
+("r3b","Shrink it","Solve a smaller version first. Build one piece, then grow it."),
+("r3c","Explain it","Explain your code out loud to a rubber duck. You will often spot the bug yourself."),
+("r3d","Take a break","Take a walk, then come back. And when you ask for help, show what you tried."),
+("r3e","Full video on Simple Stacks",CTA),
+]
+out=[dict(id=i,say=s,cap=c) for i,c,s in S+R]
+long=[o for o in out if o['id'].startswith('b')]
+open('script_text.py','w').write("SCENES = "+repr(long).replace("}, {","},\n {")+"\n")
+reels=[o for o in out if o['id'].startswith('r')]
+for k in "123":
+    rr=[dict(o) for o in reels if o['id'].startswith('r'+k)]
+    for o in rr: o['id']=o['id'][2]
+    os.makedirs(f'../reels/r{k}',exist_ok=True); open(f'../reels/r{k}/script_text.py','w').write("SCENES = "+repr(rr).replace("}, {","},\n {")+"\n")
+w=sum(len(o['say'].split()) for o in long); print(len(long),w)
